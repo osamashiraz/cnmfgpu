@@ -20,10 +20,11 @@ outlier tail; pass a number to use it as given).
 
 I made this GPU version of cNMF to speed up my own analyses on macOS. cNMF is slow on spatial data. A tissue section has 100,000 or more cells, and cNMF fits the same model many times (30 or more
 restarts at each of several k), one restart after another. While I was testing parameters on a laptop, each scan over k took so long
-that it was hard to try things: on a tissue crop of 145,582 cells, the restarts of a single k take 15 min with cNMF on 8 processes.
+that it was hard to try things: on a tissue crop of 145,582 cells, the restarts of a single k take 15 min with cNMF on 8 processes,
+and 21 min on a public 63,000-cell mouse brain section.
 
 `cnmfgpu` runs all restarts of a k together as one batch on the GPU. It works on the Apple-silicon GPU of a MacBook Pro (and on
-the CPU; NVIDIA GPUs use the same code but are untested here), and the same k takes 2.6 min there. A scan over six values of k on that crop takes 10 min. Everything except the
+the CPU; on an NVIDIA GPU it was checked once, on a Colab T4), and the same fits take 2.6 and 2.1 min there. A scan over six values of k on the crop takes 10 min. Everything except the
 factorisation is cNMF's own code, and the programs agree with those of original cNMF (see
 [Speed and agreement](#speed-and-agreement)).
 
@@ -142,7 +143,7 @@ by fitting at two or three gene numbers and comparing with `cg.match`.
 
 ## Speed and agreement
 
-![Time to factorise one k with 30 restarts, four engines, four datasets](docs/img/speed.png)
+![Time to factorise one k with 30 restarts, four engines, five datasets](docs/img/speed.png)
 
 Factorisation of one k with 30 restarts, same prepared input for every engine (Apple M3 Pro, 12 cores; `benchmarks/run_speed.py`):
 
@@ -152,11 +153,24 @@ Factorisation of one k with 30 restarts, same prepared input for every engine (A
 | paul15 (2,730 x 2,000, k = 12)                  | 87 s            | 23 s              | 3.8 s              | 2.0 s              | 43x              | 11x                |
 | Visium lymph node (4,035 x 2,000, k = 16)       | 514 s           | 106 s             | 12 s               | 6.6 s              | 78x              | 16x                |
 | Xenium tissue crop s1 (145,582 x 4,711, k = 16) | not timed       | 15.0 min          | not timed          | 2.6 min            |                  | 6x                 |
+| Xenium mouse brain, public (63,013 x 5,006, k = 30) | not timed  | 21.0 min          | not timed          | 2.1 min            |                  | 10x                |
 
 The GPU engine is 25–78x faster than original cNMF on one process and 8–16x faster than cNMF spread over 8 processes. Most of the gain is the batching, not the GPU: the same engine on the CPU is already 23–41x faster than one-process cNMF, and on data this small the GPU adds a factor of 1–2 (it matters more as cells x genes grows). Timings are single runs, rounded to 0.06 s. Gene selection, combining and the consensus are the same cNMF code for every engine and are not
-in these times. On the tissue crop (`benchmarks/run_speed_tissue.py`) the gain over cNMF on 8 processes is 6x, smaller than on the small
-datasets, probably because at this size the time goes into the arithmetic itself and less into overhead that batching removes. A whole
-scan of six k (6 to 16) on the crop took 10 min of factorisation on the GPU (13 min with preparation and combining).
+in these times. On the two tissue sections (`benchmarks/run_speed_tissue.py`) the gain over cNMF on 8 processes is 6x (pancreas crop, k = 16) and
+10x (public mouse brain, k = 30). A whole scan over k took 10 min of factorisation on the crop (six k, 6 to 16) and 6 min on the
+mouse brain (five k, 10 to 30); preparation and combining add 2 to 3 min.
+
+### On an NVIDIA GPU
+
+One check on Google Colab (Tesla T4, PyTorch 2.14 with CUDA; `benchmarks/colab_cuda_test.ipynb` →
+`benchmarks/results/colab_cuda_results.csv`), PBMC 3k, 2,000 genes, k = 10, 30 restarts:
+
+| cNMF, 2 processes | cnmfgpu on the CPU | cnmfgpu on the T4 |
+| ----------------- | ------------------ | ----------------- |
+| 90 s              | 11 s               | 1.9 s             |
+
+That is 47x against cNMF on Colab's 2 CPU cores, and the GPU programs match cNMF in 10 of 10 (all at r >= 0.99). The Colab CPU is
+much slower than the laptop's, so do not compare these seconds with the table above. Tissue-sized data was not run on CUDA.
 
 ### Do the two engines give the same programs?
 
@@ -172,6 +186,8 @@ partner in the other and the gene scores are correlated (r = 1 means identical).
   with other random starts matches in 15 of 16 (13 at r >= 0.99): it splits the acinar and B-cell programs differently. The two
   GPU fits differ from each other in the same way, so this is variation between random starts at a k with stability 0.83, not a
   difference between engines.
+- **Xenium mouse brain, public** (k = 30): the GPU fit of the example matches cNMF in 30 of 30 programs (29 at r >= 0.99, the
+  lowest 0.986). A second GPU fit with other random starts matches in 29 of 30 (26 at r >= 0.99).
 - **PBMC 3k** (k = 10): 8 of 10 programs agree at r >= 0.99, one at r = 0.84 and one differs. Again this is variation between
   random starts at an unstable k, present in both engines: over 11 seeds each, the engines are not distinguishable (ARI vs labels
   0.706 vs 0.710; the FCGR3A-monocyte program found in 7 of 11 vs 9 of 11 runs).
@@ -220,12 +236,21 @@ Worked example with results, requirements and limits: [docs/states-within-cluste
   neuronal and one of liver-type plasma-protein genes. `s2` is scored by projection and then fitted on its own: 11 of the 16
   programs are found again (mutual best match, r >= 0.7). Not found again: one of the two fibroblast programs, smooth muscle
   (r = 0.68), the S-phase program, the neuronal program and the plasma-protein program.
+- [`examples/04_public_xenium_mouse_brain.ipynb`](examples/04_public_xenium_mouse_brain.ipynb) — the same steps on public data:
+  10x Genomics Xenium Prime 5K mouse brain hemisphere (63,173 cells, 5,006 genes; `bash examples/data/download_mouse_brain.sh`).
+  k = 30; the programs read as astrocytes, oligodendrocytes, excitatory and inhibitory neuron types, striatal, thalamic and
+  cholinergic neurons, microglia, vascular and meningeal cells, ependyma and choroid plexus. One section, so nothing is replicated;
+  the two smallest programs carry gut-epithelium genes and should be distrusted.
 - Rebuild / rerun: `python examples/build_examples.py --execute` (kernel `cnmfgpu`).
 
 ![Usage of four programs on the s1 crop: acinar, ductal, endothelial, islet beta](docs/img/tissue_s1.png)
 
 Usage of four of the 16 programs on the `s1` crop (6.0 x 9.2 mm): the programs with the highest score for *Amy2a5* (acinar), *Sox9*
 (ducts), *Pecam1* (vessels) and *Ins1* (islets).
+
+![Usage of four programs on the public mouse brain section](docs/img/tissue_mouse_brain.png)
+
+The public mouse brain section: excitatory neurons of the deep cortical layers, inhibitory neurons, oligodendrocytes and astrocytes.
 
 ## Benchmarks on public data
 
@@ -250,7 +275,7 @@ timed here, so this table compares what each offers, not how fast it is.
 | [omicverse `single.cNMF`](https://omicverse.readthedocs.io/en/latest/api/reference/omicverse.single.cNMF.html) | cNMF inside the omicverse toolkit                                                                  | `use_gpu=True`; backend not documented, device given as a CUDA index | Not mentioned              |
 | [nmf-torch](https://github.com/lilab-bcb/nmf-torch)                                                            | One NMF fit in PyTorch (HALS, MU, BPP)                                                             | CUDA                                                                 | No (falls back to the CPU) |
 | [genepattern/nmf-gpu](https://github.com/genepattern/nmf-gpu)                                                  | NMF consensus clustering of samples (CuPy), not gene programs                                      | CUDA                                                                 | Not mentioned              |
-| `cnmfgpu`                                                                                                      | cNMF with all restarts of a k fitted as one batch in PyTorch; cNMF's own code for every other step | Apple MPS; CUDA by the same code, not tested here                    | Yes                        |
+| `cnmfgpu`                                                                                                      | cNMF with all restarts of a k fitted as one batch in PyTorch; cNMF's own code for every other step | Apple MPS; CUDA (checked on one Colab T4)                    | Yes                        |
 
 What is specific to this package: it runs on the GPU of a Mac laptop, it fits the restarts together instead of one after another,
 it writes ordinary cNMF output files, and it comes with a benchmark against original cNMF (speed, and whether the programs agree).
@@ -260,7 +285,8 @@ If you already use omicverse on an NVIDIA GPU, its cNMF may serve you as well; I
 
 - cNMF is not batch-aware: donor, sample and tumour differences become programs. Check every program against the sample.
 - Programs are gene sets that co-vary; a program is not a cell type, a lineage or a state until it is replicated and validated.
-- The benchmarks were run on one machine (Apple M3 Pro); the same code selects CUDA on an NVIDIA GPU, but that path has not been run or timed here.
+- The benchmarks were run on one machine (Apple M3 Pro). The NVIDIA (CUDA) path was checked once, on a Colab Tesla T4 with
+  PBMC 3k; tissue-sized data has not been run on CUDA.
 
 ## How to cite
 

@@ -5,7 +5,7 @@ scikit-learn engine. Install and quick start are in the [README](../README.md).
 
 | Page | What it shows |
 |---|---|
-| [Examples](examples.md) | The three example notebooks: known programs recovered from simulated counts; states inside cell types of a public pancreas dataset; programs in two Xenium 5K tissue crops |
+| [Examples](examples.md) | The four example notebooks: known programs recovered from simulated counts; states inside cell types of a public pancreas dataset; programs in two Xenium 5K tissue crops; a public Xenium 5K mouse brain section |
 | [Benchmarks](benchmarks.md) | Speed against original cNMF, agreement between engines, and standard clustering vs cnmfgpu vs what six published studies report |
 | [States inside a cluster](states-within-clusters.md) | Proposed downstream use: fit cNMF inside each annotated cell type to find candidate states, with the checks that this needs |
 

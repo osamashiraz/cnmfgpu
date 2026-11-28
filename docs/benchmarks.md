@@ -15,16 +15,21 @@ Factorisation of one k with 30 restarts, same prepared input for each engine (`b
 | paul15 (2,730 x 2,000, k = 12) | 87 s | 23 s | 3.8 s | 2.0 s | 43x | 11x |
 | Visium lymph node (4,035 x 2,000, k = 16) | 514 s | 106 s | 12 s | 6.6 s | 78x | 16x |
 | Xenium tissue crop s1 (145,582 x 4,711, k = 16) | not timed | 15.0 min | not timed | 2.6 min | | 6x |
+| Xenium mouse brain, public (63,013 x 5,006, k = 30) | not timed | 21.0 min | not timed | 2.1 min | | 10x |
 
 The GPU engine is 25–78x faster than original cNMF on one process and 8–16x faster than cNMF spread over 8 processes. Most of the gain is the batching, not the GPU: the same engine on the CPU is already 23–41x faster than one-process cNMF, and on data this small the GPU adds a factor of 1–2 (it matters more as cells x genes grows). Timings are single runs, rounded to 0.06 s.
 
-The last row is the tissue crop of the [third example](examples.md) (`benchmarks/run_speed_tissue.py` → `results/speed_tissue.csv`): 30 restarts at k = 16 take 15.0 min with cNMF on 8 processes and 2.6 min on the GPU (6x). The gain is smaller than on the small datasets probably because at this size the time goes into the arithmetic itself and less into overhead that batching removes. One-process cNMF and the CPU engine were not timed on the crop.
+The last two rows are tissue sections (`benchmarks/run_speed_tissue.py` → `results/speed_tissue.csv`, `results/speed_mouse_brain.csv`): the pancreas crop of the [third example](examples.md) and the public 10x mouse brain section of the fourth. 30 restarts take 15.0 min (crop, k = 16) and 21.0 min (mouse brain, k = 30) with cNMF on 8 processes, and 2.6 and 2.1 min on the GPU: 6x and 10x. One-process cNMF and the CPU engine were not timed on these.
 
 What is and is not timed: reading the prepared matrix, all restarts, and writing the spectra files. Gene selection, combining and
 the consensus are the same cNMF code for every engine and are not included; for a whole k scan they add a fixed cost, so
 end-to-end gains are smaller (22–34x against one-process cNMF in the first benchmark run, `results/summary.csv`). Each engine uses
 its own default stopping rule (PyTorch: relative fall of the objective < 1e-6 over 10 iterations; cNMF: scikit-learn's 1e-4), and
-these are not the same quantity. Timings are single runs. CUDA was not timed.
+these are not the same quantity. Timings are single runs.
+
+**NVIDIA GPU.** One check on Google Colab (Tesla T4; `benchmarks/colab_cuda_test.ipynb` → `results/colab_cuda_results.csv`), PBMC 3k,
+2,000 genes, k = 10, 30 restarts: 90 s with cNMF on 2 processes, 11 s with the PyTorch engine on the CPU, 1.9 s on the T4 (47x
+against cNMF on Colab's 2 cores). The GPU programs match cNMF in 10 of 10, all at r >= 0.99. Tissue-sized data was not run on CUDA.
 
 ## 2. Do the engines give the same programs?
 
@@ -37,6 +42,8 @@ these are not the same quantity. Timings are single runs. CUDA was not timed.
 | PBMC 3k | 10 | 9 of 10 | 8 at >= 0.99, one at 0.84; one program differs (r 0.11) |
 | Xenium tissue crop s1, GPU fit of the example | 16 | 16 of 16 | >= 0.999 |
 | Xenium tissue crop s1, second GPU fit (other random starts) | 16 | 15 of 16 | 13 at >= 0.99, 0.91, 0.83; one program differs (r 0.49) |
+| Xenium mouse brain (public), GPU fit of the example | 30 | 30 of 30 | 29 at >= 0.99, lowest 0.986 |
+| Xenium mouse brain (public), second GPU fit | 30 | 29 of 30 | 26 at >= 0.99, three at 0.95 to 0.98; one program differs (r 0.45) |
 
 PBMC 3k at k = 10 is at the edge of the stability rule, and one program depends on the random restarts in both engines (GPU at
 seed 14: separate FCGR3A monocytes; cNMF at seed 14: a broad monocyte program and a program without recognisable biology). It is
@@ -49,7 +56,9 @@ The tissue crop shows the same thing on spatial data (`results/agreement_tissue_
 GPU fit of the example gives the same 16 programs as cNMF. A second GPU fit with other random starts differs in one program (two
 acinar programs and a *Marco / Tnc* program where cNMF and the first GPU fit have three acinar programs), and the two GPU fits
 differ from each other in the same way (15 of 16 mutual, 13 at r >= 0.99). Stability at k = 16 is 0.83, close to the cut-off.
-cNMF was run once on the crop, so its own variation between random starts was not measured there.
+cNMF was run once on the crop, so its own variation between random starts was not measured there. The public mouse brain section
+behaves the same way (`results/agreement_mouse_brain_kscan.csv`, `results/agreement_mouse_brain_k30.csv`): one GPU fit reproduces
+all 30 cNMF programs, a second differs in one, at a stability of 0.83.
 
 ## 3. Standard analysis vs cnmfgpu vs the studies
 

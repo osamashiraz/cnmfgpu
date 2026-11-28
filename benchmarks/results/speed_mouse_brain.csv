@@ -1,0 +1,3 @@
+dataset,cells,genes,k,restarts,engine,device,processes,minutes,machine
+mouse_brain,63013,5006,30,30,gpu,mps,1,2.139,"arm / arm64, 12 cores"
+mouse_brain,63013,5006,30,30,sklearn_8,sklearn,8,21.004,"arm / arm64, 12 cores"

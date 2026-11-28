@@ -23,7 +23,8 @@ plt.rcParams.update({"font.family": "Arial", "font.size": 9, "axes.spines.top": 
                      "savefig.facecolor": SURF, "savefig.dpi": 200, "axes.titlesize": 10, "axes.titleweight": "bold", "axes.titlelocation": "left"})
 NAMES = {"pbmc3k": "PBMC 3k", "paul15": "paul15", "visium_lymph_node": "Visium lymph node", "baron_human": "Baron pancreas",
          "byrnes": "Byrnes E12–E17", "dilly": "Dilly KPC (all nuclei)"}
-EXTRA = {"s1_crop": "Xenium tissue crop (s1)", "s1_a": "Xenium crop s1, GPU fit 1", "s1_b": "Xenium crop s1, GPU fit 2"}   # not benchmark datasets
+EXTRA = {"s1_crop": "Xenium tissue crop (s1)", "s1_a": "Xenium crop s1, GPU fit 1", "s1_b": "Xenium crop s1, GPU fit 2",
+         "mouse_brain": "Xenium mouse brain (10x)", "mb_a": "Xenium mouse brain, GPU fit 1", "mb_b": "Xenium mouse brain, GPU fit 2"}   # not benchmark datasets
 
 
 def save(fig, name):
@@ -33,7 +34,8 @@ def save(fig, name):
 
 
 def speed():
-    T = pd.concat([pd.read_csv(os.path.join(RES, "speed.csv")), pd.read_csv(os.path.join(RES, "speed_tissue.csv"))])
+    T = pd.concat([pd.read_csv(os.path.join(RES, "speed.csv")), pd.read_csv(os.path.join(RES, "speed_tissue.csv")),
+                   pd.read_csv(os.path.join(RES, "speed_mouse_brain.csv"))])
     ds = list(T.dataset.unique())
     eng = list(T.engine.unique())
     nproc = [e for e in eng if e.startswith("sklearn_") and e != "sklearn_1"][0]
@@ -118,10 +120,11 @@ def halves():
 
 def engines():
     E = pd.read_csv(os.path.join(RES, "engine_agreement.csv"))
-    for f, d in (("agreement_tissue_kscan.csv", "s1_a"), ("agreement_tissue_k16.csv", "s1_b")):      # two GPU fits (different restart seeds)
+    for f, d in (("agreement_tissue_kscan.csv", "s1_a"), ("agreement_tissue_k16.csv", "s1_b"),
+                 ("agreement_mouse_brain_kscan.csv", "mb_a"), ("agreement_mouse_brain_k30.csv", "mb_b")):      # two GPU fits (different restart seeds)
         E = pd.concat([E, pd.read_csv(os.path.join(RES, f))[["r", "mutual"]].assign(dataset=d)])
-    ds = ["paul15", "visium_lymph_node", "pbmc3k", "s1_a", "s1_b"]
-    fig, ax = plt.subplots(figsize=(6.6, 3.4))
+    ds = ["paul15", "visium_lymph_node", "pbmc3k", "s1_a", "s1_b", "mb_a", "mb_b"]
+    fig, ax = plt.subplots(figsize=(7.0, 4.4))
     rng = np.random.default_rng(0)
     for i, d in enumerate(ds):
         e = E[E.dataset == d]

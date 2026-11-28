@@ -1,0 +1,4 @@
+test,dataset,cells,genes,k,engine,device,processes,seconds,gpu,torch,cnmfgpu,gpu_vs_cnmf_mutual,gpu_vs_cnmf_r099
+speed,pbmc3k,2700,2000,10,gpu,cuda,1,1.9,Tesla T4,2.14.1+cu130,0.1.0,10,10
+speed,pbmc3k,2700,2000,10,torch_cpu,cpu,1,11.0,Tesla T4,2.14.1+cu130,0.1.0,10,10
+speed,pbmc3k,2700,2000,10,sklearn_2,sklearn,2,90.1,Tesla T4,2.14.1+cu130,0.1.0,10,10
