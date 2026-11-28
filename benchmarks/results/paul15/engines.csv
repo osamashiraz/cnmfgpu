@@ -1,0 +1,2 @@
+k,sklearn_minutes,gpu_minutes,speedup,sklearn_factorize_min,gpu_factorize_min,programs_mutual,spectra_r_min,usage_r_min
+12,1.46,0.06,26.2,1.44,0.035,12,0.9999,0.9999

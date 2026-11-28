@@ -1,0 +1,17 @@
+program,top_genes,mean_usage,best_label,auroc,class,labels_using_it,hallmark,hallmark_padj,panglao
+P1,"LINC00926, MS4A1, CD52, CD37, CD19, CXCL13, CD22, NCF1, IGHD, FCER2",0.1589,B follicle,0.9623,cell type,"B follicle (0.39), Fibroblasts / capsule (0.19), Germinal centre (0.16), HEV / endothelium (0.10), Plasma cells (0.12), Smooth muscle (0.13), unassigned (0.17)",Allograft Rejection,1.1104837877073576e-05,B Cells Naive
+P2,"TRBC1, TRAC, TRBC2, IL7R, TCF7, CD3D, CCL19, CD6, CD3E, LINC00861",0.1319,T zone,0.9263,cell type,"HEV / endothelium (0.15), Plasma cells (0.10), T zone (0.38), unassigned (0.16)",Allograft Rejection,1.1950105977554595e-14,T Memory Cells
+P3,"CCN1, CCL2, NR4A1, CCL21, THBS1, GZMB, C7, CXCL12, CEBPD, ZFP36",0.098,HEV / endothelium,0.7733,sub-state,"HEV / endothelium (0.16), Medulla / macrophages (0.12), Plasma cells (0.13), unassigned (0.14)",TNF-alpha Signaling via NF-kB,8.256606562093331e-13,Hepatic Stellate Cells
+P4,"GAPDH, RPS26, HSPD1, NPM1, LDHA, HSPE1, ACTG1, CYCS, HSP90AA1, FABP5",0.0833,unassigned,0.6457,shared,unassigned (0.12),Myc Targets V1,1.1938661475555985e-19,
+P5,"FUCA1, PTGDS, APOE, LUM, DNASE1L3, CTSC, MMP9, ITGAX, LYZ, APOC1",0.0693,Fibroblasts / capsule,0.8313,sub-state,Fibroblasts / capsule (0.15),Epithelial Mesenchymal Transition,2.5326776406311596e-11,Adipocytes
+P6,"HMGB2, STMN1, HMGN2, TUBA1B, HMGB1, H2AFZ, SERF2, PTTG1, HMGN1, SUGCT",0.0651,Germinal centre,0.9902,cell type,Germinal centre (0.30),E2F Targets,7.316230849176496e-13,Gamma Delta T Cells
+P7,"IGKC, IGHG4, IGHG1, IGHG3, IGLC2, IGHGP, XBP1, IGHG2, SSR4, IGLC3",0.0592,Plasma cells,0.9469,cell type,Plasma cells (0.18),mTORC1 Signaling,0.04766845905404103,Plasma Cells
+P8,"CD209, CLEC4M, SIGLEC1, LYVE1, CLEC4G, STAB2, MARCO, STAB1, CEMIP, C1QC",0.0577,Medulla / macrophages,0.9784,cell type,Medulla / macrophages (0.25),Complement,1.2772072147040086e-05,Osteoclasts
+P9,"MT-CO2, MT-ND4, MT-CO1, MT-CO3, MT-ND3, MT-ATP6, MT-CYB, MT-ND1, MT-ND2, RPL39",0.05,Smooth muscle,0.9326,cell type,Smooth muscle (0.19),Myc Targets V1,0.04770527261712797,
+P10,"SPARCL1, VWF, ACKR1, TSPAN7, COL15A1, A2M, PLVAP, ENG, HSPG2, MADCAM1",0.0489,HEV / endothelium,0.8414,cell type,HEV / endothelium (0.12),KRAS Signaling Up,1.0718013418518666e-05,Endothelial Cells
+P11,"CLU, CR2, SERPINE2, FDCSP, FCAMR, SERPINA5, NPPC, SRGN, EXOC3L4, SERPINA3",0.0436,Germinal centre,0.9605,sub-state,Germinal centre (0.17),Estrogen Response Late,0.012153636045548347,Sertoli Cells
+P12,"CCL20, CXCL5, SERPINE1, CEMIP, CHI3L1, BMP8A, CLDN5, SOD2, CSF2RB, CXCL2",0.0433,Fibroblasts / capsule,0.9759,cell type,Fibroblasts / capsule (0.20),TNF-alpha Signaling via NF-kB,2.9893326257145095e-11,Endothelial Cells
+P13,"AC010883.3, LRRC75A, C1orf56, SYNC, MAP3K12, PHKG1, ACOT13, AC005944.1, GGCX, AC092069.1",0.0343,B follicle,0.5579,shared,,,0.18919523067026978,
+P14,"SFRP2, FBLN1, IGHV3-71, COL1A2, COL3A1, COL1A1, CCN2, MGP, HSPB6, IGFBP4",0.0254,Smooth muscle,0.6838,shared,,Epithelial Mesenchymal Transition,6.303413498780943e-31,Pancreatic Stellate Cells
+P15,"ISG15, IFIT1, MX1, IFI6, IFIT3, IFI44L, IFI44, OAS1, OAS3, RSAD2",0.0233,T zone,0.659,shared,,Interferon Gamma Response,2.5830197699107664e-70,Monocytes
+P16,"RERGL, MUSTN1, ADIRF, TAGLN, CSDC2, MYL9, ACTA2, WFDC1, CSPG4, SOD3",0.0079,Smooth muscle,0.629,shared,,Myogenesis,4.195674939508639e-07,Smooth Muscle Cells

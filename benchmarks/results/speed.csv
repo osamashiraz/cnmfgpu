@@ -1,0 +1,13 @@
+dataset,cells,genes,k,restarts,engine,device,processes,minutes,speedup_vs_sklearn_1,machine
+pbmc3k,2638,2000,10,30,gpu,mps,1,0.03,25.1,"arm / arm64, 12 cores"
+pbmc3k,2638,2000,10,30,torch_cpu,cpu,1,0.03,25.1,"arm / arm64, 12 cores"
+pbmc3k,2638,2000,10,30,sklearn_8,sklearn,8,0.226,3.3,"arm / arm64, 12 cores"
+pbmc3k,2638,2000,10,30,sklearn_1,sklearn,1,0.752,1.0,"arm / arm64, 12 cores"
+paul15,2730,2000,12,30,gpu,mps,1,0.034,42.9,"arm / arm64, 12 cores"
+paul15,2730,2000,12,30,torch_cpu,cpu,1,0.064,22.8,"arm / arm64, 12 cores"
+paul15,2730,2000,12,30,sklearn_8,sklearn,8,0.388,3.8,"arm / arm64, 12 cores"
+paul15,2730,2000,12,30,sklearn_1,sklearn,1,1.457,1.0,"arm / arm64, 12 cores"
+visium_lymph_node,4035,2000,16,30,gpu,mps,1,0.11,77.9,"arm / arm64, 12 cores"
+visium_lymph_node,4035,2000,16,30,torch_cpu,cpu,1,0.207,41.4,"arm / arm64, 12 cores"
+visium_lymph_node,4035,2000,16,30,sklearn_8,sklearn,8,1.775,4.8,"arm / arm64, 12 cores"
+visium_lymph_node,4035,2000,16,30,sklearn_1,sklearn,1,8.573,1.0,"arm / arm64, 12 cores"

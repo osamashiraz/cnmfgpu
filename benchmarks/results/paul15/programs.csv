@@ -1,0 +1,13 @@
+program,top_genes,mean_usage,best_celltype,best_celltype_padj,best_celltype_overlap,best_hallmark,best_hallmark_padj,best_hallmark_overlap,split_half_found
+1,"Mt2, Mt1, Car1, Prdx6, Atpif1, Mthfd1, Mrpl52, Sphk1, Aqp1, Blvrb",0.1863,,0.13135075064557813,4,Myc Targets V1,0.0029621274224958345,8,1.0
+2,"H2afy, Cd34, Flt3, Cd27, Tmem176b, Coro2a, Eltd1, Psmb8, Trf, Slco3a1",0.1186,,0.2170847490693841,5,KRAS Signaling Up,0.022844364596675666,5,0.4
+3,"F13a1, Slpi, Ly6c2, Lgals1, Csf1r, Tifab, Ly86, Fcer1g, Irf8, Tyrobp",0.1251,Osteoclasts,0.0012735727275779028,7,KRAS Signaling Up,0.022844364596675666,5,1.0
+4,"Ctse, Hba-a2, Fam132a, Cldn13, Rhd, Prdx2, Hmbs, Spnb1, Stard10, Tmem14c",0.1206,Erythroid-like And Erythroid Precursor Cells,4.357264527804459e-09,12,heme Metabolism,5.746143859396842e-15,18,1.0
+5,"Apoe, Gata2, Gpr56, Muc13, Txnip, Runx1, S100a10, Lmo4, Nfe2, Dapp1",0.1006,,0.0949744226963291,6,,0.9480617343317351,2,0.6
+6,"Elane, Gstm1, Ctsg, Prtn3, Mpo, Alas1, Srgn, 1190002H23Rik, Pglyrp1, P4hb",0.1166,Neutrophils,0.0400376449467997,6,,0.2150406787484572,4,1.0
+7,"Bat2d, Kiaa0028, Spire1, Mki67, Supt16h, Rrm1, Mbnl1, Caprin1, Myh10, Eif4g2",0.0868,,1.0,3,,0.8414240849011342,4,1.0
+8,"Csde1, Mrpl42, Psmb7, Rps11, Cdc42, Eif2s2, Rpl23, Prdx3, 2810417H13Rik, MRPL33",0.0571,,0.7699346933164902,4,,0.18780235970586362,5,0.2
+9,"Kiaa0028, Canx, Atp8b4, ENSMUSG00000073777, Hyou1, Tiam1, Nin, Bat2d, Pdia6, Rpn1",0.0443,,0.22759397048244884,3,,0.09392884825124305,5,0.0
+10,"Plbd1, Cst3, H2-Aa, Batf3, Cd74, H2-Ab1, Lgals3, NAAA, Lilrb3, Ifi30",0.0148,Dendritic Cells,1.495258167643341e-10,14,Myogenesis,0.016575888165307525,5,1.0
+11,"Pf4, Sdpr, Mrvi1, Plek, Cdcrel-1, Nckap1, Vwf, C1galt1, Rap1b, Rgs18",0.0154,Platelets,2.5261146321960667e-09,14,Coagulation,2.6413901063567753e-05,7,0.0
+12,"Ccl5, Ctsw, Xcl1, Lck, Shisa5, Sh2d2a, Cd7, Tcb, Ahnak, Klrk1",0.0139,Decidual Cells,7.142824289138523e-19,14,Allograft Rejection,4.878559459671663e-07,10,0.0

@@ -1,0 +1,22 @@
+{
+ "dataset": "baron_human",
+ "cells": 8569,
+ "genes": 16359,
+ "label_source": "published / author labels",
+ "k": 18,
+ "standard_minutes": 0.22,
+ "cnmfgpu_minutes_k_scan": 0.59,
+ "labels": 13,
+ "recovered": 12,
+ "partial": 1,
+ "missed": 0,
+ "programs": 18,
+ "programs_cell_type": 11,
+ "programs_sub_state": 7,
+ "programs_shared": 0,
+ "ARI_dominant_program": 0.663,
+ "NMI_dominant_program": 0.792,
+ "ARI_leiden": 0.46,
+ "NMI_leiden": 0.763,
+ "leiden_clusters": 23
+}

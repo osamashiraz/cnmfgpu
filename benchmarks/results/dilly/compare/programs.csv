@@ -1,0 +1,11 @@
+program,top_genes,mean_usage,best_label,auroc,class,labels_using_it,hallmark,hallmark_padj,panglao
+P1,"Dclk1, Pkhd1, Bicc1, Shroom3, Hnf1aos1, Etl4, Magi1, Lurap1l, Ptprd, Ptprt",0.2617,malignant,0.888,cell type,malignant (0.31),,1.0,Parietal Cells
+P2,"Syt16, Xist, Gm36975, Ano7, Tsix, Anxa10, Capn13, Myo5c, AA986860, Adam28",0.1947,malignant,0.8283,sub-state,malignant (0.23),,1.0,Foveolar Cells
+P3,"Dock2, Mertk, Ptprc, Arhgap15, Gm26740, Dock10, 1700112E06Rik, Zeb2, Ctss, Slc8a1",0.0934,TAM,0.9999,cell type,TAM (0.93),Allograft Rejection,1.2023923440081463e-08,Langerhans Cells
+P4,"Lingo2, Nrxn1, Ndst3, Stac, Tmem163, Cdh2, Pde4dip, Cpe, Inpp4b, Scn9a",0.1187,malignant,0.7536,sub-state,malignant (0.14),,0.36473076495953605,Interneurons
+P5,"Grip1, Cd44, Itga2, Rims2, Fam214a, Sox11, Lama3, Fn1, Hmga2, Antxr2",0.118,malignant,0.778,sub-state,malignant (0.14),Epithelial Mesenchymal Transition,4.982779817655352e-09,Myoblasts
+P6,"Pdzrn3, Prickle1, Magi2, Bnc2, Col3a1, Slit3, Kcnma1, Spon1, Kif26b, Col1a2",0.057,CAF,1.0,cell type,"CAF (0.76), pericyte (0.10)",Epithelial Mesenchymal Transition,2.3402380646855354e-18,Hepatic Stellate Cells
+P7,"Cyyr1, Pecam1, Emcn, Ptprm, Shank3, Prex2, Ptprb, Rapgef4, Ptprg, Insr",0.0497,EC,1.0,cell type,EC (0.84),,0.08507966661283882,Endothelial Cells
+P8,"Tpt1, Rps3a1, S100a6, Rps8, Ly6a, Rps14, Rpl9-ps6, Rps16, Gm9843, Rps3",0.0526,malignant,0.7106,shared,,Myc Targets V1,6.329546196922065e-05,
+P9,"Ankib1, Akap9, Fam133b, Cdk6, Slc25a40, Krit1, Abcb1b, Tmem243, 1700109H08Rik, Rundc3b",0.0304,malignant,0.8117,sub-state,,,0.11800366321563477,
+P10,"Pde3a, Dlc1, Trpc6, Ebf1, Prkg1, Itga1, Cacna1c, Pdgfrb, Serpine2, Mir143hg",0.0238,pericyte,1.0,cell type,"CAF (0.12), pericyte (0.78)",Epithelial Mesenchymal Transition,1.1967314107693642e-07,Smooth Muscle Cells

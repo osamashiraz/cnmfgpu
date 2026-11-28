@@ -1,0 +1,22 @@
+{
+ "dataset": "pbmc3k",
+ "cells": 2638,
+ "genes": 13656,
+ "label_source": "published / author labels",
+ "k": 10,
+ "standard_minutes": 0.13,
+ "cnmfgpu_minutes_k_scan": 0.22,
+ "labels": 8,
+ "recovered": 7,
+ "partial": 1,
+ "missed": 0,
+ "programs": 10,
+ "programs_cell_type": 7,
+ "programs_sub_state": 0,
+ "programs_shared": 3,
+ "ARI_dominant_program": 0.712,
+ "NMI_dominant_program": 0.767,
+ "ARI_leiden": 0.634,
+ "NMI_leiden": 0.792,
+ "leiden_clusters": 9
+}

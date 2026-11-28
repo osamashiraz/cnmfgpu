@@ -1,0 +1,22 @@
+{
+ "dataset": "byrnes",
+ "cells": 14458,
+ "genes": 18152,
+ "label_source": "standard pipeline: Leiden clusters annotated with literature marker sets",
+ "k": 24,
+ "standard_minutes": 0.23,
+ "cnmfgpu_minutes_k_scan": 1.15,
+ "labels": 13,
+ "recovered": 10,
+ "partial": 3,
+ "missed": 0,
+ "programs": 24,
+ "programs_cell_type": 13,
+ "programs_sub_state": 1,
+ "programs_shared": 10,
+ "ARI_dominant_program": 0.402,
+ "NMI_dominant_program": 0.671,
+ "ARI_leiden": 0.437,
+ "NMI_leiden": 0.783,
+ "leiden_clusters": 34
+}

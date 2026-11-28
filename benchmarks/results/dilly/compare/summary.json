@@ -1,0 +1,22 @@
+{
+ "dataset": "dilly",
+ "cells": 68479,
+ "genes": 16974,
+ "label_source": "published / author labels",
+ "k": 10,
+ "standard_minutes": 0.7,
+ "cnmfgpu_minutes_k_scan": 3.35,
+ "labels": 5,
+ "recovered": 4,
+ "partial": 1,
+ "missed": 0,
+ "programs": 10,
+ "programs_cell_type": 5,
+ "programs_sub_state": 4,
+ "programs_shared": 1,
+ "ARI_dominant_program": 0.174,
+ "NMI_dominant_program": 0.459,
+ "ARI_leiden": 0.045,
+ "NMI_leiden": 0.343,
+ "leiden_clusters": 22
+}

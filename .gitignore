@@ -1,0 +1,34 @@
+# Python / OS
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+build/
+dist/
+.DS_Store
+
+# Earlier example files with original sample names — never commit
+examples/data/wt_*
+examples/02_wt_tissue.ipynb
+examples/build_wt_example.py
+examples/runs/
+
+# Example tissue crops (90 MB and 52 MB): distributed as release files, not in the git history
+examples/data/*.h5ad
+
+# Public 10x data, fetched by examples/data/download_mouse_brain.sh
+examples/data/mouse_brain/
+
+# Downloaded public data and cNMF run folders (large; rebuilt by the scripts)
+benchmarks/data/*
+!benchmarks/data/download_pancreas.sh
+!benchmarks/data/convert_dilly.R
+!benchmarks/data/build_dilly.py
+!benchmarks/data/genesets.json
+benchmarks/runs/
+
+# Logs (contain local paths) and the internal slide deck
+benchmarks/logs/
+benchmarks/presentations/
+*.log

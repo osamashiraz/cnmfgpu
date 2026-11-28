@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cnmfgpu"
+version = "0.1.0"
+description = "Consensus NMF (cNMF) with a batched GPU (PyTorch) factorisation engine, or the original CPU engine"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = [
+    "cnmf==1.7.1",
+    "torch>=2.2",
+    "scanpy>=1.10",
+    "anndata>=0.10",
+    "numpy",
+    "pandas",
+    "scipy",
+    "scikit-learn",
+]
+
+[project.urls]
+Homepage = "https://github.com/osamashiraz/cnmfgpu"
+Documentation = "https://github.com/osamashiraz/cnmfgpu/tree/main/docs"
+
+[project.optional-dependencies]
+dev = ["pytest", "matplotlib", "seaborn", "nbformat", "nbconvert", "ipykernel", "pyarrow", "igraph", "leidenalg"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

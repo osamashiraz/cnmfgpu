@@ -1,0 +1,103 @@
+"""Tests on simulated data with known programs: every engine recovers them, engines agree, projection reproduces usage."""
+import numpy as np
+import pytest
+
+import cnmfgpu as cg
+
+K = 5
+
+
+@pytest.fixture(scope="module")
+def data():
+    return cg.simulate(n_cells=1200, n_genes=400, n_identity=3, n_activity=2, genes_per_program=30, seed=1)
+
+
+@pytest.fixture(scope="module")
+def runs(data, tmp_path_factory):
+    out = tmp_path_factory.mktemp("runs")
+    res = {}
+    for dev in ("auto", "cpu", "sklearn"):
+        c = cg.ConsensusNMF(str(out), f"sim_{dev}")
+        c.run(data, ks=[K], n_restarts=12, device=dev, n_hvg=400)
+        res[dev] = (c, c.consensus(K, density_threshold=0.5))
+    return res
+
+
+def test_engines_recover_true_programs(data, runs):
+    truth = data.uns["true_spectra"]
+    for dev, (c, p) in runs.items():
+        m = cg.match(truth, p.spectra_tpm)
+        assert m.mutual.all(), dev
+        assert m.r.min() > 0.9, (dev, m)
+
+
+def test_engines_agree(runs):
+    ref = runs["sklearn"][1].spectra_z
+    for dev in ("auto", "cpu"):
+        m = cg.match(ref, runs[dev][1].spectra_z)
+        assert m.mutual.all() and m.r.min() > 0.95, (dev, m)
+
+
+def test_projection_reproduces_usage(data, runs):
+    c, p = runs["auto"]
+    u, fit = cg.project(c, p, data)
+    common = p.usage.index
+    r = [np.corrcoef(u.loc[common, j], p.usage.loc[common, j])[0, 1] for j in p.usage.columns]
+    assert min(r) > 0.999
+    assert np.isfinite(fit).mean() > 0.99
+
+
+def test_k_selection_table(runs):
+    c, _ = runs["auto"]
+    t = c.k_selection()
+    assert {"k", "stability", "prediction_error"} <= set(t.columns)
+
+
+def test_zero_count_genes_do_not_break_usage(tmp_path):
+    a = cg.simulate(n_cells=400, n_genes=200, n_identity=2, n_activity=1, genes_per_program=20, seed=3)
+    import scipy.sparse as sp
+    X = a.X.toarray(); X[:, :5] = 0; a.X = sp.csr_matrix(X)                  # five genes without counts
+    c = cg.ConsensusNMF(str(tmp_path), "zero")
+    c.run(a, ks=[3], n_restarts=6, device="cpu", n_hvg=200)
+    p = c.consensus(3, density_threshold=0.5)
+    assert not p.usage_raw.isna().any().any()
+    assert c.meta["dropped_genes_without_counts"] >= 5
+
+
+def test_numeric_density_threshold_is_used_as_given(runs):
+    c, _ = runs["cpu"]
+    assert c.consensus(K, density_threshold=2).density_threshold == 2.0     # an int must not fall through to the 'auto' rule
+
+
+def test_state_checks_flags_other_cell_type_and_single_sample(tmp_path):
+    """Two 'cell types'; type A is fitted alone. A program made of type B's genes (contamination) and a program used in one
+    sample only must be flagged; a program used in every sample must not."""
+    import anndata as ad
+    import pandas as pd
+    import scipy.sparse as sp
+    rng = np.random.default_rng(0)
+    n, g = 900, 300
+    base = rng.gamma(0.6, 1.0, g) + 0.05
+    prof = {"A": base.copy(), "B": base.copy(), "state": base.copy(), "sample": base.copy()}
+    prof["A"][:30] *= 8; prof["B"][30:60] *= 8; prof["state"][60:90] *= 8; prof["sample"][90:120] *= 8
+    prof = {k_: v / v.sum() for k_, v in prof.items()}
+    sample = np.repeat(["s1", "s2", "s3"], n // 3)
+    w_state = np.where(rng.random(n) < 0.4, 0.4, 0.0)                        # a state present in every sample
+    w_samp = np.where(sample == "s3", 0.4, 0.0)                              # a program carried by one sample
+    w_b = np.where(rng.random(n) < 0.15, 0.4, 0.0)                           # contamination with type B's genes
+    rate_a = ((1 - w_state - w_samp * 0.5 - w_b * 0.5)[:, None] * prof["A"] + w_state[:, None] * prof["state"]
+              + 0.5 * w_samp[:, None] * prof["sample"] + 0.5 * w_b[:, None] * prof["B"])
+    XA = rng.poisson(rate_a * 3000)
+    XB = rng.poisson(np.tile(prof["B"], (300, 1)) * 3000)
+    a = ad.AnnData(X=sp.csr_matrix(np.vstack([XA, XB]).astype(np.float32)),
+                   obs=pd.DataFrame({"cell_type": ["A"] * n + ["B"] * 300, "sample": list(sample) + ["s1"] * 300},
+                                    index=[f"c{i}" for i in range(n + 300)]), var=pd.DataFrame(index=[f"g{j}" for j in range(g)]))
+    c = cg.ConsensusNMF(str(tmp_path), "A")
+    c.run(a[a.obs.cell_type == "A"].copy(), ks=[4], n_restarts=10, device="cpu", n_hvg=300)
+    p = c.consensus(4, density_threshold=0.5)
+    T = cg.state_checks(p, a, "cell_type", "A", sample_key="sample", out_dir=str(tmp_path / "samples"), device="cpu", n_hvg=300, n_restarts=10)
+    top = {q: set(p.spectra_z.loc[q].sort_values(ascending=False).index[:20]) for q in T.index}
+    which = lambda lo, hi: max(top, key=lambda q: len(top[q] & {f"g{j}" for j in range(lo, hi)}))
+    assert "other cell type: B" in T.loc[which(30, 60), "flags"]
+    assert "one sample" in T.loc[which(90, 120), "flags"]
+    assert T.loc[which(60, 90), "flags"] == ""

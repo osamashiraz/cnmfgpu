@@ -1,0 +1,38 @@
+cell type,program,top_genes,mean_usage,cells_high,r_log_counts,other_group,other_group_frac,top_sample,top_sample_share,top_sample_expected,samples_found,samples_found_same_k,samples_tested,flags
+beta,1,IAPP PPP1R1A MSI2 PEG10 IGFBP2 TUBA1B UCHL1 ERO1B,0.3206,1321,0.03,t_cell,0.08,human1,0.59,0.35,0,0,4,not replicated
+beta,2,C1QL1 ABCC8 MAFA KIAA1324 CD81 LAMP1 AES GNAS,0.2202,767,0.03,gamma,0.24,human2,0.48,0.15,0,0,4,not replicated
+beta,3,S100A11 SOD2 ADCYAP1 GAD2 NAMPT NFKBIA HLA-E EHD1,0.1787,729,-0.17,ductal,0.28,human3,0.98,0.31,0,0,4,"one sample, not replicated"
+beta,4,C10orf10 NDRG1 BTG1 EPAS1 CDKN1C VGF CADM1 MEG3,0.1567,486,0.12,quiescent_stellate,0.18,human4,0.93,0.2,0,0,4,"one sample, not replicated"
+beta,5,HERPUD1 DDIT3 TRIB3 HSPA5 PPP1R15A CEBPG CEBPB ZFAND2A,0.1069,264,-0.01,ductal,0.24,human1,0.6,0.35,1,1,4,not replicated
+beta,6,CTRB1 CTRB2 CUZD1 CLPS PRSS1 PNLIPRP1 REG1A CELA3A,0.0098,24,-0.01,acinar,1.0,human3,0.92,0.31,1,1,4,"rare, other cell type: acinar, one sample, not replicated"
+beta,7,C3 ALDOB TCN1 DUOXA1 CLDN14 CHRD MRVI1 DUOXA2,0.006,4,-0.06,ductal,0.96,human3,0.5,0.31,1,1,4,"rare, other cell type: ductal, not replicated"
+beta,8,CD19 HLA-DQA2 BLK MAP4K1 ABI3 SPIB CR2 HLA-DQA1,0.0012,2,-0.06,macrophage,0.68,human3,1.0,0.31,1,1,4,"rare, other cell type: macrophage, one sample, not replicated"
+alpha,1,SPINT2 KIAA1324 HLA-A FXYD2 CRYBA2 FXYD3 SLC29A4 PCSK2,0.2716,865,0.07,macrophage,0.12,human2,0.78,0.29,0,0,4,not replicated
+alpha,2,ACTG1 ACTB GNG4 TNFRSF12A LMNA PDK4 ANXA2 MYADM,0.2502,910,-0.2,activated_stellate,0.22,human3,0.9,0.49,1,0,4,"one sample, not replicated"
+alpha,3,NPNT SURF4 KCTD12 CAMK2G SMOC1 SCG2 KLHL41 SLC7A2,0.224,879,0.14,epsilon,0.1,human3,0.48,0.49,0,0,4,not replicated
+alpha,4,NDRG1 BTG1 LDHA MAPK4 CP LAPTM4B AK4 MIF,0.1277,336,0.17,ductal,0.22,human4,0.76,0.12,0,0,4,not replicated
+alpha,5,SOD2 ICAM1 NFKBIA CXCL8 ZC3H12A NAMPT DDIT4 SNPH,0.1027,263,-0.12,ductal,0.64,human3,0.97,0.49,1,1,4,"other cell type: ductal, one sample, not replicated"
+alpha,6,PRSS2 CPA1 CTRB1 CELA3A CELA3B CTRB2 PRSS1 CLPS,0.0145,34,-0.07,acinar,1.0,human3,0.68,0.49,1,1,4,"other cell type: acinar, not replicated"
+alpha,7,TOP2A SHCBP1 PRR11 OIP5 KIF15 FAM83D KIF14 CENPF,0.0052,6,0.01,activated_stellate,0.7,human2,0.5,0.29,2,2,4,"rare, other cell type: activated_stellate"
+alpha,8,TRBC2 CD6 GIMAP1 S1PR4 MAL HCLS1 CD2 CORO1A,0.004,9,-0.06,t_cell,0.66,human3,0.89,0.49,1,1,4,"rare, other cell type: t_cell, one sample, not replicated"
+ductal,1,TUBA1C ACTB ACTG1 TUBA1B HMGA1 TUBB FLNA LAMC2,0.3215,492,-0.19,quiescent_stellate,0.14,human3,0.74,0.35,0,0,3,not replicated
+ductal,2,SERPINA5 SPP1 SERPING1 ANXA4 CFTR CTSD SERPINA1 ATP1A1,0.2656,416,-0.06,endothelial,0.14,human4,0.41,0.26,1,1,3,not replicated
+ductal,3,SOX4 TUBB3 RAB11FIP1 TMSB4X MGAT4B DUSP4 CDKN2B RNASE1,0.1791,315,0.01,schwann,0.26,human2,0.65,0.28,0,0,3,not replicated
+ductal,4,SPINK1 REG1A PRSS2 CTRB2 PLA2G1B PRSS1 ALDOB REG1B,0.1192,162,0.39,acinar,0.5,human4,0.49,0.26,2,2,3,"depth, other cell type: acinar"
+ductal,5,TFF2 S100A6 C19orf33 TM4SF4 GCNT3 TTLL9 FGF19 TFF1,0.0659,70,-0.08,delta,0.16,human3,0.41,0.35,0,0,3,not replicated
+ductal,6,PTPRN CPE CHGA PCSK1N GNAS SCGN SCG2 PCSK1,0.0337,47,0.02,beta,0.92,human3,0.45,0.35,2,2,3,other cell type: beta
+ductal,7,SERPINB5 NEUROD2 GPR34 TMTC1 NPIPA1 RP1L1 BNIPL ABCA12,0.0084,6,-0.05,activated_stellate,0.2,human1,0.67,0.11,0,0,3,"rare, not replicated"
+ductal,8,SPIB FYB NTM BMX PTGS1 PLG SH2D6 HCK,0.0067,6,-0.1,alpha,0.34,human2,0.5,0.28,1,1,3,"rare, not replicated"
+acinar,1,CUZD1 CELA3A CTRB1 PNLIPRP1 REG1A CLPS CTRC PRSS1,0.4394,734,0.15,beta,0.04,human3,0.93,0.88,1,1,1,replication untested
+acinar,2,ANXA2 S100A11 TMSB10 S100A10 TMSB4X S100A6 CD59 SH3BGRL3,0.3593,619,-0.03,ductal,0.58,human3,0.96,0.88,1,1,1,"other cell type: ductal, replication untested"
+acinar,3,GSTA1 XBP1 HNRNPA1 GSTA2 ENC1 CEL EIF3C ERP27,0.1691,208,-0.07,ductal,0.48,human1,0.51,0.11,0,0,1,replication untested
+acinar,4,THBS2 PDGFRA COL5A2 VCAN IL11 GGT5 SPON2 SERPINE1,0.0108,7,-0.01,activated_stellate,0.96,human3,1.0,0.88,1,1,1,"rare, other cell type: activated_stellate, replication untested"
+acinar,5,HCG14 DCLK1 OLIG1 GRIN2A PRR18 SLIT1 HIST1H4E SLC2A2,0.0123,6,-0.16,beta,0.94,human3,0.83,0.88,1,1,1,"rare, other cell type: beta, replication untested"
+acinar,6,IL24 GPR4 HLA-DPB1 BST2 RASD2 SLC2A3 RUNX3 CXCL5,0.0042,2,-0.11,activated_stellate,0.88,human3,1.0,0.88,1,1,1,"rare, other cell type: activated_stellate, replication untested"
+acinar,7,IL3RA CLEC7A KDR SOAT2 BCL6B TMEM173 GIMAP1 PDE2A,0.0024,1,-0.02,endothelial,0.92,human3,1.0,0.88,1,1,1,"rare, other cell type: endothelial, replication untested"
+acinar,8,CD7 CD69 CD27 CD2 TRBV25-1 TEPP GZMM MAL,0.0025,1,-0.09,alpha,0.6,human3,1.0,0.88,1,1,1,"rare, other cell type: alpha, replication untested"
+delta,1,CPE GCH1 PDK4 CANX PCSK1 PAPPA2 CREM PALLD,0.4397,434,0.26,alpha,0.14,human1,0.49,0.36,0,0,1,replication untested
+delta,2,PCSK1N FXYD2 AES NPDC1 HLA-A KCNK16 CAMK2N1 H1FX,0.385,392,-0.02,gamma,0.22,human2,0.32,0.21,0,0,1,replication untested
+delta,3,IER3 S100A11 NFKBIA TIMP1 LIF LAMB3 CD63 PLAUR,0.1499,132,-0.29,ductal,0.6,human3,0.95,0.27,0,0,1,"other cell type: ductal, one sample, replication untested"
+delta,4,REG1B RAB43 IRX1 HTR3A TMPRSS2 PVRL4 SH3RF2 PROSER2,0.0174,5,-0.03,ductal,0.94,human3,0.8,0.27,1,1,1,"rare, other cell type: ductal, one sample, replication untested"
+delta,5,LCP1 TPSAB1 KIT TPSB2 CPA3 RGS1 SLC18A2 GRIP2,0.008,2,-0.02,mast,0.9,human4,1.0,0.17,0,0,1,"rare, other cell type: mast, one sample, replication untested"

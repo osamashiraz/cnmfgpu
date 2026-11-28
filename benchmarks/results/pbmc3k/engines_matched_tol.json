@@ -1,0 +1,8 @@
+{
+ "sklearn_tol1e-6_minutes": 1.1,
+ "mutual": 9,
+ "r_min": 0.1051,
+ "r_median": 0.9994,
+ "labels_recovered": 6,
+ "ARI": 0.699
+}

@@ -1,0 +1,13 @@
+program,top_genes,mean_usage,best_label,auroc,class,labels_using_it,hallmark,hallmark_padj,panglao
+P1,"Mt2, Mt1, Car1, Prdx6, Atpif1, Mthfd1, Mrpl52, Sphk1, Aqp1, Blvrb",0.1863,Ery,0.9446,cell type,"Ery (0.39), MEP (0.15)",Myc Targets V1,0.0029621274224958345,
+P2,"H2afy, Cd34, Flt3, Cd27, Tmem176b, Coro2a, Eltd1, Psmb8, Trf, Slco3a1",0.1186,GMP,0.9583,cell type,"Baso (0.23), GMP (0.50), Mk (0.13), Mo (0.15)",KRAS Signaling Up,0.022844364596675666,
+P3,"F13a1, Slpi, Ly6c2, Lgals1, Csf1r, Tifab, Ly86, Fcer1g, Irf8, Tyrobp",0.1251,Baso,0.8246,cell type,"Baso (0.34), DC (0.13), Mo (0.30)",KRAS Signaling Up,0.022844364596675666,Osteoclasts
+P4,"Ctse, Hba-a2, Fam132a, Cldn13, Rhd, Prdx2, Hmbs, Spnb1, Stard10, Tmem14c",0.1206,Ery,0.8777,sub-state,Ery (0.28),heme Metabolism,5.746143859396842e-15,Erythroid-like And Erythroid Precursor Cells
+P5,"Apoe, Gata2, Gpr56, Muc13, Txnip, Runx1, S100a10, Lmo4, Nfe2, Dapp1",0.1006,MEP,0.9707,cell type,"Baso (0.12), GMP (0.16), MEP (0.50), Mk (0.25)",,0.9480617343317351,
+P6,"Elane, Gstm1, Ctsg, Prtn3, Mpo, Alas1, Srgn, 1190002H23Rik, Pglyrp1, P4hb",0.1166,Neu,0.9697,cell type,"Mo (0.28), Neu (0.62)",,0.2150406787484572,Neutrophils
+P7,"Bat2d, Kiaa0028, Spire1, Mki67, Supt16h, Rrm1, Mbnl1, Caprin1, Myh10, Eif4g2",0.0868,Ery,0.8393,sub-state,"Ery (0.15), MEP (0.14)",,0.8414240849011342,
+P8,"Csde1, Mrpl42, Psmb7, Rps11, Cdc42, Eif2s2, Rpl23, Prdx3, 2810417H13Rik, MRPL33",0.0571,Ery,0.6011,shared,,,0.18780235970586362,
+P9,"Kiaa0028, Canx, Atp8b4, ENSMUSG00000073777, Hyou1, Tiam1, Nin, Bat2d, Pdia6, Rpn1",0.0443,Mo,0.7385,shared,,,0.09392884825124305,
+P10,"Plbd1, Cst3, H2-Aa, Batf3, Cd74, H2-Ab1, Lgals3, NAAA, Lilrb3, Ifi30",0.0148,DC,1.0,cell type,DC (0.70),Myogenesis,0.016575888165307525,Dendritic Cells
+P11,"Pf4, Sdpr, Mrvi1, Plek, Cdcrel-1, Nckap1, Vwf, C1galt1, Rap1b, Rgs18",0.0154,Mk,0.9711,cell type,Mk (0.29),Coagulation,2.6413901063567753e-05,Platelets
+P12,"Ccl5, Ctsw, Xcl1, Lck, Shisa5, Sh2d2a, Cd7, Tcb, Ahnak, Klrk1",0.0139,Lymph,1.0,cell type,Lymph (0.70),Allograft Rejection,4.878559459671663e-07,Decidual Cells

@@ -1,0 +1,12 @@
+metaprogram,programs,tumours,top_genes,hallmark,classical_genes,mesenchymal_genes,pEMT_genes,cycling_genes,amplified_genes
+MP1,3,3,"Rpl18, Gm9843, Rps27a, Rps14, Rps3, Rps24, Rps5, Rpl9-ps6, Rps8, Rps10, Rps19, Rpsa",Myc Targets V1,Tff2,,,,
+MP2,5,5,"S100a6, mt-Co3, mt-Atp6, Krt8, mt-Co1, Clu, Hsp90ab1, Rps8, mt-Co2, mt-Cytb, Prdx1, Tmsb4x",,Tff1,,,,
+MP3,3,3,"Mecom, Cftr, Pik3c2g, Tenm1, Kcne3, Acnat1, Naaladl2, Fmn1, Prom1, Shroom3, Galnt7, Iqgap2",,,,,,
+MP4,7,7,"Slc8a1, Dock10, Ptprc, Dock2, Ctss, Zeb2, Tgfbi, Myo1f, Inpp5d, Lcp1, Cd84, Gm26740",Allograft Rejection; KRAS Signaling Up,,,,,
+MP5,5,5,"Dlc1, Kcnma1, Col5a2, Lhfp, Slit3, Col8a1, Fndc1, Bnc2, Tnc, Pdzrn3, Pcsk5, Ebf1",Epithelial Mesenchymal Transition; UV Response Dn; Angiogenesis,,,,,
+MP6,5,5,"Cp, Pdgfd, Rora, Bicc1, Kalrn, Pkhd1, Sctr, Zbtb20, Sox6, Dcdc2a, Slco3a1, Lama4",,,,,,
+MP7,9,9,"Rad51b, Cenpp, Diaph3, Cit, Top2a, Efcab11, Tpx2, Casc5, Cdca2, Racgap1, Anln, Kif20b",G2-M Checkpoint; Mitotic Spindle; E2F Targets,,,,"Mki67, Top2a",
+MP8,3,3,"Ero1l, Egln1, Egln3, Slc2a1, Npepps, Ndrg1, Vegfa, Bnip3, Tiparp, Itpk1, 9530026P05Rik, Mbnl2",Hypoxia; Glycolysis; TNF-alpha Signaling via NF-kB,,,,,
+MP9,3,3,"Ankib1, Krit1, Slc25a40, Fam133b, Abcb1b, Abcb1a, Ndst3, 1700109H08Rik, Cdk6, Tmem243, Akap9, Pex1",G2-M Checkpoint; Mitotic Spindle; E2F Targets,,,,"Mki67, Top2a","Cdk6, Abcb1a, Abcb1b"
+MP10,3,3,"Itga2, Itgav, Rtn4, Itgb6, Actn1, Cd44, Abtb2, Myh9, Map4k4, Myo10, Msn, Flnb",Apical Junction; Hypoxia; Epithelial Mesenchymal Transition,,,,,
+MP11,4,4,"Hmga2, Antxr2, Apbb2, Unc13c, Msn, Tiam2, Rbms1, Il34, Ndst3, Erc2, Myo10, Ppfibp1",Epithelial Mesenchymal Transition; UV Response Dn; Apical Junction,,Zeb1,,,

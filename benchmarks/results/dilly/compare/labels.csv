@@ -1,0 +1,6 @@
+label,cells,best_program,auroc,status,marker_overlap,marker_overlap_p,shared_markers,programs_used_inside
+CAF,2801,P6,1.0,recovered,27,7.868667886368924e-59,"Adamts12, Adgrd1, Bnc2, Cdh11, Col1a1, Col1a2, Col3a1, Col5a2, Fbn1, Fndc1, Fstl1, Kcnma1","P6 (0.76), P10 (0.12)"
+EC,2657,P7,1.0,recovered,37,5.619101682005622e-91,"Adamts9, Adgrl4, Arhgap31, Arl15, Calcrl, Col4a1, Col4a2, Cyyr1, Dgkh, Dysf, Emcn, Eng",P7 (0.84)
+TAM,4284,P3,0.9999,recovered,36,1.79392247860938e-87,"1700112E06Rik, Apbb1ip, Arhgap15, Arhgap24, Cd84, Ctss, Dab2, Dock10, Dock2, Fcgr2b, Gab2, Gm26740",P3 (0.93)
+malignant,58039,P1,0.888,partial,13,7.526412958030387e-23,"Alcam, Chd9, Etl4, Glis3, Lurap1l, Magi1, Onecut2, Pkhd1, Prom1, Ptprd, Shroom3, Sorbs2","P1 (0.31), P2 (0.23), P5 (0.14), P4 (0.14)"
+pericyte,698,P10,1.0,recovered,19,4.635165623566078e-37,"Adamts12, Arhgap6, Cacna1c, Cald1, Col5a2, Col6a3, Dlc1, Dmd, Ebf1, Itga1, Lhfp, Mark1","P10 (0.78), P6 (0.10)"

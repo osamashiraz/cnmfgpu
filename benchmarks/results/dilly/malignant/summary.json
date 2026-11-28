@@ -1,0 +1,17 @@
+{
+ "malignant_nuclei": 58039,
+ "tumours": 17,
+ "k": 20,
+ "programs": 20,
+ "tumour_programs": 132,
+ "metaprograms": 11,
+ "programs_matching_a_metaprogram_J>=0.2": 9,
+ "hits": {
+  "Early MRTX1133": [],
+  "MRTX1133 resistant": [
+   "P7",
+   "P8",
+   "P12"
+  ]
+ }
+}

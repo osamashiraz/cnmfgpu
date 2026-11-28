@@ -1,0 +1,134 @@
+{
+ "auto_seed15": {
+  "labels_recovered": 6,
+  "ARI": 0.697,
+  "FCGR3A_auroc": 0.894,
+  "FCGR3A_program": false
+ },
+ "auto_seed16": {
+  "labels_recovered": 7,
+  "ARI": 0.692,
+  "FCGR3A_auroc": 0.973,
+  "FCGR3A_program": false
+ },
+ "auto_seed17": {
+  "labels_recovered": 7,
+  "ARI": 0.692,
+  "FCGR3A_auroc": 0.972,
+  "FCGR3A_program": false
+ },
+ "sklearn_seed15": {
+  "labels_recovered": 7,
+  "ARI": 0.712,
+  "FCGR3A_auroc": 0.997,
+  "FCGR3A_program": true
+ },
+ "sklearn_seed16": {
+  "labels_recovered": 7,
+  "ARI": 0.712,
+  "FCGR3A_auroc": 0.997,
+  "FCGR3A_program": true
+ },
+ "sklearn_seed17": {
+  "labels_recovered": 7,
+  "ARI": 0.712,
+  "FCGR3A_auroc": 0.997,
+  "FCGR3A_program": true
+ },
+ "auto_seed18": {
+  "labels_recovered": 7,
+  "ARI": 0.711,
+  "FCGR3A_auroc": 0.997,
+  "FCGR3A_program": true
+ },
+ "auto_seed19": {
+  "labels_recovered": 7,
+  "ARI": 0.713,
+  "FCGR3A_auroc": 0.997,
+  "FCGR3A_program": true
+ },
+ "auto_seed20": {
+  "labels_recovered": 7,
+  "ARI": 0.711,
+  "FCGR3A_auroc": 0.997,
+  "FCGR3A_program": true
+ },
+ "auto_seed21": {
+  "labels_recovered": 7,
+  "ARI": 0.713,
+  "FCGR3A_auroc": 0.997,
+  "FCGR3A_program": true
+ },
+ "auto_seed22": {
+  "labels_recovered": 7,
+  "ARI": 0.711,
+  "FCGR3A_auroc": 0.997,
+  "FCGR3A_program": true
+ },
+ "auto_seed23": {
+  "labels_recovered": 6,
+  "ARI": 0.699,
+  "FCGR3A_auroc": 0.894,
+  "FCGR3A_program": false
+ },
+ "auto_seed24": {
+  "labels_recovered": 7,
+  "ARI": 0.712,
+  "FCGR3A_auroc": 0.997,
+  "FCGR3A_program": true
+ },
+ "sklearn_seed18": {
+  "labels_recovered": 7,
+  "ARI": 0.712,
+  "FCGR3A_auroc": 0.997,
+  "FCGR3A_program": true
+ },
+ "sklearn_seed19": {
+  "labels_recovered": 7,
+  "ARI": 0.712,
+  "FCGR3A_auroc": 0.997,
+  "FCGR3A_program": true
+ },
+ "sklearn_seed20": {
+  "labels_recovered": 7,
+  "ARI": 0.712,
+  "FCGR3A_auroc": 0.997,
+  "FCGR3A_program": true
+ },
+ "sklearn_seed21": {
+  "labels_recovered": 7,
+  "ARI": 0.712,
+  "FCGR3A_auroc": 0.997,
+  "FCGR3A_program": true
+ },
+ "sklearn_seed22": {
+  "labels_recovered": 7,
+  "ARI": 0.712,
+  "FCGR3A_auroc": 0.997,
+  "FCGR3A_program": true
+ },
+ "sklearn_seed23": {
+  "labels_recovered": 7,
+  "ARI": 0.712,
+  "FCGR3A_auroc": 0.997,
+  "FCGR3A_program": true
+ },
+ "sklearn_seed24": {
+  "labels_recovered": 6,
+  "ARI": 0.698,
+  "FCGR3A_auroc": 0.894,
+  "FCGR3A_program": false
+ },
+ "auto_seed14": {
+  "labels_recovered": 7,
+  "ARI": 0.712,
+  "FCGR3A_auroc": 0.997,
+  "FCGR3A_program": true
+ },
+ "sklearn_seed14": {
+  "labels_recovered": 6,
+  "ARI": 0.699,
+  "FCGR3A_auroc": 0.895,
+  "FCGR3A_program": false
+ }
+}

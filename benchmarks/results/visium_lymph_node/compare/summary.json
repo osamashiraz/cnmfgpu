@@ -1,0 +1,22 @@
+{
+ "dataset": "visium_lymph_node",
+ "cells": 4035,
+ "genes": 22411,
+ "label_source": "standard pipeline: Leiden clusters annotated with literature marker sets",
+ "k": 16,
+ "standard_minutes": 0.15,
+ "cnmfgpu_minutes_k_scan": 0.47,
+ "labels": 9,
+ "recovered": 7,
+ "partial": 1,
+ "missed": 1,
+ "programs": 16,
+ "programs_cell_type": 8,
+ "programs_sub_state": 3,
+ "programs_shared": 5,
+ "ARI_dominant_program": 0.327,
+ "NMI_dominant_program": 0.468,
+ "ARI_leiden": 0.963,
+ "NMI_leiden": 0.982,
+ "leiden_clusters": 10
+}

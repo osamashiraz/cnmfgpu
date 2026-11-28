@@ -1,0 +1,21 @@
+{
+ "dataset": "visium_lymph_node",
+ "cells": 4035,
+ "genes": 22411,
+ "gpu_minutes_all_k": 0.72,
+ "k_chosen": 16,
+ "k_rule": "largest k with stability >= 0.8, else most stable",
+ "programs_with_celltype_term": 13,
+ "programs_with_hallmark_term": 15,
+ "engines_sklearn_minutes": 8.81,
+ "engines_gpu_minutes": 0.26,
+ "engines_speedup": 33.7,
+ "engines_sklearn_factorize_min": 8.721,
+ "engines_gpu_factorize_min": 0.155,
+ "engines_programs_mutual": 16.0,
+ "engines_spectra_r_min": 0.9544,
+ "engines_usage_r_min": 0.9711,
+ "programs_found_in_all_halves": 5,
+ "programs_found_in_ge80pct_halves": 5,
+ "morans_i_median": 0.529
+}

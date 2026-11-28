@@ -1,0 +1,25 @@
+program,top_genes,mean_usage,best_label,auroc,class,labels_using_it,hallmark,hallmark_padj,panglao
+P1,"6330403K07Rik, Mdk, Tshz2, Sfrp1, Cdkn1c, Gap43, Sfr1, Ptn, Rps3a1, Slc25a4",0.4461,unassigned,0.826,cell type,"Erythroid (0.16), Mesenchyme (0.60), Mesothelium (0.25), Neural crest / Schwann (0.20), Pericyte / smooth muscle (0.46), unassigned (0.73)",Epithelial Mesenchymal Transition,0.0006389766663500548,Osteocytes
+P2,"Dcn, Postn, Sparc, Mfap5, Gsn, Lum, Clec3b, S100a10, Dlk1, Col1a2",0.0965,Mesenchyme,0.9457,cell type,"Mesenchyme (0.24), Pericyte / smooth muscle (0.11)",Epithelial Mesenchymal Transition,3.488626032006161e-20,Fibroblasts
+P3,"Serpina6, Cpa2, Cpa1, Ptf1a, Gstm1, Cckar, Hmga1, Tmem97, P2rx1, Serpini2",0.0853,Acinar,0.9851,cell type,"Acinar (0.71), Ductal / trunk (0.15), Pericyte / smooth muscle (0.11)",mTORC1 Signaling,3.918636512814058e-05,Acinar Cells
+P4,"Slc9a3r1, Upk3b, Cav1, Hspb1, Igfbp2, Sbspon, Igfbp5, Gpm6a, Tm4sf5, Aldh1a2",0.0774,Mesothelium,0.9566,cell type,Mesothelium (0.54),Epithelial Mesenchymal Transition,0.0044157752620894155,Mesothelial Cells
+P5,"Spp1, Cldn3, Gsta3, 1700011H14Rik, Krt18, Clu, Atp1b1, Lurap1l, Sox9, Dcdc2a",0.0503,Ductal / trunk,0.9995,cell type,Ductal / trunk (0.62),,0.09760250346684438,Ductal Cells
+P6,"Ube2c, Birc5, Hmgb2, Ccnb1, H2afx, Nusap1, Cdk1, Cdca8, Cenpf, Tuba1b",0.0532,Pericyte / smooth muscle,0.7267,shared,Pericyte / smooth muscle (0.13),G2-M Checkpoint,7.445528392466815e-42,Gamma Delta T Cells
+P7,"Slc38a5, Tmem27, Gcg, Ttr, Irx2, Sct, Fam183b, Rbp4, Pyy, Zcchc18",0.0348,Fev-high endocrine progenitor,0.9972,cell type,"Beta (0.18), Fev-high endocrine progenitor (0.56)",Pancreas Beta Cells,4.875335457929824e-08,Alpha Cells
+P8,"Neurog3, Btbd17, Igfbpl1, Pax4, Neurod2, Gadd45a, Cck, Tox3, Krt7, Rph3al",0.0258,Endocrine progenitor (Neurog3),0.9987,cell type,"Endocrine progenitor (Neurog3) (0.67), Fev-high endocrine progenitor (0.12)",Pancreas Beta Cells,4.875335457929824e-08,Enteroendocrine Cells
+P9,"Ltb, Xlr4a, Psmb8, Ptprcap, Il7r, Cd160, Cd82, Pdcd1, Prr29, Xlr4b",0.0175,Neural crest / Schwann,0.646,shared,,Allograft Rejection,0.0022622508743115758,T Cells
+P10,"Ins2, Ins1, Ppp1r1a, Iapp, Nnat, Npy, G6pc2, Arhgap36, Pcsk2, Slc30a8",0.019,Beta,0.9996,cell type,"Beta (0.64), Fev-high endocrine progenitor (0.12)",Pancreas Beta Cells,1.6822697774214372e-18,Beta Cells
+P11,"Plvap, Esam, Cdh5, Pecam1, Emcn, Icam2, Cldn5, Egfl7, Aplnr, Fabp4",0.0175,Endothelium,1.0,cell type,Endothelium (0.77),KRAS Signaling Up,0.006693840656436296,Endothelial Cells
+P12,"Car2, Hba-a1, Gypa, Slc4a1, Cldn13, Hbb-bt, Trim10, Hemgn, Rhd, Fech",0.0178,Erythroid,0.9995,cell type,Erythroid (0.63),heme Metabolism,1.7602761259102537e-44,Erythroid-like And Erythroid Precursor Cells
+P13,"C1qc, Fcrls, C1qb, Mrc1, Lgmn, Pf4, Ctsb, C1qa, Gatm, Csf1r",0.0071,Neural crest / Schwann,0.6804,shared,Immune (0.19),Allograft Rejection,0.0002742556993956625,Macrophages
+P14,"Ms4a6c, Ctsc, Ctss, Lyz2, Clec4a3, Ccr2, Clec4a1, Ms4a4c, Ifi202b, Ms4a6d",0.0086,Immune,0.8027,cell type,Immune (0.26),Allograft Rejection,1.2561611894436454e-05,Monocytes
+P15,"Cpa3, Smpx, Hdc, Il1rl1, Slc45a3, Srgn, Hs3st1, Adora3, Il4, Gata2",0.0068,Immune,0.6613,shared,Immune (0.16),Allograft Rejection,8.78457327217315e-07,Mast Cells
+P16,"Phox2a, Rtn1, Stmn3, Dlx2, Slc10a4, Tlx2, Hmx2, Hmx3, Dlx5, Myl1",0.0072,Neural crest / Schwann,0.9999,cell type,Neural crest / Schwann (0.36),,0.20874248850448812,Enteric Neurons
+P17,"Actg2, Mylk, Acta2, Cnn1, Tagln, Myh11, Myl9, Tpm2, Ckm, Sh3bgr",0.0076,Pericyte / smooth muscle,0.835,cell type,,Myogenesis,1.3182432034705285e-13,Smooth Muscle Cells
+P18,"Cd74, H2-Ab1, H2-Aa, H2-Eb1, H2-DMb1, H2-DMa, Cst3, Plbd1, Bcl2a1a, Tnni2",0.0039,Immune,0.5951,shared,,Allograft Rejection,0.00032595256704558915,Dendritic Cells
+P19,"Mzb1, Vpreb3, Igll1, Vpreb1, Chchd10, Cd79a, Cd19, Cd79b, Tifa, Arl5c",0.005,unassigned,0.6258,shared,,Allograft Rejection,0.00484015081156768,B Cells
+P20,"Ccl9, Cd200r4, Ccl3, Mcpt8, Lilr4b, Cyp4f18, Osm, Ms4a2, Nlrp3, Alox15",0.0032,Immune,0.7155,shared,,TNF-alpha Signaling via NF-kB,4.930615352859116e-09,Basophils
+P21,"Cela2a, Cela3b, Ctrb1, Cpb1, Rnase1, Pdia2, Try4, Zg16, Erp27, Sycn",0.0042,Acinar,0.8087,sub-state,,,0.314529256820152,Acinar Cells
+P22,"S100a8, S100a9, Pglyrp1, Lcn2, Anxa1, Trem3, Hp, Ltf, Ngp, Ifitm6",0.003,Immune,0.675,shared,Immune (0.10),Allograft Rejection,0.02514921965752355,Neutrophils
+P23,"Gp5, Treml1, Alox12, Gp6, Clec1b, Tmem40, Ctla2a, Gata1, Cd226, Ly6g6f",0.0011,Endothelium,0.6199,shared,,Coagulation,0.014532458961590809,Platelets
+P24,"Elane, Ms4a3, Prtn3, Mpo, Ctsg, Prss57, Fcnb, Cebpe, Olr1, Alas1",0.0012,Neural crest / Schwann,0.5967,shared,,,0.9129687638893266,Erythroblasts

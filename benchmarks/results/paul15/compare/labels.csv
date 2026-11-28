@@ -1,0 +1,10 @@
+label,cells,best_program,auroc,status,marker_overlap,marker_overlap_p,shared_markers,programs_used_inside
+Baso,369,P3,0.8246,partial,21,9.815901007556894e-28,"Anxa2, Arpc1b, Coro1a, Csf1r, Emb, F13a1, Fcer1g, Gnai2, Irf8, Lgals1, Ly6e, Ly86","P3 (0.34), P2 (0.23), P5 (0.12)"
+DC,30,P10,1.0,recovered,30,4.338897592176339e-47,"5430435G22Rik, Actb, Anxa2, Anxa6, Cd52, Cd74, Coro1a, Crip1, Cst3, Ctss, H2-Aa, H2-Ab1","P10 (0.70), P3 (0.13)"
+Ery,1095,P1,0.9446,recovered,19,5.434268700221047e-24,"2210023G05Rik, Aqp1, Atp1b2, Atpif1, Blvrb, Car1, Car2, Cox6b2, Glrx5, Hdgf, Klf1, Mrpl52","P1 (0.39), P4 (0.28), P7 (0.15)"
+GMP,216,P2,0.9583,recovered,20,7.733889568016516e-26,"Cd27, Cd34, Coro2a, Dctpp1, Eltd1, Etv6, Flt3, Fxyd5, Gpr56, H2afy, Igfbp4, Lcp1","P2 (0.50), P5 (0.16)"
+Lymph,31,P12,1.0,recovered,29,9.984797481615654e-45,"Actb, Ahnak, Anxa2, Ccl5, Cd2, Cd52, Cd7, Ctsw, Epsti1, Ets1, Fcer1g, Gimap6",P12 (0.70)
+MEP,167,P5,0.9707,recovered,29,9.984797481615654e-45,"Akap13, Apoe, BC029331, Cbfa2t3, F2r, Fam65a, Galnt6, Gata2, Gnb2l1, Gpr56, Grb2, H2-T10","P5 (0.50), P1 (0.15), P7 (0.14)"
+Mk,68,P11,0.9711,recovered,17,1.8993246714819947e-20,"Cd9, Cdcrel-1, Gp9, Itga2b, Itgb3, Lat, Mef2c, Mpl, Nrgn, Pbx1, Pf4, Plek","P11 (0.29), P5 (0.25), P2 (0.13)"
+Mo,559,P6,0.8968,partial,20,7.733889568016516e-26,"Adssl1, Alas1, Arhgdib, Calr, Ctsg, Elane, Fcgr3, Gpi1, Gstm1, Hp, Hsp90b1, Lbp","P3 (0.30), P6 (0.28), P2 (0.15)"
+Neu,186,P6,0.9697,recovered,34,4.015132063146819e-57,"1190002H23Rik, Adssl1, Alas1, Arhgdib, C3, Calr, Cd63, Cebpe, Ctsg, Elane, Emilin1, Fcgr3",P6 (0.62)

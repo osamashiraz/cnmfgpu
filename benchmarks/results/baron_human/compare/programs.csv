@@ -1,0 +1,19 @@
+program,top_genes,mean_usage,best_label,auroc,class,labels_using_it,hallmark,hallmark_padj,panglao
+P1,"IAPP, INS, HADH, ERO1B, PPP1R1A, SCGN, ELMO1, NKX6-1, SURF4, MSI2",0.1737,beta,0.9629,cell type,beta (0.51),Pancreas Beta Cells,1.2114680348376073e-11,Beta Cells
+P2,"TM4SF4, PCSK2, GCG, TMEM176B, CRYBA2, TMEM176A, SPINT2, FXYD3, KIAA1324, SLC29A4",0.1455,alpha,0.9615,cell type,"alpha (0.45), epsilon (0.18), gamma (0.21)",Pancreas Beta Cells,0.011360845163177627,Alpha Cells
+P3,"PDK4, MUC13, PALLD, GNG4, LMCD1, SYT5, MRC1, RGS4, AP1S2, GRIA3",0.1464,alpha,0.8354,sub-state,"alpha (0.37), beta (0.10)",,0.14422600998470675,Alpha Cells
+P4,"DLK1, C10orf10, CDKN1C, MEG3, SIX3, CADM1, TSC22D1, SYT7, RHOBTB3, TIMP2",0.0853,beta,0.9069,sub-state,beta (0.23),Hypoxia,0.0011101046355661143,Beta Cells
+P5,"CLPS, CELA3A, CTRB1, CELA3B, CTRC, PLA2G1B, PRSS1, CPA2, CELA2A, KLK1",0.0849,acinar,0.9992,cell type,acinar (0.68),KRAS Signaling Dn,0.005057501452388736,Acinar Cells
+P6,"KRT7, LAMC2, ANXA2, HMGA1, S100A11, S100A16, KRT19, FLNA, ACTB, S100A10",0.0782,ductal,0.8632,sub-state,"acinar (0.10), ductal (0.40), schwann (0.16)",Apical Junction,1.360474070597976e-11,Basal Cells
+P7,"SST, LEPR, RBP4, SEC11C, LY6H, DPYSL3, BCHE, BAIAP3, CALB1, RGS2",0.0877,delta,0.9937,cell type,"delta (0.68), epsilon (0.55), gamma (0.51), schwann (0.22)",Pancreas Beta Cells,0.011360845163177627,Delta Cells
+P8,"SERPINA5, ANXA4, CFTR, SERPING1, SFRP5, ATP1A1, SLC4A4, CLDN10, AMBP, TSPAN8",0.0459,ductal,0.8894,cell type,ductal (0.30),,0.07482238022574371,Ductal Cells
+P9,"ALDOB, REG3A, LGALS2, CFB, SDC4, RARRES2, OLFM4, C3, C15orf48, DUOXA2",0.0393,acinar,0.8457,sub-state,"acinar (0.12), ductal (0.14)",Xenobiotic Metabolism,7.51496992076703e-05,Acinar Cells
+P10,"PLVAP, ACVRL1, FLT1, PECAM1, HSPG2, ENG, CD93, VWF, PODXL, ESAM",0.0271,endothelial,1.0,cell type,endothelial (0.75),KRAS Signaling Up,0.001143856114248799,Endothelial Cells
+P11,"FGF2, INHBA, CSF3, IL11, IL6, GFPT2, CXCL3, MEDAG, IL33, TFPI2",0.0235,schwann,0.9734,sub-state,"activated_stellate (0.27), quiescent_stellate (0.11), schwann (0.24)",Epithelial Mesenchymal Transition,2.3519658794289147e-14,Fibroblasts
+P12,"COL5A1, COL6A3, COL1A1, BGN, COL1A2, COL6A1, CRLF1, COL6A2, SPARC, COL3A1",0.0221,activated_stellate,0.9773,cell type,"activated_stellate (0.52), schwann (0.10)",Epithelial Mesenchymal Transition,5.1061333393748834e-42,Pancreatic Stellate Cells
+P13,"ADCY3, NDUFA4L2, RGS5, GJA4, EDNRA, ADIRF, CSRP2, OLFML2A, KLF9, IFITM2",0.0192,quiescent_stellate,0.9995,cell type,quiescent_stellate (0.60),Notch Signaling,0.005007764146302549,Pericytes
+P14,"TPSAB1, CD37, LTC4S, GATA2, CPA3, TPSB2, RAC2, CD22, KIT, MS4A2",0.0059,mast,0.9997,cell type,mast (0.85),Allograft Rejection,0.0007640473947410153,B Cells Memory
+P15,"CTSB, MS4A7, LILRB4, GPR183, SRGN, MCEMP1, TYROBP, LSP1, FCER1G, TNFRSF1B",0.0046,schwann,0.9818,cell type,macrophage (0.35),Inflammatory Response,3.944204924442167e-06,Macrophages
+P16,"C1QA, HLA-DMB, C1QB, ACP5, FGL2, MPEG1, C1QC, MS4A6A, HLA-DRA, LILRA5",0.0045,macrophage,0.9231,cell type,macrophage (0.47),Allograft Rejection,5.69212836493299e-09,Langerhans Cells
+P17,"KLK6, LY6D, SERPINB5, KLK7, S100A2, CERS3, KLK5, KRT13, MUC4, TMPRSS4",0.0033,schwann,0.8533,sub-state,,KRAS Signaling Dn,0.0003432220066387189,Keratinocytes
+P18,"TOP2A, SHCBP1, BIRC5, UBE2C, CENPF, NEK2, CCNB2, CDK1, CCNA2, CDC20",0.003,epsilon,0.8906,sub-state,,G2-M Checkpoint,2.1794699921049554e-40,Gamma Delta T Cells

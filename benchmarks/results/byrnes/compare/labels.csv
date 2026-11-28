@@ -1,0 +1,14 @@
+label,cells,best_program,auroc,status,marker_overlap,marker_overlap_p,shared_markers,programs_used_inside
+Acinar,982,P3,0.9851,recovered,32,4.487962026205165e-75,"Aldh1b1, Asns, Bex4, Cckar, Cel, Cela1, Clps, Cpa1, Cpa2, Cpn1, Dhx34, Gamt",P3 (0.71)
+Beta,205,P10,0.9996,recovered,28,1.3440890425519096e-62,"1700086L19Rik, Atp2a2, C2cd4b, Chga, Cryba2, Gch1, Gng12, Iapp, Ins1, Ins2, Mafb, Manf","P10 (0.64), P7 (0.18)"
+Ductal / trunk,815,P5,0.9995,recovered,33,2.4362960012079197e-78,"1700011H14Rik, Acot1, Adamts1, Ambp, Atp1b1, Bicc1, Cldn3, Cldn6, Cldn7, Clu, Cyr61, Dbi","P5 (0.62), P3 (0.15)"
+Endocrine progenitor (Neurog3),313,P8,0.9987,recovered,27,1.2864171213889107e-59,"2010107G23Rik, Btbd17, Cck, Cldn6, Cystm1, Ffar2, Foxa3, Gadd45a, Gdpd1, Gpx2, Hes6, Igfbpl1",P8 (0.67)
+Endothelium,209,P11,1.0,recovered,29,1.240523842949847e-65,"Aplnr, Cav2, Cdh5, Cldn5, Clec14a, Crip2, Ecscr, Egfl7, Emcn, Eng, Esam, Fabp4",P11 (0.77)
+Erythroid,279,P12,0.9995,recovered,28,1.3440890425519096e-62,"Alad, Alas2, Blvrb, Bpgm, Car2, Cldn13, Ctse, Fam210b, Fech, Fth1, Gpx1, Gypa","P12 (0.63), P1 (0.16)"
+Fev-high endocrine progenitor,619,P7,0.9972,recovered,30,1.0083998859027388e-68,"1700086L19Rik, Aplp1, Bex2, Cpe, Cystm1, Fam183b, Gch1, Gnas, Gpx3, Hepacam2, Hmgn3, Isl1","P7 (0.56), P8 (0.12), P10 (0.12)"
+Immune,332,P14,0.8027,partial,11,7.33729501350987e-19,"Cebpb, Coro1a, Ctsc, Fcer1g, Lgals3, Lyz2, Ncf4, Pld4, Sat1, Tmsb4x, Tyrobp","P14 (0.26), P13 (0.19), P15 (0.16), P22 (0.10)"
+Mesenchyme,5206,P2,0.9457,recovered,20,3.4530416507140465e-40,"Cd63, Col1a1, Col1a2, Col3a1, Col6a1, Col6a2, Cthrc1, Dcn, Dlk1, Fstl1, Gsn, Laptm4a","P1 (0.60), P2 (0.24)"
+Mesothelium,1468,P4,0.9566,recovered,30,1.0083998859027388e-68,"Alad, Aldh1a2, Aprt, Bcam, Cav1, Cd81, Cryab, Egfl6, Ezr, Fbln2, Fis1, Hspb1","P4 (0.54), P1 (0.25)"
+Neural crest / Schwann,140,P16,0.9999,recovered,8,9.056458227456835e-13,"Ascl1, Dlx2, Dpysl3, Gap43, Phox2b, Tlx2, Tuba1a, Uchl1","P16 (0.36), P1 (0.20)"
+Pericyte / smooth muscle,408,P17,0.835,partial,7,7.090561441712557e-11,"Acta2, Cnn2, Cox4i2, Myl9, Ndufa4l2, Sept4, Tpm2","P1 (0.46), P6 (0.13), P2 (0.11), P3 (0.11)"
+unassigned,3482,P1,0.826,partial,18,4.35728940330792e-35,"6330403K07Rik, Emilin1, Gap43, Hmga2, Lmo4, Marcksl1, Npm1, Rpl23a, Rps27a, Rps3a1, Rps5, Sfr1",P1 (0.73)

@@ -1,0 +1,22 @@
+{
+ "dataset": "paul15",
+ "cells": 2730,
+ "genes": 3451,
+ "label_source": "published / author labels",
+ "k": 12,
+ "standard_minutes": 0.1,
+ "cnmfgpu_minutes_k_scan": 0.34,
+ "labels": 9,
+ "recovered": 7,
+ "partial": 2,
+ "missed": 0,
+ "programs": 12,
+ "programs_cell_type": 8,
+ "programs_sub_state": 2,
+ "programs_shared": 2,
+ "ARI_dominant_program": 0.449,
+ "NMI_dominant_program": 0.589,
+ "ARI_leiden": 0.329,
+ "NMI_leiden": 0.568,
+ "leiden_clusters": 11
+}
