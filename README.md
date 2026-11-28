@@ -18,7 +18,7 @@ outlier tail; pass a number to use it as given).
 
 ## Why this package
 
-I made this GPU version of cNMF to speed up my own analyses on macOS. cNMF is slow on spatial data. A tissue section has 100,000 or more cells, and cNMF fits the same model many times (30 or more
+I made this GPU version of cNMF to speed up my own analyses on macOS. cNMF is slow on spatial data. A tissue section can have 100,000s to millions of cells, and cNMF fits the same model many times (30 or more
 restarts at each of several k), one restart after another. While I was testing parameters on a laptop, each scan over k took so long
 that it was hard to try things: on a tissue crop of 145,582 cells, the restarts of a single k take 15 min with cNMF on 8 processes,
 and 21 min on a public 63,000-cell mouse brain section.
