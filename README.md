@@ -290,7 +290,7 @@ If you already use omicverse on an NVIDIA GPU, its cNMF may serve you as well; I
 
 ## How to cite
 
-Shah O. S. (2026). *cnmfgpu: consensus NMF on the GPU, benchmarked against original cNMF* (version 0.1.0).
+Shah O. S. (2026). *cnmfgpu: GPU-accelerated consensus NMF for single-cell and spatial transcriptomics* (version 0.1.0).
 https://github.com/osamashiraz/cnmfgpu
 
 Please also cite cNMF (Kotliar et al. 2019, below): the method, and all code except the factorisation engine, are theirs.

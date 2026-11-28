@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use cnmfgpu, please cite it as below, and cite cNMF (Kotliar et al. 2019), whose method and code it builds on."
-title: "cnmfgpu: consensus NMF on the GPU, benchmarked against original cNMF"
+title: "cnmfgpu: GPU-accelerated consensus NMF for single-cell and spatial transcriptomics"
 type: software
 authors:
   - family-names: Shah
