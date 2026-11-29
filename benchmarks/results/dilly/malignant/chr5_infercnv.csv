@@ -1,0 +1,18 @@
+sample,group,flagged_nuclei,infercnv_chr5_unflagged,own_tumour_pct_unflagged,infercnv_chr5_flagged,pct_unflagged_above_flagged_median,own_tumour_pct_flagged
+KPC_3323,MRTX1133 resistant,123,0.116,89.0,0.279,8.4,92.0
+KPC_3379,MRTX1133 resistant,3293,0.231,82.0,0.722,0.0,90.0
+KPC_3395,Vehicle,0,0.012,79.0,,,
+KPC_3421L,MRTX1133 resistant,0,0.015,98.0,,,
+KPC_3421S,MRTX1133 resistant,31,0.025,87.0,0.571,0.0,45.0
+KPC_3422,Vehicle,0,0.021,72.0,,,
+KPC_3441,MRTX1133 resistant,6,0.06,89.0,,,
+KPC_3518,Vehicle,0,0.019,77.0,,,
+KPC_3587,Vehicle,0,0.016,95.0,,,
+KPC_3600,MRTX1133 resistant,486,0.094,82.0,0.451,0.2,65.0
+KPC_3716,Vehicle,0,-0.001,87.0,,,
+KPC_3767,Early MRTX1133,11,0.042,95.0,,,
+KPC_3777,Early MRTX1133,14,0.104,93.0,,,
+KPC_3917,Early MRTX1133,1,0.037,78.0,,,
+KPC_3920,Early Vehicle,4,0.046,70.0,,,
+KPC_3947,Early Vehicle,24,0.032,86.0,0.178,4.3,71.0
+KPC_3975,Early Vehicle,1,0.033,95.0,,,

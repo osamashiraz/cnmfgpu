@@ -83,6 +83,85 @@ donor were at first left unflagged and are now marked `replication untested`; an
 chosen k, now accepts a match at any k from 2 up to it (one donor supports fewer programs than four). The second change moved one
 program in one donor; the stricter count is kept in `samples_found_same_k`.
 
+## Worked example: malignant nuclei of KPC tumours
+
+Data: Dilly et al. 2024 (GSE269313), single-nucleus RNA-seq of 17 KPC pancreatic tumour samples, untreated or treated with the
+KRAS G12D inhibitor MRTX1133. The 58,039 nuclei that the authors labelled malignant were taken as the subset (their labels, not a
+clustering done here). NMF was run inside each tumour (k 4 to 9) and each program summarised by its 50 top genes. Programs of
+different tumours were grouped when their gene lists overlap (Jaccard >= 0.2, average linkage), and a group was kept when it has
+programs from at least 3 tumours. The paper used the same design with scikit-learn NMF; this is not a like-for-like repeat.
+Scripts: `benchmarks/run_dilly_malignant.py`, `benchmarks/dilly_vs_paper.py`, `benchmarks/dilly_chr5_region.py`,
+`benchmarks/dilly_cnv_check.py`.
+
+![Programs that recur across tumours, and the chr5 region per nucleus](img/dilly_tumour_programs.png)
+
+The 17 fits gave 132 programs. They form 82 groups, 11 of which have programs from at least 3 tumours (50 programs); 60 groups
+are a single program of one tumour.
+
+- **The paper's six metaprograms.** All six come back. Genes shared between the two 50-gene lists (the paper's are in its
+  Table S8): cell cycle 30, hypoxia 31, classical 31, mesenchymal 26, neural-like progenitor 27, partial EMT 23. The partial-EMT
+  program also carries mitochondrial genes here, so nucleus quality may add to it. A seventh, adhesion program (*Itga2*,
+  *Itgb6*, *Cd44*) shares 18 genes with the paper's mesenchymal list.
+- **A block of neighbouring genes.** One group is a run of chr5 genes around *Cdk6*, *Abcb1a* and *Abcb1b* (16 to 27 of the 50
+  top genes lie within 10 Mb; no other program has more than 13). It appears in three MRTX1133-resistant samples and in no other sample.
+  The paper found amplification of this region in resistant tumours by exome sequencing and inferCNV.
+- **Other cells or unresolved.** A macrophage-gene program is most likely other cells or doublets inside the malignant label
+  (the paper also dropped an immune program). The collagen / matrix program is in nuclei that keep *Cdh1* but carry fibroblast
+  genes (*Dcn*, *Pdgfra*, *Col1a1*, *Col3a1*) at about a tenth of the level in the fibroblasts of the same data, which fits
+  doublets or fibroblast RNA at least as well as a tumour-cell state. A ribosomal program is unexplained. None was tested further.
+
+**Checking the chr5 block without NMF.** For every malignant nucleus, the counts of all 40 expressed genes of the region were
+divided by the nucleus' total counts and compared with the median over all malignant nuclei (lower panel of the figure):
+
+| Resistant sample | Nuclei above 3x the median | NMF program | Paper (amplification) |
+|---|---|---|---|
+| KPC_3379 | 94 % (3,293) | yes | yes |
+| KPC_3600 | 14 % (486) | yes | yes, a subclone of 13 % |
+| KPC_3323 | 6 % (123) | no | no (*Yap1* only) |
+| KPC_3421S | 1.5 % (31) | yes | no (*Myc* in the other lesion, KPC_3421L) |
+| KPC_3421L, KPC_3441 | 0 to 0.1 % | no | no |
+| the 11 other samples | 0 to 0.5 % | no | no |
+
+In the flagged nuclei of KPC_3323 and KPC_3421S, 38 and 40 of the 40 genes are raised more than 2-fold, and the raised stretch
+differs from that of KPC_3379 (where *Cdk14* to *Zfp804b* is not raised), so they are unlikely to be stray nuclei of that tumour.
+NMF and the direct check each miss one: NMF finds the block in 31 nuclei of KPC_3421S but not in the 123 of KPC_3323.
+
+**Checking with inferCNV.** inferCNV (infercnvpy, non-malignant nuclei as reference, 50-gene windows; 8 s for 68,479 nuclei)
+was run on all nuclei, and the nuclei flagged above were compared with the rest of their tumour
+(`benchmarks/dilly_cnv_check.py infercnv`):
+
+| Sample | inferCNV value at the region, flagged / other nuclei | Flagged nuclei whose profile elsewhere in the genome is closest to their own tumour (other nuclei) |
+|---|---|---|
+| KPC_3379 | 0.72 / 0.23 | 90 % (82 %) |
+| KPC_3600 | 0.45 / 0.09 | 65 % (82 %) |
+| KPC_3323 | 0.28 / 0.12 | 92 % (89 %) |
+| KPC_3421S | 0.57 / 0.03 | 45 % (87 %) |
+
+Reference cells are at 0.01 (sd 0.04). inferCNV sees the gain in the flagged nuclei of all four samples. In KPC_3323 it is
+weaker than in the others and the flagged nuclei are clearly that tumour's own. In KPC_3421S the gain is strong, but only 14 of
+the 31 nuclei look like the rest of that sample elsewhere in the genome, so their origin is not settled. inferCNV uses the same
+expression data, so this is a second method, not independent evidence; DNA from these tumours would be.
+
+The same idea as a function: `cg.gene_blocks` flags programs whose top genes are neighbours on a chromosome, and
+`cg.region_scores` does the per-cell check. On the 132 per-tumour programs `gene_blocks` flags nine: the three chr5 programs, the
+*Yap1* program of KPC_3323, and five more (chr3, chr7 and chr1 in KPC_3441, chr8 in KPC_3600, chr14 in KPC_3323) that the per-cell
+check does not support. A flag is a prompt to look, not a call.
+
+What this does and does not show:
+
+- NMF inside the tumour subset recovers known states and the expression footprint of a reported amplification, without being
+  given gene lists or treatment labels. The genes are known ones, not new biomarkers.
+- The direct check gives 14 % for KPC_3600, where the paper's inferCNV gives 13 %. Small subclones with the same gain in
+  KPC_3323 and KPC_3421S, which the paper does not report, remain a hypothesis: two expression-based methods agree, no DNA was
+  analysed here, and 31 nuclei is few.
+- Counts are samples, not animals: KPC_3421L and KPC_3421S are two lesions of one mouse (the paper's Table S7), so the resistant
+  group is 5 mice. The pattern was noticed after looking at the results, the 3x threshold was chosen then too, and resistant
+  tumours were collected much later than vehicle tumours. It is a description, not a test of resistance.
+- The grouping sits near its threshold: the three block programs share a quarter of their genes (Jaccard 0.25 to 0.27). At a
+  cut-off of 0.25 nine groups recur and the block is still one of them; at 0.3 seven recur and the block is no longer grouped.
+- Other single-tumour programs are sex genes, heat shock, acinar RNA or immune cells.
+- The treatment comparisons did not hold up in this re-analysis (see [benchmarks](benchmarks.md)).
+
 ## Requirements and safeguards
 
 Collected from four independent reviews of this proposal (single-cell, spatial, cancer and developmental biology).

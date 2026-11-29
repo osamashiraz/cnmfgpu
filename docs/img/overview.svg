@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="310" viewBox="0 0 960 310" font-family="Helvetica, Arial, sans-serif">
+<rect x="0" y="0" width="960" height="310" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="120" y="40" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold">Counts</text>
+<text x="360" y="40" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold">NMF restarts on the GPU</text>
+<text x="600" y="40" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold">Consensus</text>
+<text x="840" y="40" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold">Programs and usage</text>
+<rect x="87" y="62" width="15" height="15" rx="2" fill="#e6e9ee" stroke="none" stroke-width="1"/>
+<rect x="104" y="62" width="15" height="15" rx="2" fill="#2a78d6" stroke="none" stroke-width="1"/>
+<rect x="121" y="62" width="15" height="15" rx="2" fill="#e6e9ee" stroke="none" stroke-width="1"/>
+<rect x="138" y="62" width="15" height="15" rx="2" fill="#8fb8ea" stroke="none" stroke-width="1"/>
+<rect x="87" y="79" width="15" height="15" rx="2" fill="#8fb8ea" stroke="none" stroke-width="1"/>
+<rect x="104" y="79" width="15" height="15" rx="2" fill="#e6e9ee" stroke="none" stroke-width="1"/>
+<rect x="121" y="79" width="15" height="15" rx="2" fill="#0b2e5c" stroke="none" stroke-width="1"/>
+<rect x="138" y="79" width="15" height="15" rx="2" fill="#e6e9ee" stroke="none" stroke-width="1"/>
+<rect x="87" y="96" width="15" height="15" rx="2" fill="#e6e9ee" stroke="none" stroke-width="1"/>
+<rect x="104" y="96" width="15" height="15" rx="2" fill="#8fb8ea" stroke="none" stroke-width="1"/>
+<rect x="121" y="96" width="15" height="15" rx="2" fill="#e6e9ee" stroke="none" stroke-width="1"/>
+<rect x="138" y="96" width="15" height="15" rx="2" fill="#2a78d6" stroke="none" stroke-width="1"/>
+<rect x="87" y="113" width="15" height="15" rx="2" fill="#2a78d6" stroke="none" stroke-width="1"/>
+<rect x="104" y="113" width="15" height="15" rx="2" fill="#e6e9ee" stroke="none" stroke-width="1"/>
+<rect x="121" y="113" width="15" height="15" rx="2" fill="#8fb8ea" stroke="none" stroke-width="1"/>
+<rect x="138" y="113" width="15" height="15" rx="2" fill="#e6e9ee" stroke="none" stroke-width="1"/>
+<rect x="87" y="130" width="15" height="15" rx="2" fill="#e6e9ee" stroke="none" stroke-width="1"/>
+<rect x="104" y="130" width="15" height="15" rx="2" fill="#0b2e5c" stroke="none" stroke-width="1"/>
+<rect x="121" y="130" width="15" height="15" rx="2" fill="#e6e9ee" stroke="none" stroke-width="1"/>
+<rect x="138" y="130" width="15" height="15" rx="2" fill="#8fb8ea" stroke="none" stroke-width="1"/>
+<text x="120" y="172" font-size="11" fill="#5b6770" text-anchor="middle">cells × genes</text>
+<text x="120" y="187" font-size="11" fill="#5b6770" text-anchor="middle">single-cell or spatial</text>
+<rect x="319" y="60" width="46" height="70" rx="3" fill="#dbe8f8" stroke="#2a78d6" stroke-width="1"/>
+<rect x="328" y="64" width="46" height="70" rx="3" fill="#dbe8f8" stroke="#2a78d6" stroke-width="1"/>
+<rect x="337" y="68" width="46" height="70" rx="3" fill="#dbe8f8" stroke="#2a78d6" stroke-width="1"/>
+<rect x="346" y="72" width="46" height="70" rx="3" fill="#dbe8f8" stroke="#2a78d6" stroke-width="1"/>
+<rect x="355" y="76" width="46" height="70" rx="3" fill="#2a78d6" stroke="#2a78d6" stroke-width="1"/>
+<text x="360" y="172" font-size="11" fill="#5b6770" text-anchor="middle">30 restarts per k, run as one batch</text>
+<text x="360" y="187" font-size="11" fill="#5b6770" text-anchor="middle">Apple MPS, NVIDIA CUDA or CPU</text>
+<circle cx="566.0" cy="78.0" r="4.5" fill="#2a78d6"/>
+<circle cx="578.0" cy="72.0" r="4.5" fill="#2a78d6"/>
+<circle cx="580.0" cy="88.0" r="4.5" fill="#2a78d6"/>
+<circle cx="568.0" cy="92.0" r="4.5" fill="#2a78d6"/>
+<circle cx="590.0" cy="80.0" r="4.5" fill="#2a78d6"/>
+<circle cx="622.0" cy="90.0" r="4.5" fill="#e08a2b"/>
+<circle cx="634.0" cy="84.0" r="4.5" fill="#e08a2b"/>
+<circle cx="636.0" cy="100.0" r="4.5" fill="#e08a2b"/>
+<circle cx="624.0" cy="104.0" r="4.5" fill="#e08a2b"/>
+<circle cx="612.0" cy="100.0" r="4.5" fill="#e08a2b"/>
+<circle cx="590.0" cy="124.0" r="4.5" fill="#3a9a6b"/>
+<circle cx="602.0" cy="118.0" r="4.5" fill="#3a9a6b"/>
+<circle cx="604.0" cy="134.0" r="4.5" fill="#3a9a6b"/>
+<circle cx="592.0" cy="138.0" r="4.5" fill="#3a9a6b"/>
+<circle cx="580.0" cy="130.0" r="4.5" fill="#3a9a6b"/>
+<circle cx="642.0" cy="134.0" r="4.5" fill="#c3c9d1"/>
+<circle cx="556.0" cy="120.0" r="4.5" fill="#c3c9d1"/>
+<text x="600" y="172" font-size="11" fill="#5b6770" text-anchor="middle">restarts clustered, outliers dropped</text>
+<text x="600" y="187" font-size="11" fill="#5b6770" text-anchor="middle">cNMF&#x27;s own code</text>
+<rect x="800" y="68" width="84" height="13" rx="3" fill="#2a78d6" stroke="none" stroke-width="1"/>
+<rect x="800" y="92" width="62" height="13" rx="3" fill="#e08a2b" stroke="none" stroke-width="1"/>
+<rect x="800" y="116" width="44" height="13" rx="3" fill="#3a9a6b" stroke="none" stroke-width="1"/>
+<text x="840" y="172" font-size="11" fill="#5b6770" text-anchor="middle">gene scores for each program</text>
+<text x="840" y="187" font-size="11" fill="#5b6770" text-anchor="middle">usage of each program per cell</text>
+<path d="M196 105 L276 105" fill="none" stroke="#8a94a0" stroke-width="1.5"/>
+<path d="M275 100 L284 105 L275 110 Z" fill="#8a94a0" stroke="none" stroke-width="1"/>
+<path d="M436 105 L516 105" fill="none" stroke="#8a94a0" stroke-width="1.5"/>
+<path d="M515 100 L524 105 L515 110 Z" fill="#8a94a0" stroke="none" stroke-width="1"/>
+<path d="M676 105 L756 105" fill="none" stroke="#8a94a0" stroke-width="1.5"/>
+<path d="M755 100 L764 105 L755 110 Z" fill="#8a94a0" stroke="none" stroke-width="1"/>
+<path d="M40 212 L920 212" fill="none" stroke="#e1e5ea" stroke-width="1"/>
+<text x="40" y="238" font-size="12" fill="#1f2933" text-anchor="start">One k, 30 restarts, 145,582-cell tissue crop, MacBook Pro (M3 Pro)</text>
+<text x="40" y="264" font-size="11" fill="#1f2933" text-anchor="start">cNMF, 8 processes</text>
+<rect x="170" y="253" width="580" height="14" rx="3" fill="#b8bec7" stroke="none" stroke-width="1"/>
+<text x="758" y="264" font-size="11" fill="#1f2933" text-anchor="start">15 min</text>
+<text x="40" y="288" font-size="11" fill="#1f2933" text-anchor="start">cnmfgpu</text>
+<rect x="170" y="277" width="99" height="14" rx="3" fill="#2a78d6" stroke="none" stroke-width="1"/>
+<text x="277" y="288" font-size="11" fill="#1f2933" text-anchor="start">2.6 min</text>
+<text x="920" y="288" font-size="11" fill="#5b6770" text-anchor="end">same programs as original cNMF</text>
+</svg>

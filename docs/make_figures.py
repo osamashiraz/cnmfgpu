@@ -165,6 +165,69 @@ def dilly():
     save(fig, "dilly_per_tumour.png")
 
 
+def metaprogram_members():
+    """Per-tumour programs grouped into metaprograms, as in benchmarks/run_dilly_malignant.py (Jaccard of top-50 genes, >= 3 tumours)."""
+    from scipy.cluster.hierarchy import fcluster, linkage
+    from scipy.spatial.distance import squareform
+    tp = json.load(open(os.path.join(RES, "dilly", "malignant", "tumour_programs.json")))
+    names = list(tp)
+    J = np.array([[len(set(tp[x]) & set(tp[y])) / len(set(tp[x]) | set(tp[y])) for y in names] for x in names])
+    D = 1 - J
+    np.fill_diagonal(D, 0)
+    lab = fcluster(linkage(squareform(D, checks=False), "average"), t=0.8, criterion="distance")
+    out = []
+    for cl in sorted(set(lab)):
+        tum = {names[i].rsplit("_P", 1)[0] for i in np.flatnonzero(lab == cl)}
+        if len(tum) >= 3:
+            out.append(tum)
+    return out
+
+
+def tumour():
+    D = os.path.join(RES, "dilly", "malignant")
+    PT = pd.read_csv(os.path.join(D, "per_tumour_usage.csv"), index_col=0)
+    R = pd.read_csv(os.path.join(D, "chr5_region_per_tumour.csv"), index_col=0)      # benchmarks/dilly_chr5_region.py
+    order = ["Early Vehicle", "Early MRTX1133", "Vehicle", "MRTX1133 resistant"]
+    PT = PT.sort_values("group", key=lambda s: s.map(order.index), kind="stable")
+    mem = metaprogram_members()
+    # index in metaprograms.csv, name, genes shown, kind: 1 tumour-cell state, 2 genomic block, 0 other cells or unresolved; names of the first six from the paper's Table S8 (results/dilly/malignant/metaprograms_vs_paper.csv)
+    MPS = [(6, "Cell cycle", "Top2a, Diaph3, Cit", 1), (7, "Hypoxia", "Vegfa, Slc2a1, Ndrg1", 1), (2, "Classical", "Cftr, Prom1, Mecom", 1),
+           (10, "Mesenchymal", "Hmga2, Zeb1", 1), (5, "Neural-like progenitor", "Rora, Pkhd1, Sox6", 1),
+           (1, "Partial EMT", "S100a6, Krt8, mt-Co1", 1), (9, "Adhesion", "Itga2, Itgb6, Cd44", 1),
+           (8, "Chr5 gene block", "Cdk6, Abcb1a, Abcb1b", 2), (4, "Collagen / matrix", "Col5a2, Slit3, Col8a1", 0),
+           (3, "Macrophage genes", "Ptprc, Dock2, Ctss", 0), (0, "Ribosomal", "Rps, Rpl", 0)]
+    COL = {1: BLUE, 2: ORANGE, 0: GREY}
+    T = list(PT.index)
+    fig, (ax, bx) = plt.subplots(2, 1, figsize=(10.5, 6.0), sharex=True, gridspec_kw={"height_ratios": [len(MPS), 1.3], "hspace": 0.16})
+    for r, (i, name, genes, kind) in enumerate(MPS):
+        ax.axhline(r, color="#e7e6e2", lw=0.8, zorder=0)
+        xs = [T.index(t) for t in mem[i] if t in T]
+        ax.scatter(xs, [r] * len(xs), s=80, color=COL[kind], zorder=2)
+    ax.set_yticks(range(len(MPS)), [f"{n}  ({g})" for _, n, g, _ in MPS], fontsize=8.5)
+    ax.set_ylim(len(MPS) - 0.5, -0.5)
+    ax.set_title("Programs found again in at least 3 tumours (NMF run inside each tumour's malignant nuclei)", pad=24)
+    fig.text(0.9, 0.0, "blue: tumour-cell state (the first six are the paper's metaprograms)    orange: block of neighbouring genes    grey: other cells or unresolved",
+             ha="right", va="top", fontsize=8, color=INK2)
+    v = R.pct_high.reindex(T).values
+    bx.imshow(v[None, :], cmap="Oranges", vmin=0, vmax=40, aspect="auto")
+    for j, x in enumerate(v):
+        if x >= 1:
+            bx.text(j, 0, f"{x:.0f}" if x >= 10 else f"{x:.1f}", ha="center", va="center", fontsize=8, color="white" if x > 25 else INK)
+    bx.set_yticks([0], ["% of nuclei"], fontsize=8.5)
+    bx.set_title("Without NMF: nuclei with the chr5 region (40 genes) above 3x the median  (values >= 1 % printed)")
+    bx.set_xticks(range(len(T)), [t.replace("KPC_", "") for t in T], rotation=55, ha="right", fontsize=8)
+    cuts = np.cumsum(PT.group.value_counts().reindex(order).values)
+    for a in (ax, bx):
+        for b in cuts[:-1]:
+            a.axvline(b - 0.5, color=INK2, lw=0.8)
+        for s in a.spines.values():
+            s.set_visible(False)
+        a.tick_params(length=0)
+    for lo, hi, g in zip(np.r_[0, cuts[:-1]], cuts, order):
+        ax.text((lo + hi - 1) / 2, -0.7, g.replace("MRTX1133 resistant", "MRTX1133-resistant"), ha="center", va="bottom", fontsize=8.5, color=INK)
+    save(fig, "dilly_tumour_programs.png")
+
+
 def states():
     f = os.path.join(EX, "states_baron_checks.csv")
     if not os.path.exists(f):
@@ -204,7 +267,7 @@ def states():
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
-    for f in (speed, labels, halves, engines, dilly, states):
+    for f in (speed, labels, halves, engines, dilly, tumour, states):
         try:
             f()
         except FileNotFoundError as e:

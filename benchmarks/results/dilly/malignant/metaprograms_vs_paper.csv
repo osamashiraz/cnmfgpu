@@ -1,0 +1,12 @@
+metaprogram,top_genes,Cell cycle,Classical,Hypoxia,Mesenchymal,Neural-like progenitor,pEMT
+MP1,"Rpl18, Gm9843, Rps27a, Rps14, Rps3, Rps24",0,0,0,0,0,6
+MP2,"S100a6, mt-Co3, mt-Atp6, Krt8, mt-Co1, Clu",0,0,0,0,0,23
+MP3,"Mecom, Cftr, Pik3c2g, Tenm1, Kcne3, Acnat1",0,31,0,0,3,0
+MP4,"Slc8a1, Dock10, Ptprc, Dock2, Ctss, Zeb2",0,0,0,0,1,0
+MP5,"Dlc1, Kcnma1, Col5a2, Lhfp, Slit3, Col8a1",0,0,0,5,5,0
+MP6,"Cp, Pdgfd, Rora, Bicc1, Kalrn, Pkhd1",0,2,1,0,27,0
+MP7,"Rad51b, Cenpp, Diaph3, Cit, Top2a, Efcab11",30,0,0,0,0,0
+MP8,"Ero1l, Egln1, Egln3, Slc2a1, Npepps, Ndrg1",0,0,31,0,1,0
+MP9,"Ankib1, Krit1, Slc25a40, Fam133b, Abcb1b, Abcb1a",7,0,2,10,0,0
+MP10,"Itga2, Itgav, Rtn4, Itgb6, Actn1, Cd44",0,0,2,18,1,1
+MP11,"Hmga2, Antxr2, Apbb2, Unc13c, Msn, Tiam2",0,0,4,26,0,1

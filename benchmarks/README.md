@@ -16,6 +16,9 @@ largest k with stability >= 0.8, else the most stable k; programs read by their 
 | `run_speed.py [workers]` | factorisation time of one k: GPU, PyTorch on the CPU, cNMF with 1 and N processes | `results/speed.csv` |
 | `run_compare.py <dataset>` | standard pipeline (normalise, 2,000 HVG, PCA, kNN, Leiden, UMAP, Wilcoxon markers) vs cnmfgpu vs reference labels, six datasets | `results/<dataset>/compare/` |
 | `run_dilly_malignant.py` | malignant nuclei of the Dilly KPC tumours: pooled programs, per-sample programs and metaprograms, treatment tests | `results/dilly/malignant/` |
+| `dilly_chr5_region.py` | per-nucleus expression of the chr5 *Cdk6 / Abcb1* region in the malignant nuclei, without NMF | `results/dilly/malignant/chr5_region_per_tumour.csv` |
+| `dilly_vs_paper.py table_s8.csv` | recurring programs against the paper's metaprogram gene lists (Table S8, not redistributed) | `results/dilly/malignant/metaprograms_vs_paper.csv` |
+| `dilly_cnv_check.py blocks` / `infercnv` | programs made of neighbouring genes (`cg.gene_blocks`); inferCNV at the chr5 region for the flagged nuclei (needs `infercnvpy`) | `results/dilly/malignant/gene_blocks.csv`, `chr5_infercnv.csv` |
 | `build_compare_notebooks.py` | builds and executes `notebooks/00_overview.ipynb` – `06_dilly.ipynb` (text in `notebook_text.py`, `dilly_cells.py`, `overview_cells.py`) | `notebooks/` |
 
 In `results/summary.csv`, `engines_speedup` is for the whole run (prepare, factorise, combine, k selection); the speed tables in the

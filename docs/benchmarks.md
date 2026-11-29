@@ -146,7 +146,7 @@ section, which is not independent replication.
 - *Further structure*: ten small programs with the genes of fetal haematopoietic cell types (expected biology); several rest on
   fewer than 25 cells and most of their usage comes from the E17 sample.
 
-**Dilly KPC tumours treated with MRTX1133** (snRNA-seq; 17 samples, probably 16 mice)
+**Dilly KPC tumours treated with MRTX1133** (snRNA-seq; 17 samples from 16 mice)
 
 ![Malignant programs per tumour sample](img/dilly_per_tumour.png)
 
@@ -155,8 +155,14 @@ section, which is not independent replication.
   programs are made of neighbouring genes that match amplifications the paper found by exome sequencing and inferCNV —
   *Cdk6 / Abcb1a / Abcb1b* (chr5; 74 % of usage from resistant KPC_3379) and *Yap1 / Birc2 / Birc3* (chr9; resistant KPC_3323
   only). No copy-number analysis was done here: the amplification is the paper's finding, the expression program only matches it.
+- *Per-tumour fits, against the paper's gene lists (Table S8)*: all six metaprograms come back, with 23 to 31 of 50 genes
+  shared (`results/dilly/malignant/metaprograms_vs_paper.csv`).
+- *Per-tumour fits*: the *Cdk6 / Abcb1a / Abcb1b* block is a program of its own in three resistant samples (KPC_3379, KPC_3421S,
+  KPC_3600) and in no other sample; the pooled fit shows it only in KPC_3379. A per-nucleus check without NMF finds the region
+  raised in 94 %, 1.5 % and 14 % of their nuclei, and in 6 % of KPC_3323, which NMF missed. Figure and limits in
+  [states inside a cluster](states-within-clusters.md#worked-example-malignant-nuclei-of-kpc-tumours).
 - *Not reproduced*: the shift at 3 days of treatment (the group means move as published, but each is carried by one tumour, no
-  test passes FDR with 3 vs 3, and the groups differ by sex); partial EMT as one program (the paper's state shares come from a
+  test passes FDR with 3 vs 3, and the groups differ by sex); partial EMT as one program of the pooled fit (the per-tumour fits do give it; the paper's state shares come from a
   different method, so this is not a like-for-like test). Scoring the paper's state genes per tumour gives no significant effect
   either (p 0.15–0.84).
 - *Exploratory*: two programs are lower in resistant than in vehicle tumours (*Egfr / Itga2 / Hmgcs1* and *Sox6 / Rora / Nr5a2*;

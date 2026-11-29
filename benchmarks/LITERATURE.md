@@ -54,6 +54,10 @@ the gene lists used to score the papers' states in the notebooks are short lists
   robust programs and metaprograms was not re-verified. State shares come from template-based state calls, not NMF usage. Amplifications
   were called from exome sequencing and inferCNV (Cdk6 / Abcb1a/b in KPC_3379 and a subclone of KPC_3600; Yap1 in a clone of KPC_3323;
   Myc in KPC_3421L).
+- Checked later against the full text and supplement (PMC11528210): Table S8 has 50 genes for each of six metaprograms (cell cycle,
+  classical, hypoxia, mesenchymal, neural-like progenitor, pEMT); Table S7A lists KPC_3421 as one mouse; Fig. 4H gives the drivers
+  for the snRNA-seq tumours as Cdk6 / Abcb1a/b (KPC_3379; KPC_3600 clone 3, 13 % of malignant cells), Yap1 (KPC_3323 clone 1, 48 %),
+  Myc (KPC_3421), none for KPC_3441.
 - Treatment: early MRTX1133 depletes mesenchymal and enriches classical cells; resistant tumours are pEMT (60 %) and mesenchymal (30 %);
   cycling cells are classical early and pEMT / mesenchymal at resistance; genetic drivers (Kras, Myc, Yap1, Cdk6, Abcb1 amplification)
   co-evolve with pEMT.

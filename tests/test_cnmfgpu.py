@@ -1,6 +1,9 @@
 """Tests on simulated data with known programs: every engine recovers them, engines agree, projection reproduces usage."""
+import anndata
 import numpy as np
+import pandas as pd
 import pytest
+import scipy.sparse as sp
 
 import cnmfgpu as cg
 
@@ -101,3 +104,22 @@ def test_state_checks_flags_other_cell_type_and_single_sample(tmp_path):
     assert "other cell type: B" in T.loc[which(30, 60), "flags"]
     assert "one sample" in T.loc[which(90, 120), "flags"]
     assert T.loc[which(60, 90), "flags"] == ""
+
+
+def test_gene_blocks_and_region_scores():
+    rng = np.random.default_rng(0)
+    genes = [f"g{i}" for i in range(2000)]
+    pos = pd.DataFrame({"chromosome": np.repeat([str(c) for c in range(1, 11)], 200), "start": np.tile(np.arange(200) * 500_000, 10)}, index=genes)
+    block = genes[400:420]                                         # 20 neighbours on chromosome 3, 10 Mb
+    spread = list(rng.choice(genes, 50, replace=False))
+    out = cg.gene_blocks({"amplicon": block + spread[:30], "state": spread}, pos, n_null=200)
+    assert out.loc["amplicon", "block"] and out.loc["amplicon", "chromosome"] == "3" and out.loc["amplicon", "n_block"] >= 20
+    assert not out.loc["state", "block"]
+    X = rng.poisson(1.0, (600, 2000)).astype(float)
+    sample = np.repeat(["a", "b", "c"], 200)
+    X[:60, 400:420] *= 6                                           # a subclone of 60 cells in sample a carries the gain
+    ad = anndata.AnnData(sp.csr_matrix(X), obs=pd.DataFrame({"sample": sample}, index=[f"c{i}" for i in range(600)]), var=pd.DataFrame(index=genes))
+    reg = cg.region_genes(ad, pos, 3, 0, 9.9)
+    assert reg == block
+    ratio, tab = cg.region_scores(ad, reg, groupby="sample")
+    assert 50 <= tab.loc["a", "high_cells"] <= 60 and tab.loc["b", "high_cells"] == 0 and tab.loc["a", "genes_2x_in_high"] == 20

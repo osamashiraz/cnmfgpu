@@ -9,6 +9,13 @@ description = "Consensus NMF (cNMF) with a batched GPU (PyTorch) factorisation e
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.10"
+authors = [{ name = "Osama Shiraz Shah" }]
+keywords = ["cNMF", "NMF", "single-cell", "spatial transcriptomics", "GPU"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+]
 dependencies = [
     "cnmf==1.7.1",
     "torch>=2.2",
@@ -23,6 +30,7 @@ dependencies = [
 [project.urls]
 Homepage = "https://github.com/osamashiraz/cnmfgpu"
 Documentation = "https://github.com/osamashiraz/cnmfgpu/tree/main/docs"
+Changelog = "https://github.com/osamashiraz/cnmfgpu/blob/main/CHANGELOG.md"
 
 [project.optional-dependencies]
 dev = ["pytest", "matplotlib", "seaborn", "nbformat", "nbconvert", "ipykernel", "pyarrow", "igraph", "leidenalg"]
