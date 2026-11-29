@@ -1,7 +1,7 @@
 # cnmfgpu — cNMF on the GPU, benchmarked against original cNMF
 
 [![tests](https://github.com/osamashiraz/cnmfgpu/actions/workflows/tests.yml/badge.svg)](https://github.com/osamashiraz/cnmfgpu/actions/workflows/tests.yml)
-[![DOI](https://zenodo.org/badge/github/1475350249.svg)](https://doi.org/10.5281/zenodo.24639129)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24639129.svg)](https://doi.org/10.5281/zenodo.24639129)
 
 ![cnmfgpu in one picture: counts, batched NMF restarts on the GPU, cNMF consensus, programs and usage; 15 min with cNMF against 2.6 min](https://raw.githubusercontent.com/osamashiraz/cnmfgpu/main/docs/img/overview.png)
 
