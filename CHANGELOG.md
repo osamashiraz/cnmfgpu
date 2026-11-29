@@ -1,6 +1,12 @@
 # Changelog
 
-## 0.2.0 — unreleased
+## 0.2.1 — 2026-11-29
+
+- New and redrawn figures: where NMF shines (`shines.png`), Dilly (`dilly.png`), labelled datasets (with Araujo) and engine
+  agreement (with the CUDA run). Tables behind them: `benchmarks/shines_tables.py`.
+- Version strings were left at 0.2.0 in the v0.2.1 tag; fixed on main.
+
+## 0.2.0 — 2026-11-29
 
 New: assessing programs across samples.
 - `fit_per_sample`: NMF inside every sample.

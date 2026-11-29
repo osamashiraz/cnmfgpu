@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cnmfgpu"
-version = "0.2.0"
+version = "0.2.1"
 description = "Consensus NMF (cNMF) on the GPU, with checks for programs shared across samples and private to one"
 readme = "README.md"
 license = { text = "MIT" }
