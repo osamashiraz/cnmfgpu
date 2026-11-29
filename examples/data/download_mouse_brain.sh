@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Public example data for 04_public_xenium_mouse_brain.ipynb: 10x Genomics "Xenium Prime 5K, fresh frozen mouse brain hemisphere"
+# Public example data for 03_public_xenium_mouse_brain.ipynb: 10x Genomics "Xenium Prime 5K, fresh frozen mouse brain hemisphere"
 # (https://www.10xgenomics.com/datasets/xenium-prime-fresh-frozen-mouse-brain, CC BY 4.0). Downloads the count matrix and the
 # cell table (about 55 MB) into examples/data/mouse_brain/.
 set -euo pipefail

@@ -1,3 +1,0 @@
-dataset,cells,genes,k,restarts,engine,device,processes,minutes,machine
-s1_crop,145582,4711,16,30,gpu,mps,1,2.571,"arm / arm64, 12 cores"
-s1_crop,145582,4711,16,30,sklearn_8,sklearn,8,15.04,"arm / arm64, 12 cores"

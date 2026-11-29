@@ -123,3 +123,67 @@ def test_gene_blocks_and_region_scores():
     assert reg == block
     ratio, tab = cg.region_scores(ad, reg, groupby="sample")
     assert 50 <= tab.loc["a", "high_cells"] <= 60 and tab.loc["b", "high_cells"] == 0 and tab.loc["a", "genes_2x_in_high"] == 20
+
+
+def _three_samples(seed=3, clone=True):
+    A = cg.simulate(n_cells=2400, n_genes=600, n_identity=3, n_activity=1, seed=seed)
+    rng = np.random.default_rng(1)
+    A.obs["sample"] = rng.choice(["a", "b", "c"], A.n_obs)
+    X = A.X.toarray()
+    if clone:                                          # 150 cells of sample a carry a 4-fold gain of 25 neighbouring genes
+        cells = np.flatnonzero((A.obs["sample"] == "a").to_numpy())[:150]
+        X[np.ix_(cells, np.arange(200, 225))] = rng.poisson(X[np.ix_(cells, np.arange(200, 225))] * 3 + 1)
+    A.X = sp.csr_matrix(X.astype(np.float32))
+    pos = pd.DataFrame({"chromosome": np.repeat([str(c) for c in range(1, 7)], 100), "start": np.tile(np.arange(100) * 300_000, 6)},
+                       index=A.var_names)
+    return A, pos
+
+
+def test_shared_and_private_programs(tmp_path):
+    """Three samples share the simulated programs; sample a also has a subclone with a raised block of neighbouring genes."""
+    A, pos = _three_samples()
+    genes = list(A.var_names)
+    fits = cg.fit_per_sample(A, "sample", str(tmp_path / "per_sample"), ks=[5], n_restarts=8, device="cpu", genes=genes)
+    assert set(fits) == {"a", "b", "c"}
+    means = pd.Series(np.asarray(A.X.mean(0)).ravel(), index=genes)
+    rec = cg.recurrence(fits, min_samples=3, gene_means=means, n_null=100)
+    assert len(rec.groups) >= 3 and rec.null["null_shared_groups_max"] == 0 and rec.null["p_shared_groups"] < 0.02
+    assert rec.null["within_fitted_genes"]
+    priv = rec.programs[(rec.programs["sample"] == "a") & (rec.programs.status == "private")]
+    assert len(priv) >= 1
+    kw = dict(gene_pos=pos, n_seeds=2, n_splits=1, n_restarts=8, device="cpu", genes=genes, min_cells=40)   # 150-cell clone, small data
+    chk = cg.private_checks(fits["a"], A, "sample", "a", str(tmp_path / "checks"), **kw)
+    blk = chk[chk.block]
+    assert len(blk) == 1 and blk.chromosome.iloc[0] == "3" and blk.region_pct_others_max.iloc[0] < 1
+    assert blk.region_cells_own.iloc[0] >= 75 and blk.region_genes_raised.iloc[0] >= 0.8
+    assert blk.program_cells_in_region.iloc[0] >= 0.8
+    assert blk.verdict.iloc[0] == "pass" and bool(blk.robust.iloc[0])
+    assert str(blk.index[0]) in set(priv.program.astype(str))
+    n = len(list((tmp_path / "checks").iterdir()))              # refits are cached by cells and parameters
+    cg.private_checks(fits["a"], A, "sample", "a", str(tmp_path / "checks"), **kw)
+    assert len(list((tmp_path / "checks").iterdir())) == n
+
+
+def test_no_clone_gives_no_genomic_program(tmp_path):
+    """Without a planted gain, no program of sample a passes as a genomic block."""
+    A, pos = _three_samples(clone=False)
+    genes = list(A.var_names)
+    fits = cg.fit_per_sample(A, "sample", str(tmp_path / "per_sample"), ks=[5], n_restarts=8, device="cpu", genes=genes)
+    chk = cg.private_checks(fits["a"], A, "sample", "a", str(tmp_path / "checks"), gene_pos=pos, n_seeds=2, n_splits=1, n_restarts=8,
+                            device="cpu", genes=genes)
+    assert not (chk.block & chk.robust).any()
+
+
+def test_region_scores_ignores_depth_without_a_gain():
+    """No gain anywhere, but very uneven depth and a sparse region: few cells are high and the region is not raised as a whole."""
+    rng = np.random.default_rng(0)
+    n, g = 3000, 400
+    depth = rng.lognormal(np.log(600), 1.0, n)
+    prof = rng.gamma(0.4, 1.0, g)
+    prof /= prof.sum()
+    X = rng.poisson(np.outer(depth, prof)).astype(np.float32)
+    ad = anndata.AnnData(sp.csr_matrix(X), obs=pd.DataFrame({"sample": rng.choice(["a", "b", "c"], n)}, index=[f"c{i}" for i in range(n)]),
+                         var=pd.DataFrame(index=[f"g{j}" for j in range(g)]))
+    _, tab = cg.region_scores(ad, [f"g{j}" for j in range(100, 130)], groupby="sample")
+    assert (tab.pct_high < 2).all()
+    assert not (tab.heldout_raised.fillna(0) >= 0.8).any()

@@ -216,9 +216,9 @@ class ConsensusNMF:
 
     # ---- one call --------------------------------------------------------------------------------------------------------
     def run(self, adata, ks, n_restarts: int = 30, device: str = "auto", seed: int = 14, genes=None, n_hvg: int = 2000,
-            tol=None, workers: int = 1):
+            tol=None, workers: int = 1, layer=None):
         """prepare + factorize + combine; returns the k-selection table."""
-        self.prepare(adata, ks, n_restarts=n_restarts, seed=seed, genes=genes, n_hvg=n_hvg)
+        self.prepare(adata, ks, n_restarts=n_restarts, seed=seed, genes=genes, n_hvg=n_hvg, layer=layer)
         self.factorize(device=device, tol=tol, workers=workers)
         self.combine()
         return self.k_selection()

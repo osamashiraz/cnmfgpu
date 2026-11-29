@@ -1,0 +1,22 @@
+{
+ "cells": 3138,
+ "cells_fitted": 3138,
+ "genes": 17252,
+ "min_counts": 50,
+ "clusters_10x": 8,
+ "k": 15,
+ "k_grid": [
+  10,
+  15,
+  20,
+  25,
+  30
+ ],
+ "minutes_factorisation": 0.5,
+ "clusters_auroc>=0.9": 4,
+ "clusters_auroc_0.75-0.9": 3,
+ "clusters_auroc<0.75": 1,
+ "programs_without_a_cluster_auroc<0.75": 7,
+ "ARI_dominant_program_vs_10x_clusters": 0.31,
+ "NMI_dominant_program_vs_10x_clusters": 0.4
+}

@@ -1,0 +1,15 @@
+{
+ "tumour_cells": 49817,
+ "genes": 23461,
+ "tumours": 34,
+ "tumours_tested": 28,
+ "k": 10,
+ "minutes_factorisation_8_k_30_restarts": 4.7,
+ "tests_q<0.05": 30,
+ "tests": 50,
+ "ARI_dominant_program_vs_paper_clusters": 0.42,
+ "NMI_dominant_program_vs_paper_clusters": 0.49,
+ "clusters_auroc>=0.9": 5,
+ "clusters_auroc_0.75-0.9": 3,
+ "clusters_auroc<0.75": 0
+}

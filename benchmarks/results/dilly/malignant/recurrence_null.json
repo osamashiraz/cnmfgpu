@@ -1,0 +1,12 @@
+{
+ "shuffles": 500,
+ "expression_matched": true,
+ "within_fitted_genes": true,
+ "shared_groups": 11,
+ "pairs_between_samples_above_cutoff": 139,
+ "largest_jaccard_between_samples": 0.587,
+ "null_shared_groups_mean": 0.0,
+ "null_shared_groups_max": 0,
+ "null_largest_jaccard_max": 0.087,
+ "p_shared_groups": 0.001996007984031936
+}

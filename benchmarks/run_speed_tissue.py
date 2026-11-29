@@ -1,14 +1,14 @@
 """
-run_speed_tissue.py — the speed and agreement test on a tissue section: the s1 crop of examples/03_tissue_section.ipynb
-(Xenium 5K mouse pancreas, cells with >= 50 transcripts, all 4,711 panel genes), k = 16, 30 restarts.
+run_speed_tissue.py — the speed and agreement test on a tissue section: the public 10x Xenium Prime 5K mouse brain section of
+examples/03_public_xenium_mouse_brain.ipynb (cells with >= 50 transcripts, all panel genes), 30 restarts.
 
   gpu            cnmfgpu batched PyTorch engine on the GPU
   sklearn_N      original cNMF (scikit-learn), N worker processes
 Timing is the factorize step only, as in run_speed.py. Agreement: consensus programs of the two engines at the same k, matched by
 Pearson r of the gene scores (cg.match).
 
-    python benchmarks/run_speed_tissue.py [workers] [s1_crop | mouse_brain] [k]     (env cnmfgpu; defaults 8, s1_crop, 16)
-    -> results/speed_<tissue | mouse_brain>.csv, results/agreement_<...>_k<k>.csv   (mouse_brain: the public 10x section of example 4)
+    python benchmarks/run_speed_tissue.py [workers] [mouse_brain] [k]     (env cnmfgpu; defaults 8, mouse_brain, 30)
+    -> results/speed_mouse_brain.csv, results/agreement_mouse_brain_k<k>.csv      (data: examples/data/download_mouse_brain.sh)
 """
 import os
 import platform
@@ -21,21 +21,18 @@ import pandas as pd
 import cnmfgpu as cg
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-K = 16
+K = 30
 
 if __name__ == "__main__":
     workers = int(sys.argv[1]) if len(sys.argv) > 1 else 8
-    data = sys.argv[2] if len(sys.argv) > 2 else "s1_crop"
+    data = sys.argv[2] if len(sys.argv) > 2 else "mouse_brain"
     K = int(sys.argv[3]) if len(sys.argv) > 3 else K
-    if data == "s1_crop":
-        a = ad.read_h5ad(os.path.join(HERE, "..", "examples", "data", "s1_crop.h5ad"))
-        a = a[~a.obs.low_counts].copy()
-    else:                                                    # public 10x mouse brain (examples/data/download_mouse_brain.sh)
+    if True:                                                 # public 10x mouse brain (examples/data/download_mouse_brain.sh)
         import scanpy as sc
         a = sc.read_10x_h5(os.path.join(HERE, "..", "examples", "data", "mouse_brain", "cell_feature_matrix.h5"), gex_only=False)
         a = a[:, a.var.feature_types == "Gene Expression"].copy()
         a = a[np.asarray(a.X.sum(1)).ravel() >= 50].copy()
-    tag = "tissue" if data == "s1_crop" else data
+    tag = data
     rows, prog = [], {}
     for label, dev, w in (("gpu", "auto", 1), (f"sklearn_{workers}", "sklearn", workers)):
         c = cg.ConsensusNMF(os.path.join(HERE, "runs", "speed_" + tag), label)

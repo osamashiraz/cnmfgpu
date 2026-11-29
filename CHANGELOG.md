@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.2.0 — unreleased
+
+New: assessing programs across samples.
+- `fit_per_sample`: NMF inside every sample.
+- `recurrence`: which per-sample programs are shared (return in at least 3 samples), partial or private, with a permutation null.
+- `private_checks`: robustness of one sample's private programs (other random starts, halves, depth, sex and quality genes) and,
+  for programs made of neighbouring genes, a per-cell check of the region in that sample and in the others, tested on held-out
+  genes. Verdicts: pass, borderline, fail; all cut-offs are arguments.
+- `region_scores` also reports `heldout_raised`: the share of a region's genes raised, measured on genes not used to pick the cells;
+  a cell needs `min_region_counts` counts in the region, and genes are compared with their expected counts at the same depth.
+- `recurrence(individual=...)` counts sharing per patient or animal; its null shuffles only within each sample's fitted genes.
+- `private_checks(gene_classes=...)` flags RNA of other cell types; refits are reused only for the same cells and parameters;
+  `layer` is passed through.
+
+Benchmarks and docs.
+- Treated KRAS G12C lung tumours (Araujo et al. 2024) compared with the paper's clusters.
+- Eleven 10x Genomics public sections (pancreas; pancreatic, colon and lung cancer; Xenium, Visium, Visium HD) compared with 10x's clusters.
+- Case-studies page: datasets grouped as healthy tissue or disease, with what matched, what is new and what clustering misses.
+- Examples and benchmarks use public data only; the example on two Xenium pancreas crops was removed.
+
 ## 0.1.0 — 2026-11-28
 
 First release.

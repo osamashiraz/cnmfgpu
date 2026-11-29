@@ -3,6 +3,16 @@
 All numbers on this page come from tables in `benchmarks/results/`; scripts and rerun instructions are in
 [`benchmarks/README.md`](../benchmarks/README.md). One machine: Apple M3 Pro (12 cores, GPU through MPS).
 
+## Where cnmfgpu was tested
+
+| Theme | Question | Datasets |
+|---|---|---|
+| Healthy tissue | What are the baseline programs: cell types, and activities shared in homeostasis and development? | PBMC 3k; Baron human pancreas; 10x Xenium human pancreas; paul15 bone marrow; Byrnes developing pancreas; Visium lymph node; Xenium 5K mouse brain |
+| Disease | What are the baseline programs of the tumour and its surroundings, and which programs change after treatment? | Dilly KPC pancreatic tumours with MRTX1133; Araujo KRAS G12C lung tumours with RAS inhibitors; 10x sections of human pancreatic, colon and lung cancer (Xenium, Visium, Visium HD) |
+
+Each study, with what matched, what is new and what clustering misses: [case studies](case-studies.md). Simulated data with known
+programs is used for the tests and the first example.
+
 ## 1. Speed
 
 Factorisation of one k with 30 restarts, same prepared input for each engine (`benchmarks/run_speed.py` → `results/speed.csv`).
@@ -14,12 +24,11 @@ Factorisation of one k with 30 restarts, same prepared input for each engine (`b
 | PBMC 3k (2,638 x 2,000, k = 10) | 45 s | 14 s | 1.8 s | 1.8 s | 25x | 8x |
 | paul15 (2,730 x 2,000, k = 12) | 87 s | 23 s | 3.8 s | 2.0 s | 43x | 11x |
 | Visium lymph node (4,035 x 2,000, k = 16) | 514 s | 106 s | 12 s | 6.6 s | 78x | 16x |
-| Xenium tissue crop s1 (145,582 x 4,711, k = 16) | not timed | 15.0 min | not timed | 2.6 min | | 6x |
 | Xenium mouse brain, public (63,013 x 5,006, k = 30) | not timed | 21.0 min | not timed | 2.1 min | | 10x |
 
 The GPU engine is 25–78x faster than original cNMF on one process and 8–16x faster than cNMF spread over 8 processes. Most of the gain is the batching, not the GPU: the same engine on the CPU is already 23–41x faster than one-process cNMF, and on data this small the GPU adds a factor of 1–2 (it matters more as cells x genes grows). Timings are single runs, rounded to 0.06 s.
 
-The last two rows are tissue sections (`benchmarks/run_speed_tissue.py` → `results/speed_tissue.csv`, `results/speed_mouse_brain.csv`): the pancreas crop of the [third example](examples.md) and the public 10x mouse brain section of the fourth. 30 restarts take 15.0 min (crop, k = 16) and 21.0 min (mouse brain, k = 30) with cNMF on 8 processes, and 2.6 and 2.1 min on the GPU: 6x and 10x. One-process cNMF and the CPU engine were not timed on these.
+The last row is a tissue section (`benchmarks/run_speed_tissue.py` → `results/speed_mouse_brain.csv`): the public 10x mouse brain section of the [third example](examples.md). 30 restarts at k = 30 take 21.0 min with cNMF on 8 processes and 2.1 min on the GPU: 10x. One-process cNMF and the CPU engine were not timed on it.
 
 What is and is not timed: reading the prepared matrix, all restarts, and writing the spectra files. Gene selection, combining and
 the consensus are the same cNMF code for every engine and are not included; for a whole k scan they add a fixed cost, so
@@ -40,8 +49,6 @@ against cNMF on Colab's 2 cores). The GPU programs match cNMF in 10 of 10, all a
 | paul15 | 12 | 12 of 12 | >= 0.9999 |
 | Visium lymph node | 16 | 16 of 16 | >= 0.95 (median 0.9995) |
 | PBMC 3k | 10 | 9 of 10 | 8 at >= 0.99, one at 0.84; one program differs (r 0.11) |
-| Xenium tissue crop s1, GPU fit of the example | 16 | 16 of 16 | >= 0.999 |
-| Xenium tissue crop s1, second GPU fit (other random starts) | 16 | 15 of 16 | 13 at >= 0.99, 0.91, 0.83; one program differs (r 0.49) |
 | Xenium mouse brain (public), GPU fit of the example | 30 | 30 of 30 | 29 at >= 0.99, lowest 0.986 |
 | Xenium mouse brain (public), second GPU fit | 30 | 29 of 30 | 26 at >= 0.99, three at 0.95 to 0.98; one program differs (r 0.45) |
 
@@ -52,13 +59,9 @@ vs labels is 0.706 (GPU) and 0.710 (cNMF), and the FCGR3A program appears in 7 o
 distinguishable with 11 seeds (`results/pbmc3k/seed_variability_k10.json`). The practical point: a k near the stability cut-off
 needs more than one seed, with either engine.
 
-The tissue crop shows the same thing on spatial data (`results/agreement_tissue_kscan.csv`, `results/agreement_tissue_k16.csv`). The
-GPU fit of the example gives the same 16 programs as cNMF. A second GPU fit with other random starts differs in one program (two
-acinar programs and a *Marco / Tnc* program where cNMF and the first GPU fit have three acinar programs), and the two GPU fits
-differ from each other in the same way (15 of 16 mutual, 13 at r >= 0.99). Stability at k = 16 is 0.83, close to the cut-off.
-cNMF was run once on the crop, so its own variation between random starts was not measured there. The public mouse brain section
-behaves the same way (`results/agreement_mouse_brain_kscan.csv`, `results/agreement_mouse_brain_k30.csv`): one GPU fit reproduces
-all 30 cNMF programs, a second differs in one, at a stability of 0.83.
+The public mouse brain section shows the same thing on spatial data (`results/agreement_mouse_brain_kscan.csv`,
+`results/agreement_mouse_brain_k30.csv`): one GPU fit reproduces all 30 cNMF programs, and a second GPU fit with other random
+starts differs in one, at a stability of 0.83. cNMF was run once there, so its own variation between random starts was not measured.
 
 ## 3. Standard analysis vs cnmfgpu vs the studies
 
@@ -77,6 +80,9 @@ what the study reports. Notebooks: [`benchmarks/notebooks/00_overview.ipynb`](..
 | Baron human pancreas (GSE84133) | authors, 13 | 18 | 12 / 1 / 0 (9 with their own program) | 0.66 vs 0.46 | 0.79 vs 0.76 | not run |
 | Byrnes developing pancreas (GSE101099) | named Leiden clusters, 12 + an unassigned bin * | 24 | 10 / 2 / 0 (bin: partial) | 0.40 vs 0.44 * | 0.67 vs 0.78 * | not run |
 | Dilly KPC + MRTX1133 (GSE269313), all nuclei | authors, 5 | 10 | 4 / 1 / 0 | 0.17 vs 0.05 | 0.46 vs 0.34 | not run |
+| Araujo KRAS G12C lung + RAS inhibitors (GSE270541), tumour cells † | authors' clusters, 8 | 10 | 5 / 3 / 0 | 0.42 vs not run | 0.49 vs not run | not run |
+
+† Tumour cells only, and a k grid of 6–20; the standard clustering pipeline was not run on this dataset.
 
 \* No deposited labels: the reference is the standard pipeline's own Leiden clustering named with marker genes, so Leiden matches it
 by construction.
@@ -171,6 +177,75 @@ section, which is not independent replication.
 - *What the figure shows*: 15 of the 20 pooled programs take at least 30 % of their usage from one tumour sample. Pooled NMF on
   malignant cells mostly finds tumour identity; shared states need per-tumour NMF and metaprograms, as the paper did.
 - *Contamination*: immune, CAF-like and endothelial-like programs inside the authors' "malignant" class.
+
+**Araujo KRAS G12C lung tumours treated with RAS inhibitors** (scRNA-seq; one cell line grown as tumours in 34 mice)
+
+![The paper's tumour-cell clusters against program usage, and usage per tumour by treatment arm](img/araujo.png)
+
+The paper did not use NMF: it clustered the tumour cells into eight states (TC1–TC8) and described four. Here cnmfgpu was run
+on the 49,817 cells labelled tumour cells (k 6–20, 30 restarts, 4.7 min on the laptop GPU; k = 10 by the stability rule), and
+the programs were compared with those clusters (`benchmarks/run_araujo.py`).
+
+- *Agreement with the paper*: its four described states each have a program. Mucinous TC8 (*Tff1*, *Tff2*, *Agr2*; AUROC
+  0.999), inflammatory TC4 (interferon / MHC class I genes; 0.99), proliferative TC3 (cycling; 0.98) and the vehicle-dominant
+  TC2, which the paper calls high-MAPK, by a glycolytic program (*Ldha*, *Pkm*, *Hmga1*; 0.92).
+- *Treatment, tumours as replicates (3–5 per tested arm; 28 tumours with at least 200 tumour cells)*: the mucinous program is 0.6–1.7 % of
+  usage in vehicle tumours and 33–70 % in tumours rechallenged with the multi-RAS inhibitor; the interferon program is 3–4 % in
+  vehicle and 14–55 % under active-state inhibitors, and back to baseline after drug release; sotorasib changes little. The
+  paper reports the same pattern from cluster proportions. 30 of 50 arm-by-program t-tests on logit usage pass q < 0.05
+  (Benjamini–Hochberg within each arm over its 10 programs; usage is compositional, so the tests are not independent).
+- *Where programs and clusters differ*: three clusters the paper does not describe have low counts per cell (TC5 4,100, TC7
+  3,400, TC6 8,700, against 14,000–41,000 for the others). TC6 is 75 % a program that tracks sequencing depth, and TC5 and TC7
+  are mixtures of programs seen in other clusters, so they may be depth, not states. Cycling is 38 % of usage in TC3 and 20 % in
+  TC7. This was not checked against the authors' quality metrics.
+- *Other cell types*: four small programs (immune, endothelial, fibroblast, muscle; under 1.2 % of usage each) inside the
+  tumour-cell label.
+- *Limits*: all tumours come from one cell line, so replicates measure variation between tumours, not between models. Nothing
+  here is new biology; it is the paper's result reached without clustering. `gene_blocks` flags the interferon program because
+  of the MHC locus on chr17, a co-regulated gene family and not copy number.
+
+### 10x Genomics public sections: programs against 10x's clusters
+
+![10x clusters separated by a program, programs with no cluster, and time](img/tenx.png)
+
+Eleven public 10x datasets of human pancreas, pancreatic cancer, colon and colorectal cancer and lung cancer (six Xenium, three
+Visium, two Visium HD) were fitted with one script (`benchmarks/run_tenx.py`) and compared with 10x's own graph-based clusters. There is no
+published study for these sections, so this compares two unsupervised methods; neither is the truth.
+
+| Dataset | Cells or spots fitted | Genes | k | Clusters with a program / partial / none | Programs with no cluster | Scan over k |
+|---|---|---|---|---|---|---|
+| Pancreas, healthy (Xenium) | 103,471 | 377 | 16 | 16 / 1 / 2 of 19 | 5 | 5.1 min |
+| Pancreas, second section (Xenium) | 97,127 | 377 | 16 | 26 / 2 / 0 of 28 | 1 | 2.9 min |
+| Pancreatic cancer (Xenium) | 187,593 | 474 | 16 | 18 / 3 / 0 of 21 | 3 | 7.5 min |
+| Colon cancer (Xenium) | 560,594 | 425 | 20 | 16 / 5 / 2 of 23 | 7 | 16.1 min |
+| Lung cancer (Xenium) | 137,905 | 377 | 16 | 21 / 2 / 1 of 24 | 2 | 4.0 min |
+| Lung cancer (Xenium 5K) | 257,782 | 5,001 | 25 | 25 / 6 / 1 of 32 | 2 | 31.9 min |
+| Colorectal cancer (Visium 11 mm) | 9,079 | 2,000 | 20 | 6 / 7 / 0 of 13 | 3 | 1.4 min |
+| Colorectal cancer (Visium) | 3,138 | 2,000 | 15 | 4 / 3 / 1 of 8 | 7 | 0.5 min |
+| Lung cancer (Visium 11 mm) | 6,195 | 2,000 | 25 | 3 / 4 / 4 of 11 | 17 | 1.4 min |
+| Pancreas (Visium HD, 8 µm bins) | 303,713 | 2,000 | 4 | 5 / 0 / 8 of 13 | 2 | 7.8 min |
+| Colorectal cancer (Visium HD, 8 µm bins) | 429,224 | 2,000 | 6 | 8 / 1 / 6 of 15 | 0 | 9.3 min |
+
+- A cluster "has a program" when some program's usage separates it with AUROC >= 0.9 (partial: 0.75 to 0.9). A program has "no
+  cluster" when no cluster reaches 0.75.
+- Genes and k: Xenium panels under 1,000 genes, all genes and eight values of k (6 to 20); Xenium 5K, all 5,001 genes and five
+  values (10 to 30); Visium and Visium HD, cNMF's 2,000 over-dispersed genes, with five values (10 to 30) for Visium and six
+  (4 to 15) for Visium HD. Cells under 20 counts (50 for the 5K panel and Visium; bins under 100 for Visium HD) were left out
+  of the fit; on the second pancreas section that is 43,575 of 140,702 cells (median 31 counts per cell).
+- On Xenium, most clusters have a program, and the programs without a cluster are cycling cells, interferon or activated-immune
+  programs, and small populations (mast cells, neutrophils, nerve, enteroendocrine cells, dendritic cells). "No cluster" is
+  against 10x's clusters at one default resolution: small populations and activities spread over many clusters score low against
+  any cluster by construction, so this says clustering at that resolution does not show them as a group, not that it cannot.
+  Xenium panels are designed around marker genes, so recovering cell types on them is partly expected. No spatial test (for
+  example Moran's I) was run on these sections. In colon cancer a stem-like
+  program (*LGR5*, *ASCL2*) is spread over nine clusters. What each one is, per dataset: [case studies](case-studies.md).
+- On Visium the two methods agree less. Spots are mixtures of cells, so a program without a cluster is expected.
+- On Visium HD six values of k from 4 to 15 were fitted. The stability rule picks k = 4 for pancreas (the only k at or above
+  0.8) and k = 6 for colorectal cancer, so the programs are broad compartments (stroma, epithelium, smooth muscle, vessels,
+  macrophages, islets, nerve), and 10x's 13–15 clusters are finer. At 8 µm, bins mix cells. In the colorectal section the
+  epithelial and fibroblast programs follow counts per bin (r 0.34 and −0.35).
+- Limits: one section each; dataset titles and the disease state of the second pancreas section were not confirmed from the 10x
+  pages; the programs were named from their top genes and not validated; Visium HD was fitted at 8 µm only.
 
 ## 4. What the benchmarks support
 

@@ -61,3 +61,12 @@ the gene lists used to score the papers' states in the notebooks are short lists
 - Treatment: early MRTX1133 depletes mesenchymal and enriches classical cells; resistant tumours are pEMT (60 %) and mesenchymal (30 %);
   cycling cells are classical early and pEMT / mesenchymal at resistance; genetic drivers (Kras, Myc, Yap1, Cdk6, Abcb1 amplification)
   co-evolve with pEMT.
+
+## Araujo et al. 2024 (GSE270541; Cancer Discov; PMID 38975897)
+- scRNA-seq of KL2 (KrasG12C, Stk11-deficient) allograft tumours: vehicle, sotorasib, RMC-4998 (G12C(ON)), RMC-4998 + RMC-4550 (SHP2),
+  RMC-7977 (multi-RAS), RMC-4998 + RMC-7977 for 7 days (4 mice each); drug release (3); long-term RMC-7977 rechallenge (8, one failed QC).
+- Tumour cells were clustered into eight states (TC1–8); no NMF. Described: TC2 dominant in vehicle (42.5–56.1 %) and TC3 proliferative
+  (11.7–16.6 %), both with the highest MAPK activity; TC4 inflammatory (JAK-STAT, NF-kB, TNFa) under broad RAS inhibition; TC8 mucinous
+  (Tff1–3, Gkn1–3, mucins), 76.3 % of tumour cells on average at rechallenge. Sotorasib: minor impact. TC1, TC5, TC6, TC7 not described
+  in the main text.
+- The exome-reported Kras G12C amplifications are in other models (KL5, KP2 resistant tumours), not in the scRNA-seq samples.

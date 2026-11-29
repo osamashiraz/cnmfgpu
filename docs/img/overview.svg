@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="310" viewBox="0 0 960 310" font-family="Helvetica, Arial, sans-serif">
-<rect x="0" y="0" width="960" height="310" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="480" viewBox="0 0 960 480" font-family="Helvetica, Arial, sans-serif">
+<rect x="0" y="0" width="960" height="480" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
 <text x="120" y="40" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold">Counts</text>
 <text x="360" y="40" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold">NMF restarts on the GPU</text>
 <text x="600" y="40" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold">Consensus</text>
@@ -33,23 +33,23 @@
 <rect x="355" y="76" width="46" height="70" rx="3" fill="#2a78d6" stroke="#2a78d6" stroke-width="1"/>
 <text x="360" y="172" font-size="11" fill="#5b6770" text-anchor="middle">30 restarts per k, run as one batch</text>
 <text x="360" y="187" font-size="11" fill="#5b6770" text-anchor="middle">Apple MPS, NVIDIA CUDA or CPU</text>
-<circle cx="566.0" cy="78.0" r="4.5" fill="#2a78d6"/>
-<circle cx="578.0" cy="72.0" r="4.5" fill="#2a78d6"/>
-<circle cx="580.0" cy="88.0" r="4.5" fill="#2a78d6"/>
-<circle cx="568.0" cy="92.0" r="4.5" fill="#2a78d6"/>
-<circle cx="590.0" cy="80.0" r="4.5" fill="#2a78d6"/>
-<circle cx="622.0" cy="90.0" r="4.5" fill="#e08a2b"/>
-<circle cx="634.0" cy="84.0" r="4.5" fill="#e08a2b"/>
-<circle cx="636.0" cy="100.0" r="4.5" fill="#e08a2b"/>
-<circle cx="624.0" cy="104.0" r="4.5" fill="#e08a2b"/>
-<circle cx="612.0" cy="100.0" r="4.5" fill="#e08a2b"/>
-<circle cx="590.0" cy="124.0" r="4.5" fill="#3a9a6b"/>
-<circle cx="602.0" cy="118.0" r="4.5" fill="#3a9a6b"/>
-<circle cx="604.0" cy="134.0" r="4.5" fill="#3a9a6b"/>
-<circle cx="592.0" cy="138.0" r="4.5" fill="#3a9a6b"/>
-<circle cx="580.0" cy="130.0" r="4.5" fill="#3a9a6b"/>
-<circle cx="642.0" cy="134.0" r="4.5" fill="#c3c9d1"/>
-<circle cx="556.0" cy="120.0" r="4.5" fill="#c3c9d1"/>
+<circle cx="566" cy="78" r="4.5" fill="#2a78d6"/>
+<circle cx="578" cy="72" r="4.5" fill="#2a78d6"/>
+<circle cx="580" cy="88" r="4.5" fill="#2a78d6"/>
+<circle cx="568" cy="92" r="4.5" fill="#2a78d6"/>
+<circle cx="590" cy="80" r="4.5" fill="#2a78d6"/>
+<circle cx="622" cy="90" r="4.5" fill="#e08a2b"/>
+<circle cx="634" cy="84" r="4.5" fill="#e08a2b"/>
+<circle cx="636" cy="100" r="4.5" fill="#e08a2b"/>
+<circle cx="624" cy="104" r="4.5" fill="#e08a2b"/>
+<circle cx="612" cy="100" r="4.5" fill="#e08a2b"/>
+<circle cx="590" cy="124" r="4.5" fill="#3a9a6b"/>
+<circle cx="602" cy="118" r="4.5" fill="#3a9a6b"/>
+<circle cx="604" cy="134" r="4.5" fill="#3a9a6b"/>
+<circle cx="592" cy="138" r="4.5" fill="#3a9a6b"/>
+<circle cx="580" cy="130" r="4.5" fill="#3a9a6b"/>
+<circle cx="642" cy="134" r="4.5" fill="#c3c9d1"/>
+<circle cx="556" cy="120" r="4.5" fill="#c3c9d1"/>
 <text x="600" y="172" font-size="11" fill="#5b6770" text-anchor="middle">restarts clustered, outliers dropped</text>
 <text x="600" y="187" font-size="11" fill="#5b6770" text-anchor="middle">cNMF&#x27;s own code</text>
 <rect x="800" y="68" width="84" height="13" rx="3" fill="#2a78d6" stroke="none" stroke-width="1"/>
@@ -58,18 +58,41 @@
 <text x="840" y="172" font-size="11" fill="#5b6770" text-anchor="middle">gene scores for each program</text>
 <text x="840" y="187" font-size="11" fill="#5b6770" text-anchor="middle">usage of each program per cell</text>
 <path d="M196 105 L276 105" fill="none" stroke="#8a94a0" stroke-width="1.5"/>
-<path d="M275 100 L284 105 L275 110 Z" fill="#8a94a0" stroke="none" stroke-width="1"/>
+<path d="M275 100 L284 105 L275 110 Z" fill="#8a94a0" stroke="none"/>
 <path d="M436 105 L516 105" fill="none" stroke="#8a94a0" stroke-width="1.5"/>
-<path d="M515 100 L524 105 L515 110 Z" fill="#8a94a0" stroke="none" stroke-width="1"/>
+<path d="M515 100 L524 105 L515 110 Z" fill="#8a94a0" stroke="none"/>
 <path d="M676 105 L756 105" fill="none" stroke="#8a94a0" stroke-width="1.5"/>
-<path d="M755 100 L764 105 L755 110 Z" fill="#8a94a0" stroke="none" stroke-width="1"/>
+<path d="M755 100 L764 105 L755 110 Z" fill="#8a94a0" stroke="none"/>
 <path d="M40 212 L920 212" fill="none" stroke="#e1e5ea" stroke-width="1"/>
-<text x="40" y="238" font-size="12" fill="#1f2933" text-anchor="start">One k, 30 restarts, 145,582-cell tissue crop, MacBook Pro (M3 Pro)</text>
-<text x="40" y="264" font-size="11" fill="#1f2933" text-anchor="start">cNMF, 8 processes</text>
-<rect x="170" y="253" width="580" height="14" rx="3" fill="#b8bec7" stroke="none" stroke-width="1"/>
-<text x="758" y="264" font-size="11" fill="#1f2933" text-anchor="start">15 min</text>
-<text x="40" y="288" font-size="11" fill="#1f2933" text-anchor="start">cnmfgpu</text>
-<rect x="170" y="277" width="99" height="14" rx="3" fill="#2a78d6" stroke="none" stroke-width="1"/>
-<text x="277" y="288" font-size="11" fill="#1f2933" text-anchor="start">2.6 min</text>
-<text x="920" y="288" font-size="11" fill="#5b6770" text-anchor="end">same programs as original cNMF</text>
+<text x="40" y="238" font-size="12" fill="#1f2933" text-anchor="start" font-weight="bold">After the fit, across samples: which programs are shared, and which are private?</text>
+<rect x="40" y="252" width="280" height="108" rx="6" fill="#f4f6f8" stroke="none" stroke-width="1"/>
+<circle cx="56" cy="271" r="5" fill="#2a78d6"/>
+<text x="68" y="275" font-size="12" fill="#1f2933" text-anchor="start" font-weight="bold">Shared</text>
+<text x="308" y="275" font-size="9.5" fill="#5b6770" text-anchor="end">fit_per_sample, recurrence</text>
+<text x="56" y="298" font-size="10.5" fill="#5b6770" text-anchor="start">NMF inside each sample</text>
+<text x="56" y="316" font-size="10.5" fill="#5b6770" text-anchor="start">programs that return in 3 or more samples</text>
+<text x="56" y="334" font-size="10.5" fill="#5b6770" text-anchor="start">tested against shuffled gene names</text>
+<rect x="340" y="252" width="280" height="108" rx="6" fill="#f4f6f8" stroke="none" stroke-width="1"/>
+<circle cx="356" cy="271" r="5" fill="#e08a2b"/>
+<text x="368" y="275" font-size="12" fill="#1f2933" text-anchor="start" font-weight="bold">Private</text>
+<text x="608" y="275" font-size="9.5" fill="#5b6770" text-anchor="end">private_checks</text>
+<text x="356" y="298" font-size="10.5" fill="#5b6770" text-anchor="start">returns with other random starts and in halves</text>
+<text x="356" y="316" font-size="10.5" fill="#5b6770" text-anchor="start">not depth, sex or quality genes</text>
+<text x="356" y="334" font-size="10.5" fill="#5b6770" text-anchor="start">used by enough cells</text>
+<rect x="640" y="252" width="280" height="108" rx="6" fill="#f4f6f8" stroke="none" stroke-width="1"/>
+<circle cx="656" cy="271" r="5" fill="#3a9a6b"/>
+<text x="668" y="275" font-size="12" fill="#1f2933" text-anchor="start" font-weight="bold">Private and genomic</text>
+<text x="908" y="275" font-size="9.5" fill="#5b6770" text-anchor="end">gene_blocks, region_scores</text>
+<text x="656" y="298" font-size="10.5" fill="#5b6770" text-anchor="start">top genes are neighbours on a chromosome</text>
+<text x="656" y="316" font-size="10.5" fill="#5b6770" text-anchor="start">whole region raised, cell by cell,</text>
+<text x="656" y="334" font-size="10.5" fill="#5b6770" text-anchor="start">in this sample only: candidate copy-number change</text>
+<path d="M40 380 L920 380" fill="none" stroke="#e1e5ea" stroke-width="1"/>
+<text x="40" y="406" font-size="12" fill="#1f2933" text-anchor="start">One k, 30 restarts, 63,013-cell tissue section (public 10x mouse brain), MacBook Pro (M3 Pro)</text>
+<text x="40" y="432" font-size="11" fill="#1f2933" text-anchor="start">cNMF, 8 processes</text>
+<rect x="170" y="421" width="580" height="14" rx="3" fill="#b8bec7" stroke="none" stroke-width="1"/>
+<text x="758" y="432" font-size="11" fill="#1f2933" text-anchor="start">21 min</text>
+<text x="40" y="456" font-size="11" fill="#1f2933" text-anchor="start">cnmfgpu</text>
+<rect x="170" y="445" width="58" height="14" rx="3" fill="#2a78d6" stroke="none" stroke-width="1"/>
+<text x="236" y="456" font-size="11" fill="#1f2933" text-anchor="start">2.1 min</text>
+<text x="920" y="456" font-size="11" fill="#5b6770" text-anchor="end">same programs as original cNMF</text>
 </svg>

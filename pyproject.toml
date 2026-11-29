@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cnmfgpu"
-version = "0.1.0"
-description = "Consensus NMF (cNMF) with a batched GPU (PyTorch) factorisation engine, or the original CPU engine"
+version = "0.2.0"
+description = "Consensus NMF (cNMF) on the GPU, with checks for programs shared across samples and private to one"
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.10"

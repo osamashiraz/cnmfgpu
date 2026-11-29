@@ -19,6 +19,9 @@ largest k with stability >= 0.8, else the most stable k; programs read by their 
 | `dilly_chr5_region.py` | per-nucleus expression of the chr5 *Cdk6 / Abcb1* region in the malignant nuclei, without NMF | `results/dilly/malignant/chr5_region_per_tumour.csv` |
 | `dilly_vs_paper.py table_s8.csv` | recurring programs against the paper's metaprogram gene lists (Table S8, not redistributed) | `results/dilly/malignant/metaprograms_vs_paper.csv` |
 | `dilly_cnv_check.py blocks` / `infercnv` | programs made of neighbouring genes (`cg.gene_blocks`); inferCNV at the chr5 region for the flagged nuclei (needs `infercnvpy`) | `results/dilly/malignant/gene_blocks.csv`, `chr5_infercnv.csv` |
+| `dilly_shared_private.py` | `cg.recurrence` and `cg.private_checks` on the per-tumour fits: shared, partial and private programs, the permutation null, and the checks on every program that is not shared | `results/dilly/malignant/shared_private_programs.csv`, `shared_groups.csv`, `recurrence_null.json`, `private_checks.csv` |
+| `run_araujo.py <h5ad>` | tumour cells of the Araujo KRAS G12C lung tumours (GSE270541): programs, per-tumour usage, treatment tests, comparison with the paper's clusters | `results/araujo/` |
+| `run_tenx.py <folder> <name>` | a 10x Genomics public dataset (Xenium or Visium): programs against 10x's graph-based clusters | `results/tenx/<name>/` |
 | `build_compare_notebooks.py` | builds and executes `notebooks/00_overview.ipynb` – `06_dilly.ipynb` (text in `notebook_text.py`, `dilly_cells.py`, `overview_cells.py`) | `notebooks/` |
 
 In `results/summary.csv`, `engines_speedup` is for the whole run (prepare, factorise, combine, k selection); the speed tables in the

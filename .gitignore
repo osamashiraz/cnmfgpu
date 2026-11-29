@@ -14,7 +14,7 @@ examples/02_wt_tissue.ipynb
 examples/build_wt_example.py
 examples/runs/
 
-# Example tissue crops (90 MB and 52 MB): distributed as release files, not in the git history
+# Local data files are never committed
 examples/data/*.h5ad
 
 # Public 10x data, fetched by examples/data/download_mouse_brain.sh

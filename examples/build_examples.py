@@ -1,9 +1,8 @@
 """Build (and with --execute, run) the example notebooks: 01_simulated.ipynb, 02_states_within_cell_types.ipynb,
-03_tissue_section.ipynb, 04_public_xenium_mouse_brain.ipynb.
+03_public_xenium_mouse_brain.ipynb.
 
     python examples/build_examples.py --execute [name]        (env cnmfgpu; 02 needs benchmarks/data/download_pancreas.sh,
-                                                               03 needs examples/data/s1_crop.h5ad and s2_crop.h5ad,
-                                                               04 needs examples/data/download_mouse_brain.sh)
+                                                               03 needs examples/data/download_mouse_brain.sh)
 """
 import os
 import subprocess
@@ -111,78 +110,9 @@ STATES = [
 ]
 
 
-TISSUE = [
-    "md:# cnmfgpu — 3. Programs in a tissue section (Xenium 5K, mouse pancreas)\n\n"
-    "Two crops of mouse pancreas sections, `s1` and `s2` (one section per animal; raw counts of 4,711 panel genes; cell positions in µm "
-    "from the corner of the crop). Each crop is one rectangle holding 30 % of the cells of its section, chosen as the rectangle with "
-    "the most acinar cells per mm² and the most transcripts per cell (see `data/README.txt`). Steps: fit cNMF over k on `s1`, choose k, "
-    "read the programs by their genes, map their usage, score `s2` with the same programs (projection), and check which programs come "
-    "back when `s2` is fitted on its own.",
-    "import time, numpy as np, pandas as pd, matplotlib.pyplot as plt, anndata as ad\nimport cnmfgpu as cg\n"
-    "s1 = ad.read_h5ad('data/s1_crop.h5ad'); s2 = ad.read_h5ad('data/s2_crop.h5ad')\n"
-    "pd.DataFrame({s: {'cells': a.n_obs, 'genes': a.n_vars, 'crop (mm)': '%.1f x %.1f' % tuple(a.obsm['spatial'].max(0) / 1000),\n"
-    "                  'median transcripts': int(a.obs.total_counts.median()), 'cells with < 50 transcripts': int(a.obs.low_counts.sum()),\n"
-    "                  'acinar-rich cells (%)': round(100 * (a.obs.acinar_fraction >= 0.1).mean(), 1)} for s, a in (('s1', s1), ('s2', s2))})",
-    "md:## 1. Run cNMF for several k\nThe 5K panel is already a selection of genes, so all panel genes are used (`genes=`). Cells with "
-    "fewer than 50 transcripts are flagged in `obs.low_counts` and left out of the fit (they are scored later by projection, like any "
-    "other cell). 30 restarts per k on the GPU.",
-    "fit1 = s1[~s1.obs.low_counts].copy()\nc = cg.ConsensusNMF('runs', 's1_crop')\nt0 = time.time()\n"
-    "ks = c.run(fit1, ks=[6, 8, 10, 12, 14, 16], n_restarts=30, device='auto', genes=list(fit1.var_names))\n"
-    "print('%d cells x %d genes, 6 values of k x 30 restarts: factorisation %.1f min on %s, whole step %.1f min'\n"
-    "      % (fit1.n_obs, fit1.n_vars, c.meta['factorize']['minutes'], c.meta['factorize']['device'], (time.time() - t0) / 60))\nks",
-    "md:## 2. Choose k\nRule used here: the largest k whose stability is still >= 0.8 (stable programs, as many as the data support). "
-    "Reconstruction error always falls with k, so it is shown in the table but not used.",
-    "ok = ks[ks.stability >= 0.8]\nk = int(ok.k.max()) if len(ok) else int(ks.loc[ks.stability.idxmax(), 'k'])\nprint('chosen k =', k)\n"
-    "fig, ax = plt.subplots(figsize=(5, 3)); ax.plot(ks.k, ks.stability, 'o-', color='#2a78d6'); ax.axhline(0.8, ls='--', color='grey')\n"
-    "ax.set_xlabel('k'); ax.set_ylabel('stability'); ax.spines[['top', 'right']].set_visible(False); plt.tight_layout()",
-    "md:## 3. The programs, by their genes\nPrograms are named by id and top genes only; what they mean is a later, separate step. The "
-    "table also gives each program's mean usage and its mean usage in acinar-rich cells (acinar enzyme and transcription-factor genes "
-    ">= 10 % of the cell's counts) and in the other cells.",
-    "prog = c.consensus(k)\nnames = prog.names()\nrich = (fit1.obs.acinar_fraction >= 0.1).loc[prog.usage.index].values\n"
-    "tab = pd.DataFrame({'top genes': prog.top_genes(8).apply(' '.join), 'mean usage': prog.usage.mean().round(3),\n"
-    "                    'in acinar-rich cells': prog.usage[rich].mean().round(3), 'in other cells': prog.usage[~rich].mean().round(3)})\n"
-    "pd.set_option('display.max_colwidth', 90); tab.sort_values('mean usage', ascending=False)",
-    "md:## 4. Where the programs are used\nUsage (share of each cell's expression) of every program on the crop.",
-    "from matplotlib.colors import LinearSegmentedColormap\ncmap = LinearSegmentedColormap.from_list('usage', ['#e6e9ee', '#8fb8ea', '#2a78d6', '#0b2e5c'])\n"
-    "def maps(usage, xy, title, programs=None, ncol=4, save=None):\n    order = list(programs) if programs is not None else list(usage.mean().sort_values(ascending=False).index)\n"
-    "    nr = int(np.ceil(len(order) / ncol)); w = xy[:, 0].max() / 1000; h = xy[:, 1].max() / 1000\n"
-    "    fig, axs = plt.subplots(nr, ncol, figsize=(3.4 * ncol, (3.4 * h / w + 0.35) * nr + 0.4), squeeze=False)\n"
-    "    for ax in axs.ravel(): ax.axis('off')\n    for ax, p in zip(axs.ravel(), order):\n"
-    "        u = usage[p].to_numpy(); o = np.argsort(u)                      # cells with high usage are drawn last (on top)\n"
-    "        ax.scatter(xy[o, 0], xy[o, 1], c=u[o], s=0.6, lw=0, marker='.', cmap=cmap, vmin=0, vmax=max(np.percentile(u, 99), 1e-6), rasterized=True)\n"
-    "        ax.set_title(names[p], fontsize=9); ax.set_aspect('equal'); ax.invert_yaxis()\n"
-    "    fig.suptitle(title + '  (usage: grey = 0, dark blue = 99th percentile of the program)', y=1.0, fontsize=10); plt.tight_layout()\n"
-    "    if save: fig.savefig(save, dpi=130, bbox_inches='tight', facecolor='white')\n"
-    "maps(prog.usage, fit1.obsm['spatial'], 's1 (fitted)')",
-    "md:Four programs picked by one marker gene each (the program with the highest score for *Amy2a5*, *Sox9*, *Pecam1*, *Ins1*), saved "
-    "for the documentation.",
-    "four = [prog.spectra_z[g].idxmax() for g in ['Amy2a5', 'Sox9', 'Pecam1', 'Ins1']]\nmaps(prog.usage, fit1.obsm['spatial'], 's1', programs=four, save='../docs/img/tissue_s1.png')",
-    "md:## 5. Score the second section with the same programs (projection)\nThe programs are held fixed and only each new cell's usage is "
-    "solved (cNMF's own refit). This keeps program 3 the same program in every sample. `fit_r2` is the share of a cell's (scaled) "
-    "expression the programs explain: low values flag cells unlike the training cells (compare cells of similar depth, it rises with "
-    "counts).",
-    "new = s2[s2.obs.total_counts > 0].copy()\nu2, fit2 = cg.project(c, prog, new)\n"
-    "both = pd.DataFrame({'s1 (fitted)': prog.usage.mean(), 's2 (projected)': u2.mean()})\nboth.index = [names[p] for p in both.index]\n"
-    "print('fit score, median: s1 %.3f, s2 %.3f' % (cg.project(c, prog, fit1)[1].median(), fit2.median()))\nboth.round(3)",
-    "maps(u2, new.obsm['spatial'], 's2 (projected)')",
-    "md:## 6. Do the programs come back in the second section?\nProjection always returns a usage, so it cannot show that a program "
-    "exists in `s2`. For that, `s2` is fitted on its own at the same k and its programs are matched to those of `s1` (Pearson r of the "
-    "gene scores; a program counts as found again when the two are each other's best match with r >= 0.7). Two sections are the "
-    "minimum for this check, not a replication study.",
-    "fitB = s2[~s2.obs.low_counts].copy()\nc2 = cg.ConsensusNMF('runs', 's2_crop')\nc2.run(fitB, ks=[k], n_restarts=30, device='auto', genes=list(fitB.var_names))\n"
-    "prog2 = c2.consensus(k)\nm = cg.match(prog.spectra_z, prog2.spectra_z)\nm['found again'] = m.mutual & (m.r >= 0.7)\n"
-    "m.insert(0, 's1 program', m.a.map(names)); m['s2 program'] = m.b.map(prog2.names())\n"
-    "print('%d of %d programs of s1 are found again in s2' % (m['found again'].sum(), len(m)))\n"
-    "m[['s1 program', 's2 program', 'r', 'found again']].round(3)",
-    "md:**Take-home.** One call per step: run over k, choose k from stability, read programs by their genes, map their usage, and score "
-    "new samples by projection. Before a program is interpreted, check that it is found again in sections of other animals; with more "
-    "animals use `cg.replicate` (half of the animals against the other half).",
-]
-
-
 BRAIN = [
-    "md:# cnmfgpu — 4. A public tissue section: Xenium Prime 5K, mouse brain (10x Genomics)\n\n"
-    "The same steps as example 3, on data anyone can download: the 10x Genomics dataset *Xenium Prime 5K, fresh frozen mouse brain "
+    "md:# cnmfgpu — 3. A public tissue section: Xenium Prime 5K, mouse brain (10x Genomics)\n\n"
+    "A tissue section anyone can download: the 10x Genomics dataset *Xenium Prime 5K, fresh frozen mouse brain "
     "hemisphere* (63,173 cells, 5,006 genes, CC BY 4.0). Get it with `bash data/download_mouse_brain.sh` (about 55 MB).\n\n"
     "Steps: read the counts and cell positions, keep the gene probes, fit cNMF over k on the GPU, choose k, read the programs by their "
     "genes and map their usage. This is one section of one animal, so nothing here is replicated.",
@@ -226,7 +156,7 @@ BRAIN = [
     "print([names[p] for p in four])\nmaps(prog.usage, fit.obsm['spatial'], 'mouse brain', programs=four, save='../docs/img/tissue_mouse_brain.png')",
     "md:**Take-home.** A k scan on a 63,000-cell section with the full 5K panel runs in minutes on a laptop GPU, and the programs can be "
     "read as brain regions and cell types from their top genes and maps. One section cannot show that a program is reproducible; for "
-    "that, fit a second section and match the programs (example 3).",
+    "that, fit a second section and match the programs with `cg.match`.",
 ]
 
 
@@ -248,7 +178,6 @@ def build(fn, cells, execute=False):
 if __name__ == "__main__":
     only = [a for a in sys.argv[1:] if not a.startswith("--")]
     for fn, cells in (("01_simulated.ipynb", SIM), ("02_states_within_cell_types.ipynb", STATES),
-                      ("03_tissue_section.ipynb", TISSUE),
-                      ("04_public_xenium_mouse_brain.ipynb", BRAIN)):
+                      ("03_public_xenium_mouse_brain.ipynb", BRAIN)):
         if not only or any(o in fn for o in only):
             build(fn, cells, "--execute" in sys.argv)

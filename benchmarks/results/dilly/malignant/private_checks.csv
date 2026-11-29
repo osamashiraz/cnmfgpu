@@ -1,0 +1,86 @@
+program,sample,group,top_genes,cells_high,mean_usage,r_log_counts,seeds_found,halves_found,gene_class,block,flags,verdict,robust,chromosome,from_Mb,to_Mb,n_block,region_genes,region_cells_own,region_pct_own,region_pct_others_max,region_genes_raised,region_genes_raised_same_cells,program_cells_in_region,own_sample_pct,own_sample_pct_control,note,status
+1,KPC_3323,MRTX1133 resistant,"Magi1, RP24-72H18.4, Gm4944, Prom1, Ccdc190, Shroom3, Susd1, Tenm1, Mecom, Tmem261",1445,0.42,0.2,3/3,2/2,,False,,pass,True,,,,,,,,,,,,,,,private
+2,KPC_3323,MRTX1133 resistant,"Grrp1, Ffar2, Ldb2, Suox, Dchs1, Gm12023, Dysf, Entpd1, Fli1, Adamts9",725,0.2265,-0.23,3/3,1/2,,False,not found in halves,borderline,False,,,,,,,,,,,,,,,partial
+3,KPC_3323,MRTX1133 resistant,"Meis3, Yap1, Cald1, Dok6, Piezo2, Dync2h1, Ccdc146, Birc2, Tmem123, Itga11",466,0.1663,0.13,3/3,2/2,,True,region not raised as a whole,fail,False,9,6.93,8.08,7.0,14.0,573.0,27.88,7.37,0.57,0.79,0.73,95.6,94.9,short region (14 genes): per-cell call unreliable,private
+4,KPC_3323,MRTX1133 resistant,"Calr4, F930017D23Rik, Tll2, Frzb, Cmah, Prkg1, 4930455H04Rik, Sulf1, Gm13601, Col12a1",165,0.0695,-0.14,3/3,0/2,,False,not found in halves,fail,False,,,,,,,,,,,,,,,private
+5,KPC_3323,MRTX1133 resistant,"Tmem26, Gm16299, Adgra1, Ear1, Toporsos, Gm26610, Pdgfd, Sprr2a2, Hs6st3, Kcnq5",84,0.0577,-0.13,3/3,0/2,,False,not found in halves,fail,False,,,,,,,,,,,,,,,private
+6,KPC_3323,MRTX1133 resistant,"Rps26-ps1, AA467197, Taf1c, Atp5k, Spag6l, Psmb4, S100a11, Cox6c, Gm29094, mt-Nd3",43,0.0294,-0.01,3/3,2/2,,False,few cells,borderline,False,,,,,,,,,,,,,,,private
+7,KPC_3323,MRTX1133 resistant,"Cd52, Hist2h3c1, Olfr18, Hist4h4, Hist2h4, Trim17, Asic2, Abat, Cep126, Fdft1",18,0.0281,-0.01,3/3,0/2,,True,few cells; not found in halves; region not raised as a whole; region also raised in another sample,fail,False,14,62.53,63.84,6.0,15.0,52.0,2.53,6.91,0.54,0.6,0.17,96.2,95.0,short region (15 genes): per-cell call unreliable,private
+8,KPC_3323,MRTX1133 resistant,"Tenm2, Slc22a22, Nell1, Tmem132d, Gm11924, Slc44a5, Chl1, Ndst4, Thsd7b, Mapk10",1,0.0026,-0.04,3/3,0/2,,False,few cells; not found in halves,fail,False,,,,,,,,,,,,,,,private
+1,KPC_3379,MRTX1133 resistant,"Klhl1, Ankib1, Dbf4, Krit1, Slc25a40, Fam133b, Abcb1b, Abcb1a, Ndst3, Hmga2",3087,0.6552,0.13,3/3,2/2,,True,,pass,True,5,3.39,9.17,16.0,40.0,3293.0,94.41,5.99,0.82,0.82,0.96,91.6,68.9,,shared
+2,KPC_3379,MRTX1133 resistant,"Naaladl2, Mid1, Hnf1aos1, Prom1, 5330417C22Rik, Dmbt1, Fry, Shroom3, Plcb1, St3gal4",1011,0.1987,-0.08,3/3,2/2,,False,,pass,True,,,,,,,,,,,,,,,partial
+3,KPC_3379,MRTX1133 resistant,"Ebf1, Rapgef4, Hecw2, Fli1, Cyyr1, Arhgap31, Dlc1, Fbxl7, Rftn1, Col3a1",305,0.0888,0.03,3/3,2/2,,False,,pass,True,,,,,,,,,,,,,,,partial
+4,KPC_3379,MRTX1133 resistant,"Mgat2, Prdx5, Atp5h, Gabrb1, Wdr83os, Rps25, Tmsb4x, Serf1, Romo1, Snrpd2",212,0.0573,-0.21,3/3,2/2,,False,,pass,True,,,,,,,,,,,,,,,private
+1,KPC_3395,Vehicle,"Gmds, Galnt7, Chn2, Gm26917, Mecom, Neat1, Prom1, Plcb1, Chrm3, Eps8",811,0.3797,0.0,3/3,1/2,,False,not found in halves,borderline,False,,,,,,,,,,,,,,,partial
+2,KPC_3395,Vehicle,"Egfr, Cdh13, Itgav, Cd44, Rtn4, Cacna2d1, Pbx1, Kalrn, Msn, Hdac9",710,0.3144,0.0,3/3,0/2,,False,not found in halves,fail,False,,,,,,,,,,,,,,,partial
+3,KPC_3395,Vehicle,"Pkhd1, Rora, Erbb4, Sox5, Tns1, Pdgfd, Chst9, Pik3ap1, Bicc1, Zbtb16",523,0.2463,0.08,3/3,2/2,,False,,pass,True,,,,,,,,,,,,,,,private
+4,KPC_3395,Vehicle,"Ccbe1, Fn1, Adam12, Apbb2, Nt5e, Hmga2, Hmgcll1, Mast4, Lama3, Bnc2",92,0.0596,-0.14,3/3,1/2,,False,not found in halves,borderline,False,,,,,,,,,,,,,,,partial
+2,KPC_3421L,MRTX1133 resistant,"Setbp1, Tox, Magi1, Pik3c2g, Naaladl2, Foxp1, Mecom, Anxa4, Galnt7, Chn2",1273,0.2896,-0.08,3/3,2/2,,False,,pass,True,,,,,,,,,,,,,,,private
+3,KPC_3421L,MRTX1133 resistant,"Hdac9, Srgap3, Pbx1, Chsy3, Frmd4a, Erc2, Epn2, Apbb2, Lgr6, Fn1",1226,0.2532,0.05,3/3,0/2,,False,not found in halves,fail,False,,,,,,,,,,,,,,,private
+4,KPC_3421L,MRTX1133 resistant,"Rpl27-ps3, Slfn4, Hmgn5, Ubb, Rps26-ps1, Jund, Hspe1, Sfn, Hspa8, Kctd12",37,0.038,-0.18,3/3,0/2,ribosomal,False,few cells; not found in halves; ribosomal,fail,False,,,,,,,,,,,,,,,private
+6,KPC_3421L,MRTX1133 resistant,"Pdzrn3, Gpc6, Cdh11, Bnc2, Slit3, Col5a2, Col15a1, Ust, Kalrn, Epha3",34,0.0226,-0.04,3/3,0/2,,False,few cells; not found in halves,fail,False,,,,,,,,,,,,,,,private
+7,KPC_3421L,MRTX1133 resistant,"Ptprm, Zfp521, Galnt18, Prex2, Fbxl7, Ldb2, Pcdh17, Limch1, Cacng4, Ccser1",22,0.0178,-0.05,3/3,0/2,,False,few cells; not found in halves,fail,False,,,,,,,,,,,,,,,private
+8,KPC_3421L,MRTX1133 resistant,"Prap1, Sult1d1, Gkn1, 8430408G22Rik, AA467197, Krt20, Dpcr1, S100a6, Bmp2, Arf6",8,0.0161,-0.13,3/3,0/2,,False,few cells; not found in halves,fail,False,,,,,,,,,,,,,,,private
+9,KPC_3421L,MRTX1133 resistant,"Spink13, Celf5, Gm37165, Sh3rf3, A330093E20Rik, Olfm2, Hykk, Itgad, Ipcef1, Rnf165",1,0.0026,-0.03,3/3,0/2,,False,few cells; not found in halves,fail,False,,,,,,,,,,,,,,,private
+1,KPC_3421S,MRTX1133 resistant,"Fhit, Xist, Pdgfd, Thrb, Tsix, Celf2, Spock3, Ccser1, Rora, Zfp804b",1137,0.3301,0.23,3/3,2/2,sex genes,False,sex genes,fail,False,,,,,,,,,,,,,,,private
+3,KPC_3421S,MRTX1133 resistant,"Meis1, Naaladl2, Rbms3, Tenm1, Mid1, Adgrl3, 9530026P05Rik, Chn2, Tspan12, Celf4",416,0.1702,0.1,3/3,2/2,,False,,pass,True,,,,,,,,,,,,,,,private
+4,KPC_3421S,MRTX1133 resistant,"Sorbs2, Erc2, Cdh10, Hdac9, Farp1, Large, Nrxn3, Kalrn, Slco3a1, Msn",474,0.1543,0.2,3/3,2/2,,False,,pass,True,,,,,,,,,,,,,,,partial
+5,KPC_3421S,MRTX1133 resistant,"Actb, Tmsb4x, Cmss1, mt-Atp6, S100a6, mt-Co3, Dpcr1, mt-Co2, Tff1, Camk1d",157,0.0657,-0.43,3/3,0/2,,False,not found in halves; follows depth,fail,False,,,,,,,,,,,,,,,private
+9,KPC_3421S,MRTX1133 resistant,"Cdk6, Cfap69, Ankib1, Krit1, Cyp51, Steap2, Akap9, Cldn12, Cdk14, Fam133b",29,0.0233,-0.01,3/3,1/2,,True,few cells; not found in halves; region raised in few cells; region also raised in another sample; flagged cells do not look like this sample,fail,False,5,3.39,9.17,25.0,40.0,31.0,1.54,5.99,0.95,0.95,0.86,51.6,93.3,,shared
+5,KPC_3422,Vehicle,"Hoxb4, Cilp, Stx1b, Hc, Alox15, Slc10a6, Ccbe1, Apold1, Pld5, Klhl1",184,0.0673,0.02,3/3,0/2,,False,not found in halves,fail,False,,,,,,,,,,,,,,,private
+1,KPC_3441,MRTX1133 resistant,"Erc2, Igfbp7, Pbx1, Hdac9, Fn1, Actn1, Rbms1, Fbln2, Dlgap1, Cpe",2428,0.3628,0.39,3/3,2/2,,False,follows depth,fail,False,,,,,,,,,,,,,,,partial
+6,KPC_3441,MRTX1133 resistant,"Gdpd4, RP23-458C8.2, Esrrb, Zg16, Scfd1, RP23-145H5.1, Mipol1, Gm17529, Xrra1, Galnt18",2,0.0072,-0.05,3/3,0/2,,True,few cells; not found in halves; region raised in few cells,fail,False,7,118.14,127.75,10.0,132.0,3.0,0.07,0.17,,,1.0,,,,private
+7,KPC_3441,MRTX1133 resistant,"Ggt7, Pde11a, Ucma, Ppp1r1c, 4931423N10Rik, Bbox1, Duox1, Cfap61, Scn8a, Slc1a2",1,0.0055,-0.04,3/3,0/2,,True,few cells; not found in halves; region raised in few cells; region not raised as a whole,fail,False,2,70.32,79.54,6.0,62.0,3.0,0.07,0.23,0.16,,1.0,,,,private
+8,KPC_3441,MRTX1133 resistant,"Efcc1, Il23r, Il12rb2, Mov10l1, Ugt2b36, C530008M17Rik, C4bp, 7530416G11Rik, Tmem132b, Crb1",2,0.0053,-0.05,3/3,0/2,,True,few cells; not found in halves; region raised in few cells,fail,False,1,127.74,134.57,7.0,74.0,7.0,0.17,0.69,,,0.5,,,,private
+9,KPC_3441,MRTX1133 resistant,"Crabp2, Kcnmb3, Casq2, Ampd1, Etnppl, Sycp1, Gm17359, Fam46c, Fabp12, Cldn11",1,0.0051,-0.01,3/3,0/2,,True,few cells; not found in halves; region raised in few cells; region not raised as a whole; region also raised in another sample,fail,False,3,101.72,106.73,13.0,56.0,21.0,0.5,1.38,0.61,0.73,1.0,90.5,92.6,,private
+5,KPC_3518,Vehicle,"Hspa1b, Hspb1, Gadd45g, Cyr61, Jun, Hspa1a, Hsp90aa1, Ifrd1, Adrb2, Ubc",158,0.0751,-0.27,3/3,1/2,heat shock / immediate early,False,not found in halves; heat shock / immediate early,fail,False,,,,,,,,,,,,,,,private
+8,KPC_3518,Vehicle,"Gm28308, Mab21l2, Hoxb5, Ccl7, Hoxb6, Col3a1, Pcsk5, Spon2, Fam83a, C1qtnf7",43,0.0285,-0.17,3/3,1/2,,False,few cells; not found in halves,fail,False,,,,,,,,,,,,,,,private
+1,KPC_3587,Vehicle,"Cadm1, Cacna1a, Nbea, Gm14280, Fat3, Onecut2, Abcc4, Atp8a1, Kcnh7, Slc8a1",1746,0.2397,0.19,1/3,1/2,,False,not stable across random starts; not found in halves,fail,False,,,,,,,,,,,,,,,private
+2,KPC_3587,Vehicle,"Neat1, Asz1, Cftr, Plcb1, Gm17276, Elmo1, Tc2n, Pparg, Shisa6, Plac8",1216,0.1952,-0.02,3/3,2/2,,False,,pass,True,,,,,,,,,,,,,,,partial
+5,KPC_3587,Vehicle,"Itgb3, Ccbe1, Fn1, Adam12, Zfpm2, Tnc, Nt5e, Jag1, Vegfa, Vegfc",588,0.1042,0.14,3/3,2/2,,False,,pass,True,,,,,,,,,,,,,,,private
+6,KPC_3587,Vehicle,"Ctrb1, Rbpjl, Prss2, Camk4, Reg2, Adamtsl1, Galnt7, Mgll, Nfasc, Sntb1",92,0.0359,0.02,3/3,2/2,acinar RNA,False,acinar RNA,fail,False,,,,,,,,,,,,,,,private
+8,KPC_3587,Vehicle,"Snrpd2, H2-T23, Cd63, Hnrnpa0, Actb, Ran, Polr2m, Actg1, 9330111N05Rik, Atp5j2",69,0.0224,-0.29,3/3,2/2,,False,,pass,True,,,,,,,,,,,,,,,private
+9,KPC_3587,Vehicle,"Cdh11, Lama2, Mfap5, Nkd2, Hmcn1, Fbn1, Id3, Itga8, Insc, Gm16701",34,0.0121,-0.03,3/3,0/2,,False,few cells; not found in halves,fail,False,,,,,,,,,,,,,,,private
+1,KPC_3600,MRTX1133 resistant,"Rbms3, Kcnq1ot1, Mmp7, Magi1, Kcnq1, St3gal4, Shroom3, Dclk1, Hnf1aos1, Pdcd4",1574,0.2476,-0.05,3/3,2/2,,False,,pass,True,,,,,,,,,,,,,,,partial
+3,KPC_3600,MRTX1133 resistant,"Cftr, Dpcr1, Sytl2, Neat1, Anxa10, Stk25, Myo5b, Gm15592, Pparg, Atp8b1",954,0.1658,0.17,3/3,1/2,,False,not found in halves,borderline,False,,,,,,,,,,,,,,,partial
+5,KPC_3600,MRTX1133 resistant,"Cdk6, Cfap69, Abcb1a, Abcb1b, Cdk14, Akap9, Krit1, Steap2, Tmem243, Rundc3b",334,0.0878,-0.16,3/3,2/2,,True,,pass,True,5,3.39,9.17,27.0,40.0,486.0,13.92,5.99,0.9,0.93,0.9,73.9,91.2,,shared
+8,KPC_3600,MRTX1133 resistant,"Ap3m2, Ryr3, Ank1, Cysltr2, Slc1a2, Rbpjl, Slpi, Cd36, Kcnip3, RP24-134N2.1",2,0.0033,-0.04,3/3,0/2,,True,few cells; not found in halves; region raised in few cells; region not raised as a whole,fail,False,8,23.28,27.58,7.0,42.0,4.0,0.11,0.75,0.26,,1.0,,,,private
+9,KPC_3600,MRTX1133 resistant,"Skap1, Reln, Arhgef6, Sdk2, Pld5, Gsg1l, Dnajb12, Asb18, Mboat7, Alad",1,0.0026,-0.03,3/3,0/2,,False,few cells; not found in halves,fail,False,,,,,,,,,,,,,,,private
+1,KPC_3716,Vehicle,"Sema3c, Unc13c, Klhl1, Pcdh9, Ptpn13, Prickle1, Sorcs2, Hmga2, Cacna1a, Abcc4",1014,0.3358,0.13,3/3,2/2,,False,,pass,True,,,,,,,,,,,,,,,private
+2,KPC_3716,Vehicle,"Fn1, Jag1, Vegfa, Fam214a, Ngf, Myo10, Atxn1, Lamb3, Lama3, Myh9",797,0.2732,0.18,3/3,1/2,,False,not found in halves,borderline,False,,,,,,,,,,,,,,,partial
+3,KPC_3716,Vehicle,"Mecom, Onecut2, Cftr, Shroom3, Pparg, Syt8, Ptprd, Lgals4, Eps8, Chn2",434,0.1821,-0.05,3/3,2/2,,False,,pass,True,,,,,,,,,,,,,,,private
+6,KPC_3716,Vehicle,"Actb, S100a6, Actg1, Eef1a1, Tmsb4x, Crip1, Hsp90ab1, Nlrp4e, Psmb5, Jund",48,0.0335,-0.14,3/3,2/2,,False,few cells,borderline,False,,,,,,,,,,,,,,,private
+7,KPC_3716,Vehicle,"Actg2, Syt6, Frzb, Clip3, Gm17514, Gm43151, Pmel, Myocd, Lama1, G630018N14Rik",13,0.0176,-0.15,3/3,0/2,,False,few cells; not found in halves,fail,False,,,,,,,,,,,,,,,private
+8,KPC_3716,Vehicle,"mt-Nd4l, 2810428I15Rik, Pltp, Cd209c, Gm10076, Mtfp1, Cks1b, 2410016O06Rik, Lrrc26, Metrn",9,0.0093,-0.09,3/3,2/2,ribosomal,False,few cells; ribosomal,fail,False,,,,,,,,,,,,,,,private
+1,KPC_3767,Early MRTX1133,"Naaladl2, Tc2n, Kcnq1, Nfia, Hells, Atad2, Bicd1, Gphn, Immp2l, Pdcd4",4311,0.349,0.17,3/3,0/2,,False,not found in halves,fail,False,,,,,,,,,,,,,,,private
+2,KPC_3767,Early MRTX1133,"Anxa10, Neat1, Dpcr1, Dlgap1, Atp8b1, Sytl2, Fer1l6, Pparg, Srgap1, Adam9",3103,0.2575,0.21,3/3,0/2,,False,not found in halves,fail,False,,,,,,,,,,,,,,,partial
+3,KPC_3767,Early MRTX1133,"Igfbp7, Ldlrad4, Pbx1, Ptprd, Trio, Cdh6, Palmd, Msn, Rdh10, Lama3",2342,0.2135,0.14,3/3,1/2,,False,not found in halves,borderline,False,,,,,,,,,,,,,,,partial
+5,KPC_3767,Early MRTX1133,"Csf3r, Myo1f, Ptprc, Fgr, Trps1, Syk, Pygl, Ncf1, Mir142hg, Dock2",209,0.0274,-0.07,3/3,2/2,immune RNA,False,immune RNA,fail,False,,,,,,,,,,,,,,,partial
+6,KPC_3767,Early MRTX1133,"C4b, Unc5cl, Cp, Pdgfd, Chst9, Rora, Heg1, Mmp7, Ror1, Lama4",22,0.0095,-0.13,3/3,0/2,,False,few cells; not found in halves,fail,False,,,,,,,,,,,,,,,private
+7,KPC_3767,Early MRTX1133,"Cd36, Prkg2, Gm43251, Gm15866, Fras1, 4930513D17Rik, 1700015F17Rik, Crisp2, Rhoh, C1qtnf7",3,0.0035,-0.06,3/3,0/2,,True,few cells; not found in halves; region not raised as a whole; region also raised in another sample,fail,False,5,38.51,45.69,6.0,28.0,140.0,2.06,16.92,0.18,0.29,0.67,99.3,98.7,,private
+8,KPC_3767,Early MRTX1133,"Nnmt, Grrp1, Smoc2, Fndc5, Csf1r, Tmem196, Dynap, Dnajc6, Col16a1, Ahrr",1,0.0017,-0.05,3/3,0/2,,False,few cells; not found in halves,fail,False,,,,,,,,,,,,,,,private
+1,KPC_3777,Early MRTX1133,"Adgrl3, Kirrel3, Chsy3, Gm42418, Pcdh9, Thsd7a, Ptprk, Klhl1, Cdh6, Basp1",5338,0.398,-0.05,3/3,2/2,,False,,pass,True,,,,,,,,,,,,,,,partial
+3,KPC_3777,Early MRTX1133,"Fgfr2, Dmbt1, Lgals4, Ddx5, Sptssb, Frmpd4, Ociad2, Clec2d, Fgfr3, Ccdc107",1667,0.1783,0.29,3/3,2/2,,False,,pass,True,,,,,,,,,,,,,,,private
+5,KPC_3777,Early MRTX1133,"mt-Co3, mt-Co1, mt-Co2, mt-Atp6, mt-Nd4, mt-Cytb, mt-Nd2, mt-Nd1, Clu, mt-Nd3",856,0.0946,-0.06,3/3,2/2,mitochondrial,False,mitochondrial,fail,False,,,,,,,,,,,,,,,private
+1,KPC_3917,Early MRTX1133,"Bicc1, Pkhd1, Chst9, Shank2, Kcnt2, Etl4, Wwc1, Tmeff2, Pdgfd, Pik3ap1",2117,0.2476,-0.16,3/3,2/2,,False,,pass,True,,,,,,,,,,,,,,,partial
+2,KPC_3917,Early MRTX1133,"Prom1, Tenm1, Syt16, Mecom, Lgals4, Fmn1, Spock3, Malat1, Dnajc10, Gsto1",1953,0.2279,0.06,3/3,2/2,,False,,pass,True,,,,,,,,,,,,,,,private
+4,KPC_3917,Early MRTX1133,"Zeb1, Cdh6, Klf12, Dst, Crp, Dok6, Nfat5, Map1b, 9530036O11Rik, Svil",665,0.1184,0.17,3/3,2/2,,False,,pass,True,,,,,,,,,,,,,,,private
+5,KPC_3917,Early MRTX1133,"Bcl11a, Ptprm, Uty, Mecom, Eif2s3y, Ccser1, Meis1, Ptger3, Celf2, Itpr2",529,0.0851,-0.02,3/3,2/2,sex genes,False,sex genes,fail,False,,,,,,,,,,,,,,,private
+6,KPC_3917,Early MRTX1133,"Rora, Ctnnd2, Sox6, Plxdc2, Plcb4, Prkg1, Kcnh8, Dcdc2a, Grb10, Rapgef4",331,0.0577,-0.16,3/3,2/2,,False,,pass,True,,,,,,,,,,,,,,,private
+8,KPC_3917,Early MRTX1133,"Dock2, Arhgap15, Ptprc, Myo1f, Apbb1ip, Csf3r, Gm26740, Lcp2, Lcp1, Fli1",126,0.0246,-0.05,3/3,2/2,immune RNA,False,immune RNA,fail,False,,,,,,,,,,,,,,,partial
+1,KPC_3920,Early Vehicle,"Naaladl2, Gna14, Prom1, Tc2n, Gmds, Pdxdc1, Galnt7, Ssh2, Ptprn2, Atp2c2",1218,0.2423,-0.07,3/3,2/2,,False,,pass,True,,,,,,,,,,,,,,,private
+2,KPC_3920,Early Vehicle,"Pcdh9, Adgrv1, Arhgap42, Nkain2, Kirrel3, Epha7, Lgr5, Fhod3, Cacnb2, Ptchd4",1080,0.2004,0.28,3/3,0/2,,False,not found in halves,fail,False,,,,,,,,,,,,,,,private
+3,KPC_3920,Early Vehicle,"Ccbe1, Myo10, Hmga2, Apbb2, Fn1, Msn, Adam12, Mast4, Klhl1, Klf6",865,0.1736,0.1,3/3,2/2,,False,,pass,True,,,,,,,,,,,,,,,partial
+4,KPC_3920,Early Vehicle,"Cttnbp2, Shroom3, Tmeff2, Pdgfc, Hnf1aos1, Kcnt2, Pdgfd, Bicc1, Magi1, Dscam",849,0.174,-0.03,3/3,1/2,,False,not found in halves,borderline,False,,,,,,,,,,,,,,,partial
+8,KPC_3920,Early Vehicle,"Kalrn, Selp, Myzap, Apold1, Erbb4, Grip1, Ccser1, Zfp521, Nr5a2, Sema5a",127,0.0409,-0.12,3/3,1/2,,False,not found in halves,borderline,False,,,,,,,,,,,,,,,private
+9,KPC_3920,Early Vehicle,"Rps19, Gpx2, Gmppb, Cox8a, Slc35c1, Agr2, Rps21, Glp1r, Rpl23, Plpp4",28,0.0159,-0.25,3/3,0/2,,False,few cells; not found in halves,fail,False,,,,,,,,,,,,,,,private
+2,KPC_3947,Early Vehicle,"Nlrc4, Prom1, Kcne3, Sptssb, Ociad2, Naaladl2, Xbp1, Dmbt1, Cmpk1, Pigr",2325,0.3331,0.52,3/3,2/2,,False,follows depth,fail,False,,,,,,,,,,,,,,,private
+6,KPC_3947,Early Vehicle,"Gm26839, 6030407O03Rik, Fam178b, Plb1, Trpm8, Gm37915, 4930513D17Rik, Gm15997, Chrna9, Corin",2,0.0059,-0.04,3/3,0/2,,False,few cells; not found in halves,fail,False,,,,,,,,,,,,,,,private
+7,KPC_3947,Early Vehicle,"Grik1, Gm26870, Cd200r3, Gm6559, Adgrg7, Aass, Gulo, Cdrt4, A430078I02Rik, Kcnj6",1,0.0053,-0.06,3/3,0/2,,False,few cells; not found in halves,fail,False,,,,,,,,,,,,,,,private
+8,KPC_3947,Early Vehicle,"Nptxr, Vsig2, Gsn, Gm30524, Gm6034, Crtam, Rab26, Cmtm1, Mmp19, Gsta2",3,0.007,-0.05,3/3,0/2,,False,few cells; not found in halves,fail,False,,,,,,,,,,,,,,,private
+9,KPC_3947,Early Vehicle,"Nrg1, Adgrg4, Rimbp2, Kctd11, Rab3c, Cadps, Rgs7, Dcx, Unc79, Kcnb2",3,0.0044,-0.04,3/3,0/2,,False,few cells; not found in halves,fail,False,,,,,,,,,,,,,,,private
+2,KPC_3975,Early Vehicle,"9030622O22Rik, Tshz2, Gclc, Cp, Onecut2, Shisa6, Pld1, Adcy8, Elmo1, Plcb1",888,0.252,0.08,3/3,2/2,,False,,pass,True,,,,,,,,,,,,,,,private
+5,KPC_3975,Early Vehicle,"Rpl6l, Rpl4, Hspa8, Rpl26, Rpl38, Hsp90ab1, Eef1b2, Rpl7, Rpl8, Eef1a1",252,0.084,-0.29,3/3,0/2,ribosomal,False,not found in halves; ribosomal,fail,False,,,,,,,,,,,,,,,private
+6,KPC_3975,Early Vehicle,"Inadl, Esrp1, Shtn1, Prom1, Cdcp1, Tmem45b, Krt7, St14, Lrba, Shroom3",177,0.0681,-0.07,3/3,2/2,,False,,pass,True,,,,,,,,,,,,,,,private
+8,KPC_3975,Early Vehicle,"Tmsb10, Gm9843, Ftl1, Heph, Rpl35a, Rps5, Cox8a, Gm10263, Rpl23, Rps21",35,0.0225,-0.2,3/3,1/2,ribosomal,False,few cells; not found in halves; ribosomal,fail,False,,,,,,,,,,,,,,,private
+9,KPC_3975,Early Vehicle,"Vat1l, Pde10a, Pde7b, Gm26911, Slit3, Eya4, Il1rapl1, Zbtb16, Sema5a, Pdzrn3",26,0.0133,-0.11,3/3,1/2,,False,few cells; not found in halves,fail,False,,,,,,,,,,,,,,,private

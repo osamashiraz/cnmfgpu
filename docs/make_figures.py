@@ -23,8 +23,7 @@ plt.rcParams.update({"font.family": "Arial", "font.size": 9, "axes.spines.top": 
                      "savefig.facecolor": SURF, "savefig.dpi": 200, "axes.titlesize": 10, "axes.titleweight": "bold", "axes.titlelocation": "left"})
 NAMES = {"pbmc3k": "PBMC 3k", "paul15": "paul15", "visium_lymph_node": "Visium lymph node", "baron_human": "Baron pancreas",
          "byrnes": "Byrnes E12–E17", "dilly": "Dilly KPC (all nuclei)"}
-EXTRA = {"s1_crop": "Xenium tissue crop (s1)", "s1_a": "Xenium crop s1, GPU fit 1", "s1_b": "Xenium crop s1, GPU fit 2",
-         "mouse_brain": "Xenium mouse brain (10x)", "mb_a": "Xenium mouse brain, GPU fit 1", "mb_b": "Xenium mouse brain, GPU fit 2"}   # not benchmark datasets
+EXTRA = {"mouse_brain": "Xenium mouse brain (10x)", "mb_a": "Xenium mouse brain, GPU fit 1", "mb_b": "Xenium mouse brain, GPU fit 2"}   # not benchmark datasets
 
 
 def save(fig, name):
@@ -34,7 +33,7 @@ def save(fig, name):
 
 
 def speed():
-    T = pd.concat([pd.read_csv(os.path.join(RES, "speed.csv")), pd.read_csv(os.path.join(RES, "speed_tissue.csv")),
+    T = pd.concat([pd.read_csv(os.path.join(RES, "speed.csv")),
                    pd.read_csv(os.path.join(RES, "speed_mouse_brain.csv"))])
     ds = list(T.dataset.unique())
     eng = list(T.engine.unique())
@@ -120,10 +119,9 @@ def halves():
 
 def engines():
     E = pd.read_csv(os.path.join(RES, "engine_agreement.csv"))
-    for f, d in (("agreement_tissue_kscan.csv", "s1_a"), ("agreement_tissue_k16.csv", "s1_b"),
-                 ("agreement_mouse_brain_kscan.csv", "mb_a"), ("agreement_mouse_brain_k30.csv", "mb_b")):      # two GPU fits (different restart seeds)
+    for f, d in (("agreement_mouse_brain_kscan.csv", "mb_a"), ("agreement_mouse_brain_k30.csv", "mb_b")):      # two GPU fits (different restart seeds)
         E = pd.concat([E, pd.read_csv(os.path.join(RES, f))[["r", "mutual"]].assign(dataset=d)])
-    ds = ["paul15", "visium_lymph_node", "pbmc3k", "s1_a", "s1_b", "mb_a", "mb_b"]
+    ds = ["paul15", "visium_lymph_node", "pbmc3k", "mb_a", "mb_b"]
     fig, ax = plt.subplots(figsize=(7.0, 4.4))
     rng = np.random.default_rng(0)
     for i, d in enumerate(ds):
@@ -228,6 +226,91 @@ def tumour():
     save(fig, "dilly_tumour_programs.png")
 
 
+def araujo():
+    D = os.path.join(RES, "araujo")
+    T = pd.read_csv(os.path.join(D, "per_tumour_usage.csv"), index_col=0)
+    B = pd.read_csv(os.path.join(D, "usage_by_paper_cluster.csv"), index_col=0)
+    PN = {"P5": "Mucinous", "P4": "Interferon / MHC I", "P3": "Glycolysis / Hmga1", "P6": "Cycling", "P2": "Club / alveolar", "P1": "Depth (long genes)"}
+    other = [c for c in B.columns if c.startswith("P") and c not in PN]
+    arms = [("Vehicle_D7", "Vehicle"), ("G12C(OFF)i_D7", "Sotorasib"), ("G12C(ON)i_D7", "G12C(ON)i"), ("G12C(ON)iSHP2i_D7", "G12C(ON)i\n+ SHP2i"),
+            ("RASMULTIi_D7", "Multi-RASi"), ("G12C(ON)iRASMULTIi_D7", "G12C(ON)i\n+ multi-RASi"), ("DrugRelease", "Drug\nrelease"),
+            ("RASMULTIiRechallenged", "Multi-RASi\nrechallenge")]
+    fig = plt.figure(figsize=(12.5, 5.6))
+    gs = fig.add_gridspec(2, 4, width_ratios=[1.55, 0.16, 1, 1], wspace=0.32, hspace=0.62)
+    ax = fig.add_subplot(gs[:, 0])
+    M = B[list(PN)].copy()
+    M["other"] = B[other].sum(1)
+    M = M.rename(columns={**PN, "other": "Other cell types"}) * 100
+    order = ["TumorCells8", "TumorCells4", "TumorCells3", "TumorCells2", "TumorCells1", "TumorCells6", "TumorCells5", "TumorCells7"]
+    M = M.loc[order]
+    ax.imshow(M, cmap="Blues", vmin=0, vmax=75, aspect="auto")
+    for i in range(M.shape[0]):
+        for j in range(M.shape[1]):
+            v = M.iloc[i, j]
+            if v >= 5:
+                ax.text(j, i, f"{v:.0f}", ha="center", va="center", fontsize=8, color="white" if v > 45 else INK)
+    desc = {"TumorCells8": "TC8  mucinous", "TumorCells4": "TC4  inflammatory", "TumorCells3": "TC3  proliferative", "TumorCells2": "TC2  vehicle, high MAPK",
+            "TumorCells1": "TC1", "TumorCells6": "TC6", "TumorCells5": "TC5", "TumorCells7": "TC7"}
+    ax.set_yticks(range(len(M)), [f"{desc[c]}   ({B.median_counts[c] / 1000:.0f}k counts)" for c in M.index], fontsize=8.5)
+    ax.set_xticks(range(M.shape[1]), M.columns, rotation=40, ha="right", fontsize=8.5)
+    ax.set_title("The paper's tumour-cell clusters (rows; its description)\nvs program usage (% of the cell, mean; >= 5 printed)")
+    for s in ax.spines.values():
+        s.set_visible(False)
+    ax.tick_params(length=0)
+    for k, p in enumerate(["P5", "P4", "P3", "P6"]):
+        a = fig.add_subplot(gs[k // 2, 2 + k % 2])
+        for x, (g, _) in enumerate(arms):
+            d = T[T.group == g]
+            big = d.tumour_cells >= 200
+            jit = np.linspace(-0.22, 0.22, len(d)) if len(d) > 1 else [0]
+            a.scatter(x + np.array(jit)[big.values], d[p][big] * 100, s=26, color=BLUE if g != "Vehicle_D7" else INK2, zorder=3, linewidth=0)
+            a.scatter(x + np.array(jit)[~big.values], d[p][~big] * 100, s=26, facecolor="none", edgecolor=BLUE, linewidth=1, zorder=3)
+        a.set_xticks(range(len(arms)), [l for _, l in arms] if k >= 2 else [""] * len(arms), rotation=50, ha="right", fontsize=7.5, rotation_mode="anchor")
+        a.set_title(PN[p], fontsize=9.5)
+        a.set_ylim(bottom=0)
+        a.grid(axis="y", color="#e7e6e2", lw=0.8)
+        a.set_axisbelow(True)
+        if k % 2 == 0:
+            a.set_ylabel("Usage, % (tumour mean)")
+    fig.text(0.9, 0.99, "one point per tumour; open = fewer than 200 tumour cells (not tested)", ha="right", va="bottom", fontsize=8, color=INK2)
+    save(fig, "araujo.png")
+
+
+def tenx():
+    D = os.path.join(RES, "tenx")
+    order = [("xenium_pancreas_healthy", "Pancreas, healthy (Xenium 377)"), ("xenium_pancreas_ffpe", "Pancreas, second section (Xenium 377)"),
+             ("xenium_pdac", "Pancreatic cancer (Xenium 474)"), ("xenium_colon_cancer", "Colon cancer (Xenium 425)"),
+             ("xenium_lung_cancer", "Lung cancer (Xenium 377)"), ("xenium5k_lung_cancer", "Lung cancer (Xenium 5K)"),
+             ("visium11_crc", "Colorectal cancer (Visium 11 mm)"), ("visium_crc", "Colorectal cancer (Visium)"), ("visium11_lung_cancer", "Lung cancer (Visium 11 mm)"),
+             ("visiumhd_pancreas", "Pancreas (Visium HD, 8 µm bins)"), ("visiumhd_crc", "Colorectal cancer (Visium HD, 8 µm bins)")]
+    S = pd.DataFrame({d: json.load(open(os.path.join(D, d, "summary.json"))) for d, _ in order}).T
+    y = np.arange(len(S))[::-1]
+    fig, axs = plt.subplots(1, 3, figsize=(12.5, 4.2), gridspec_kw={"width_ratios": [1.3, 0.8, 0.9], "wspace": 0.12})
+    left = np.zeros(len(S))
+    for key, c, l in (("clusters_auroc>=0.9", GOOD, "AUROC >= 0.9"), ("clusters_auroc_0.75-0.9", WARN, "0.75–0.9"), ("clusters_auroc<0.75", CRIT, "< 0.75")):
+        v = S[key].astype(float).to_numpy()
+        axs[0].barh(y, v, left=left, color=c, height=0.6, label=l, edgecolor=SURF, linewidth=1.5)
+        for yi, vi, li in zip(y, v, left):
+            if vi:
+                axs[0].text(li + vi / 2, yi, str(int(vi)), ha="center", va="center", color="white" if key != "clusters_auroc_0.75-0.9" else INK, fontsize=8.5)
+        left += v
+    axs[0].set_yticks(y, [n for _, n in order]); axs[0].set_xlabel("10x graph-based clusters"); axs[0].set_title("10x clusters separated by some program")
+    axs[0].legend(frameon=False, fontsize=8, ncol=3, loc="upper center", bbox_to_anchor=(0.5, -0.2))
+    v = S["programs_without_a_cluster_auroc<0.75"].astype(float).to_numpy()
+    axs[1].barh(y, v, color=BLUE, height=0.6)
+    for yi, vi, k in zip(y, v, S.k):
+        axs[1].text(vi + 0.3, yi, f"{int(vi)} of {int(k)}", va="center", fontsize=8.5, color=INK)
+    axs[1].set_yticks(y, [""] * len(y)); axs[1].set_xlim(0, v.max() * 1.45); axs[1].set_xlabel("Programs"); axs[1].set_title("Programs with no cluster")
+    m = S.minutes_factorisation.astype(float).to_numpy()
+    axs[2].barh(y, m, color=GREY, height=0.6)
+    for yi, mi, n, g in zip(y, m, S.cells_fitted, S.k_grid):
+        axs[2].text(mi + 0.5, yi, f"{mi:.1f} min · {int(n):,} · {len(g)} k", va="center", fontsize=8, color=INK)
+    axs[2].set_yticks(y, [""] * len(y)); axs[2].set_xlim(0, m.max() * 2.2); axs[2].set_xlabel("Minutes, laptop GPU"); axs[2].set_title("Time for the whole scan over k")
+    for a in axs[1:]:
+        a.tick_params(axis="y", length=0)
+    save(fig, "tenx.png")
+
+
 def states():
     f = os.path.join(EX, "states_baron_checks.csv")
     if not os.path.exists(f):
@@ -267,7 +350,7 @@ def states():
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
-    for f in (speed, labels, halves, engines, dilly, tumour, states):
+    for f in (speed, labels, halves, engines, dilly, tumour, araujo, tenx, states):
         try:
             f()
         except FileNotFoundError as e:

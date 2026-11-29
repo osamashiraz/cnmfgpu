@@ -1,9 +1,9 @@
-# cnmfgpu — cNMF on the GPU, benchmarked against original cNMF
+# cnmfgpu — cNMF on the GPU, with checks for shared and private programs
 
 [![tests](https://github.com/osamashiraz/cnmfgpu/actions/workflows/tests.yml/badge.svg)](https://github.com/osamashiraz/cnmfgpu/actions/workflows/tests.yml)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24639129.svg)](https://doi.org/10.5281/zenodo.24639129)
 
-![cnmfgpu in one picture: counts, batched NMF restarts on the GPU, cNMF consensus, programs and usage; 15 min with cNMF against 2.6 min](https://raw.githubusercontent.com/osamashiraz/cnmfgpu/main/docs/img/overview.png)
+![cnmfgpu in one picture: counts, batched NMF restarts on the GPU, cNMF consensus, programs and usage; then shared, private and genomic checks across samples; 21 min with cNMF against 2.1 min](https://raw.githubusercontent.com/osamashiraz/cnmfgpu/main/docs/img/overview.png)
 
 `cnmfgpu` runs **consensus non-negative matrix factorisation (cNMF; Kotliar et al., *eLife* 2019)** to find gene-expression
 programs in single-cell or spatial data, with a choice of engine for the expensive step (the many NMF restarts):
@@ -19,15 +19,20 @@ refit, Z-score gene spectra) and k selection are cNMF's own code, so the output 
 from cNMF: the PyTorch engine's stopping rule (below), and `density_threshold="auto"` (cNMF's 0.5 unless the restarts show a clear
 outlier tail; pass a number to use it as given).
 
+`cnmfgpu` does two things. It runs cNMF's many restarts as one batch on the GPU, which makes it fast enough to fit every sample
+of a study on a laptop. And it adds what cNMF does not have: a way to assess the programs afterwards, across samples — which are
+shared, which are private to one sample, and which private ones look like a genomic change
+([shared and private programs](#after-the-fit-shared-and-private-programs)).
+
 ## Why this package
 
 I made this GPU version of cNMF to speed up my own analyses on macOS. cNMF is slow on spatial data. A tissue section can have 100,000s to millions of cells, and cNMF fits the same model many times (30 or more
 restarts at each of several k), one restart after another. While I was testing parameters on a laptop, each scan over k took so long
-that it was hard to try things: on a tissue crop of 145,582 cells, the restarts of a single k take 15 min with cNMF on 8 processes,
-and 21 min on a public 63,000-cell mouse brain section.
+that it was hard to try things: on a public 63,000-cell mouse brain section, the restarts of a single k take 21 min with cNMF on
+8 processes.
 
 `cnmfgpu` runs all restarts of a k together as one batch on the GPU. It works on the Apple-silicon GPU of a MacBook Pro (and on
-the CPU; on an NVIDIA GPU it was checked once, on a Colab T4), and the same fits take 2.6 and 2.1 min there. A scan over six values of k on the crop takes 10 min. Everything except the
+the CPU; on an NVIDIA GPU it was checked once, on a Colab T4), and the same fit takes 2.1 min there. A scan over five values of k takes 6 min. Everything except the
 factorisation is cNMF's own code, and the programs agree with those of original cNMF (see
 [Speed and agreement](#speed-and-agreement)).
 
@@ -43,8 +48,11 @@ factorisation is cNMF's own code, and the programs agree with those of original 
 - **Consensus**: programs that come back in most restarts are kept and averaged; one-off answers are dropped.
 - **Stability**: how tightly the restarts agree at a given k (0 to 1). High stability means the programs do not depend on the
   random start. It does not mean they are biologically real: for that, check that they come back in other samples.
+- **Shared and private**: with several samples, a program fitted in one sample is shared when it comes back in others, and
+  private when it is found in one sample only. Private programs need their own checks, because they have no other sample to come
+  back in.
 
-Documentation: [`docs/`](https://github.com/osamashiraz/cnmfgpu/blob/main/docs/index.md) — [examples](https://github.com/osamashiraz/cnmfgpu/blob/main/docs/examples.md), [benchmarks: speed and study vs NMF](https://github.com/osamashiraz/cnmfgpu/blob/main/docs/benchmarks.md),
+Documentation: [`docs/`](https://github.com/osamashiraz/cnmfgpu/blob/main/docs/index.md) — [examples](https://github.com/osamashiraz/cnmfgpu/blob/main/docs/examples.md), [case studies](https://github.com/osamashiraz/cnmfgpu/blob/main/docs/case-studies.md), [shared and private programs](https://github.com/osamashiraz/cnmfgpu/blob/main/docs/shared-and-private.md), [benchmarks: speed and study vs NMF](https://github.com/osamashiraz/cnmfgpu/blob/main/docs/benchmarks.md),
 [states inside a cluster](https://github.com/osamashiraz/cnmfgpu/blob/main/docs/states-within-clusters.md).
 
 ## Install
@@ -74,7 +82,7 @@ To work on the code or rerun the examples and benchmarks:
 git clone https://github.com/osamashiraz/cnmfgpu.git
 cd cnmfgpu
 pip install -e ".[dev]"        # + pytest, matplotlib, notebooks
-pytest -q tests                # 7 tests on simulated data, ~20 s
+pytest -q tests                # 11 tests on simulated data, ~30 s
 ```
 
 ## Quick start
@@ -114,6 +122,11 @@ Input must be raw counts after your own cell QC. Cells and genes without counts 
 - **`replicate(adata, groupby, k, reference, out_dir)`** — half-vs-half replication across groups (animals, donors): split the
   groups in two, fit each half, and count a program when the halves' matched programs are each other's best match (Z-spectra
   r >= 0.7) in >= 80 % of splits. Needs enough groups to give different splits (4 donors give only 3).
+- **`fit_per_sample(adata, sample_key, out_dir)`**, **`recurrence(fits)`**, **`private_checks(programs, adata, sample_key, sample,
+  out_dir, gene_pos)`** — programs shared across samples and private to one; see
+  [shared and private programs](#after-the-fit-shared-and-private-programs).
+- **`gene_blocks(programs, gene_pos)`**, **`region_genes(...)`**, **`region_scores(adata, genes, groupby)`**,
+  **`read_gene_positions(path)`** — programs made of neighbouring genes, and a per-cell check of a genomic region.
 - **`match(a, b)`, `corr_rows(a, b)`** — compare programs between runs; **`simulate(...)`** — counts from known programs;
   **`fit_restarts(X, k, seeds, device)`** — the engine alone.
 
@@ -134,7 +147,7 @@ Input must be raw counts after your own cell QC. Cells and genes without counts 
 Every gene gets a score on every program (`spectra_z`, `spectra_tpm`); the genes passed to the factorisation only steer which
 programs are found. `prepare(adata, ks, n_hvg=N)` uses cNMF's top-N over-dispersed genes (default 2,000); `genes=[...]` gives an
 exact list. The guidance below comes from our own sensitivity tests (public Baron pancreas and Dilly KPC nuclei, and Xenium 5K
-mouse pancreas sections). The tables of those tests are not in this repository, so treat it as a starting point and check it on your data
+tissue sections). The tables of those tests are not in this repository, so treat it as a starting point and check it on your data
 by fitting at two or three gene numbers and comparing with `cg.match`.
 
 - **Targeted panels (Xenium, CosMx)**: use the panel genes (`genes=...`) rather than a subset. First remove control features
@@ -148,6 +161,22 @@ by fitting at two or three gene numbers and comparing with `cg.match`.
 
 ![Time to factorise one k with 30 restarts, four engines, five datasets](https://raw.githubusercontent.com/osamashiraz/cnmfgpu/main/docs/img/speed.png)
 
+**Where the speed comes from.** cNMF fits the same model many times from different random starts (30 restarts per k), and its
+scikit-learn engine runs them one after another, each one reading the whole data matrix again. cnmfgpu stacks the 30 restarts of
+a k into one batch and updates them together, with a HALS update made almost entirely of matrix products, in 32-bit numbers. The
+comparison is therefore between a **batched engine** and cNMF's **one-restart-at-a-time engine**, more than between GPU and CPU:
+
+- batching alone, on the CPU, is already 23–41x faster than one-process cNMF on the small datasets below;
+- the GPU adds a factor of 1–2 on small data and more as cells x genes grows (10x over 8-process cNMF on 63,000 cells);
+- without a GPU, `device="cpu"` keeps most of the gain;
+- the stopping rule differs from cNMF's, so the number of iterations is not identical; the programs were checked to match
+  (next section).
+
+**Genes factorised in the benchmarks.** Targeted panels use **all panel genes** (`genes=`): the Xenium Prime 5K sections (5,001 and
+5,006 genes) and the smaller Xenium panels (377–474 genes). Whole-transcriptome data (scRNA-seq, snRNA-seq, Visium, Visium HD) use
+cNMF's default of **2,000 over-dispersed genes** (`n_hvg=2000`). Time grows with cells x genes, so the 5K timings are for the
+full panel.
+
 Factorisation of one k with 30 restarts, same prepared input for every engine (Apple M3 Pro, 12 cores; `benchmarks/run_speed.py`):
 
 | Data (cells x genes factorised, k)                  | cNMF, 1 process | cNMF, 8 processes | cnmfgpu on the CPU | cnmfgpu on the GPU | GPU vs 1 process | GPU vs 8 processes |
@@ -155,13 +184,11 @@ Factorisation of one k with 30 restarts, same prepared input for every engine (A
 | PBMC 3k (2,638 x 2,000, k = 10)                     | 45 s            | 14 s              | 1.8 s              | 1.8 s              | 25x              | 8x                 |
 | paul15 (2,730 x 2,000, k = 12)                      | 87 s            | 23 s              | 3.8 s              | 2.0 s              | 43x              | 11x                |
 | Visium lymph node (4,035 x 2,000, k = 16)           | 514 s           | 106 s             | 12 s               | 6.6 s              | 78x              | 16x                |
-| Xenium tissue crop s1 (145,582 x 4,711, k = 16)     | not timed       | 15.0 min          | not timed          | 2.6 min            |                  | 6x                 |
 | Xenium mouse brain, public (63,013 x 5,006, k = 30) | not timed       | 21.0 min          | not timed          | 2.1 min            |                  | 10x                |
 
 The GPU engine is 25–78x faster than original cNMF on one process and 8–16x faster than cNMF spread over 8 processes. Most of the gain is the batching, not the GPU: the same engine on the CPU is already 23–41x faster than one-process cNMF, and on data this small the GPU adds a factor of 1–2 (it matters more as cells x genes grows). Timings are single runs, rounded to 0.06 s. Gene selection, combining and the consensus are the same cNMF code for every engine and are not
-in these times. On the two tissue sections (`benchmarks/run_speed_tissue.py`) the gain over cNMF on 8 processes is 6x (pancreas crop, k = 16) and
-10x (public mouse brain, k = 30). A whole scan over k took 10 min of factorisation on the crop (six k, 6 to 16) and 6 min on the
-mouse brain (five k, 10 to 30); preparation and combining add 2 to 3 min.
+in these times. On the public mouse brain section (`benchmarks/run_speed_tissue.py`) the gain over cNMF on 8 processes is 10x
+(k = 30). A whole scan over five k (10 to 30) took 6 min of factorisation; preparation and combining add 2 to 3 min.
 
 ### On an NVIDIA GPU
 
@@ -185,10 +212,6 @@ partner in the other and the gene scores are correlated (r = 1 means identical).
 
 - **Simulation and paul15**: every program matches at r >= 0.9999 (12 of 12 on paul15).
 - **Visium lymph node**: 16 of 16 match at r >= 0.95.
-- **Xenium tissue crop s1** (k = 16): the GPU fit of the example matches cNMF in 16 of 16 programs at r >= 0.999. A second GPU fit
-  with other random starts matches in 15 of 16 (13 at r >= 0.99): it splits the acinar and B-cell programs differently. The two
-  GPU fits differ from each other in the same way, so this is variation between random starts at a k with stability 0.83, not a
-  difference between engines.
 - **Xenium mouse brain, public** (k = 30): the GPU fit of the example matches cNMF in 30 of 30 programs (29 at r >= 0.99, the
   lowest 0.986). A second GPU fit with other random starts matches in 29 of 30 (26 at r >= 0.99).
 - **PBMC 3k** (k = 10): 8 of 10 programs agree at r >= 0.99, one at r = 0.84 and one differs. Again this is variation between
@@ -221,23 +244,53 @@ Worked example with results, requirements and limits: [docs/states-within-cluste
 **In tumours.** The same routine on the malignant nuclei of 17 KPC pancreatic tumours (Dilly et al. 2024, GSE269313), with NMF run
 inside each tumour and programs kept when they recur in at least 3 tumours, gives back all six metaprograms of the paper (23 to
 31 of 50 genes shared with its gene lists). It also finds a run of neighbouring chr5 genes around *Cdk6*, *Abcb1a* and *Abcb1b*
-in three MRTX1133-resistant samples and no other sample; the paper reports amplification of that region in two of them. A
-per-nucleus check without NMF supports it. Three more recurring programs are other cells or unexplained, and the resistance
-pattern is a description, not a test. Details are on the same page.
+in three MRTX1133-resistant samples and no other sample; the paper reports amplification of that region in two of them, and the
+third fails the checks below. Of the 11 recurring groups, about half are not tumour-cell states (immune and collagen RNA,
+ribosomal genes), and the resistance pattern is a description, not a test. Details are on the same page.
 
 ![Programs that recur across KPC tumours](https://raw.githubusercontent.com/osamashiraz/cnmfgpu/main/docs/img/dilly_tumour_programs.png)
 
-**Programs that are copy number.** In tumours, a program whose top genes sit next to each other on a chromosome is often a gained
-segment, not a state. `gene_blocks` flags such programs and `region_scores` checks the region cell by cell, without NMF:
+## After the fit: shared and private programs
+
+**Why.** In disease, some programs are shared by many patients or animals: cell cycle, hypoxia, a lineage state. Others are
+private to one tumour or one tissue: a clone that carries its own genomic change, or an artefact of that sample. For tumour cells, a fit
+on all samples pooled mixes the two, and mostly returns tumour identity. The two kinds also need different evidence. A shared program
+is supported by coming back in other samples. A private one has no other sample to come back in, so it has to be shown to be
+stable inside its sample and absent from the others.
+
+**How.** Three steps, new in cnmfgpu and run after the programs are found:
 
 ```python
-pos = cg.read_gene_positions("genes.gtf.gz")                 # or a table with gene, chromosome, start
-cg.gene_blocks(prog, pos)                                     # one row per program; block = True for runs of neighbours
-genes = cg.region_genes(tumour, pos, 5, 3.0, 9.5)             # every gene of the region, in genomic order
-ratio, per_sample = cg.region_scores(tumour, genes, groupby="sample")
+fits = cg.fit_per_sample(tumour, "sample", "runs/per_sample", ks=[4, 5, 6, 7, 8, 9])     # NMF inside each sample
+
+rec = cg.recurrence(fits, min_samples=3, gene_means=means)        # which programs return in >= 3 samples
+rec.groups            # the shared programs
+rec.null              # the same rule after shuffling gene names inside each sample
+rec.programs          # every program: shared, partial or private
+
+pos = cg.read_gene_positions("genes.gtf.gz")      # your reference GTF, or a gene / chromosome / start table
+cg.private_checks(fits["T1"], tumour, "sample", "T1", "runs/checks", gene_pos=pos)       # the programs of one sample
 ```
 
-Both use expression only. They point to candidate segments; confirm with a copy-number method (inferCNV, Numbat) or DNA.
+| Step                                                        | Question                               | What makes it robust                                                                                                                                                                                                                                                          |
+| ----------------------------------------------------------- | -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `recurrence` | Is this program shared across samples? | It must return in at least 3 samples (or individuals, when several samples come from one), and the rule is re-run on shuffled gene names (matched for expression, within each sample's fitted genes) to show the overlap is not chance |
+| `private_checks` | Is this private program reproducible? | It must return with other random starts and in both halves of random splits of the sample's cells, be used by enough cells, and not be depth, sex, mitochondrial, ribosomal or heat-shock genes, or marker genes of other cell types that you name |
+| `gene_blocks` and `region_scores` (inside `private_checks`) | Is it a genomic change? | The top genes must be neighbours on a chromosome; then, without NMF, the whole region must be raised cell by cell (with enough counts per cell that shallow cells are not picked by chance), tested on held-out genes, in a subset of this sample's own cells and in no other sample. Verdict: pass, borderline or fail |
+
+**In cancer.** A private program whose genes sit side by side on a chromosome can be the footprint of a copy-number gain in
+that tumour, or in a subclone of it. In the KPC tumours of Dilly et al. 2024 the 132 per-tumour programs split into 50 shared,
+20 partial and 62 private. The shared ones include the paper's six metaprograms (and, in about half of the groups, immune,
+collagen and ribosomal programs). Of 11 gene blocks, two pass every check, and both are regions the paper found amplified by
+exome sequencing: chr5 *Cdk6 / Abcb1a / Abcb1b* in 94 % of one tumour's malignant nuclei and in a subclone of 14 % of another's
+(the paper: 13 %). The paper's *Yap1* amplification is not recovered: its region is short (14 genes) and fails the whole-region
+test. Details: [shared and private programs](https://github.com/osamashiraz/cnmfgpu/blob/main/docs/shared-and-private.md).
+
+**What it does not do.** All of this reads expression. A program that passes is a candidate: confirm a genomic change with a
+copy-number method or DNA. Fitting NMF per tumour and grouping the programs into shared "metaprograms" is established (Tirosh et
+al. 2016, Puram et al. 2017, Neftel et al. 2019, Kinker et al. 2020, Barkley et al. 2022, Gavish et al. 2023), and tumour-specific
+programs that follow copy number are long known. What cnmfgpu adds is to package that workflow with a permutation null for the
+grouping and a per-program audit of what is left over; to our knowledge no existing tool does both.
 
 ## Spatial data
 
@@ -254,23 +307,12 @@ Both use expression only. They point to candidate segments; confirm with a copy-
   three engines compared.
 - [`examples/02_states_within_cell_types.ipynb`](https://github.com/osamashiraz/cnmfgpu/blob/main/examples/02_states_within_cell_types.ipynb) — cNMF inside the cell types of the
   Baron human pancreas data, with `state_checks`.
-- [`examples/03_tissue_section.ipynb`](https://github.com/osamashiraz/cnmfgpu/blob/main/examples/03_tissue_section.ipynb) — two Xenium 5K crops of mouse pancreas sections, `s1` and
-  `s2` (30 % of each section; 148,818 and 94,529 cells). Fit on `s1`: k = 16 by the stability rule; the programs read as acinar
-  (three), ductal, endothelial, fibroblast (two), macrophage, smooth muscle, islet beta, mesothelial, B cell, cell cycle (two),
-  neuronal and one of liver-type plasma-protein genes. `s2` is scored by projection and then fitted on its own: 11 of the 16
-  programs are found again (mutual best match, r >= 0.7). Not found again: one of the two fibroblast programs, smooth muscle
-  (r = 0.68), the S-phase program, the neuronal program and the plasma-protein program.
-- [`examples/04_public_xenium_mouse_brain.ipynb`](https://github.com/osamashiraz/cnmfgpu/blob/main/examples/04_public_xenium_mouse_brain.ipynb) — the same steps on public data:
+- [`examples/03_public_xenium_mouse_brain.ipynb`](https://github.com/osamashiraz/cnmfgpu/blob/main/examples/03_public_xenium_mouse_brain.ipynb) — a tissue section, on public data:
   10x Genomics Xenium Prime 5K mouse brain hemisphere (63,173 cells, 5,006 genes; `bash examples/data/download_mouse_brain.sh`).
   k = 30; the programs read as astrocytes, oligodendrocytes, excitatory and inhibitory neuron types, striatal, thalamic and
   cholinergic neurons, microglia, vascular and meningeal cells, ependyma and choroid plexus. One section, so nothing is replicated;
   the two smallest programs carry gut-epithelium genes and should be distrusted.
 - Rebuild / rerun: `python examples/build_examples.py --execute` (kernel `cnmfgpu`).
-
-![Usage of four programs on the s1 crop: acinar, ductal, endothelial, islet beta](https://raw.githubusercontent.com/osamashiraz/cnmfgpu/main/docs/img/tissue_s1.png)
-
-Usage of four of the 16 programs on the `s1` crop (6.0 x 9.2 mm): the programs with the highest score for *Amy2a5* (acinar), *Sox9*
-(ducts), *Pecam1* (vessels) and *Ins1* (islets).
 
 ![Usage of four programs on the public mouse brain section](https://raw.githubusercontent.com/osamashiraz/cnmfgpu/main/docs/img/tissue_mouse_brain.png)
 
@@ -278,7 +320,17 @@ The public mouse brain section: excitatory neurons of the deep cortical layers, 
 
 ## Benchmarks on public data
 
-Six public datasets, one fixed protocol, standard clustering vs cnmfgpu vs what the studies report:
+cnmfgpu was tested on healthy tissue and on disease, before and after treatment:
+
+| Theme          | Question                                                                                                      | Datasets                                                                                                                                                                           |
+| -------------- | ------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Healthy tissue | What are the baseline programs: cell types, and activities shared in homeostasis and development?             | PBMC 3k; Baron human pancreas; 10x Xenium human pancreas; paul15 bone marrow; Byrnes developing pancreas; Visium lymph node; Xenium 5K mouse brain                                 |
+| Disease        | What are the baseline programs of the tumour and its surroundings, and which programs change after treatment? | Dilly KPC pancreatic tumours with MRTX1133; Araujo KRAS G12C lung tumours with RAS inhibitors; 10x sections of human pancreatic, colon and lung cancer (Xenium, Visium, Visium HD) |
+
+Each study, with what matched, what is new and what clustering misses: [case studies](https://github.com/osamashiraz/cnmfgpu/blob/main/docs/case-studies.md). Simulated data with
+known programs is used for the tests and the first example.
+
+Six of these public datasets were run through one fixed protocol, standard clustering vs cnmfgpu vs what the studies report:
 [docs/benchmarks.md](https://github.com/osamashiraz/cnmfgpu/blob/main/docs/benchmarks.md) (notebooks in `benchmarks/notebooks/`). In short: the large annotated populations have a
 matching program in every dataset; populations of tens of cells and states defined by a few genes are missed; and many of the
 additional programs are not replicated (4 of 10, 6 of 12 and 5 of 16 programs are found again in random halves of PBMC 3k, paul15
@@ -287,6 +339,17 @@ and the lymph node) or are carried by one donor, sample or tumour.
 ![Annotated populations separated by a program, per dataset](https://raw.githubusercontent.com/osamashiraz/cnmfgpu/main/docs/img/labels.png)
 
 ![Programs found again in random halves of the data](https://raw.githubusercontent.com/osamashiraz/cnmfgpu/main/docs/img/split_halves.png)
+
+A seventh, treated lung tumours (Araujo et al. 2024), was compared with the paper's own clusters: its four described tumour-cell
+states each have a program, and the treatment effects hold with four tumours per arm.
+
+![The paper's tumour-cell clusters against program usage, and usage per tumour by treatment arm](https://raw.githubusercontent.com/osamashiraz/cnmfgpu/main/docs/img/araujo.png)
+
+Eleven 10x Genomics public sections of human pancreas and of pancreatic, colon and lung cancer were compared with 10x's own clusters.
+On Xenium most clusters have a program, and the programs without a cluster are cycling cells, interferon response and small
+populations; 560,594 cells were fitted across eight values of k in 16 min on a laptop.
+
+![10x clusters separated by a program, programs with no cluster, and time](https://raw.githubusercontent.com/osamashiraz/cnmfgpu/main/docs/img/tenx.png)
 
 ## Related tools
 
@@ -309,12 +372,14 @@ If you already use omicverse on an NVIDIA GPU, its cNMF may serve you as well; I
 
 - cNMF is not batch-aware: donor, sample and tumour differences become programs. Check every program against the sample.
 - Programs are gene sets that co-vary; a program is not a cell type, a lineage or a state until it is replicated and validated.
+- Shared and private programs, and gene blocks, are read from expression. A private gene block is a candidate copy-number change,
+  not a call; short regions (under about 20 expressed genes) and co-expressed gene families cannot be told apart from a gain.
 - The benchmarks were run on one machine (Apple M3 Pro). The NVIDIA (CUDA) path was checked once, on a Colab Tesla T4 with
   PBMC 3k; tissue-sized data has not been run on CUDA.
 
 ## How to cite
 
-Shah O. S. (2026). *cnmfgpu: GPU-accelerated consensus NMF for single-cell and spatial transcriptomics* (version 0.1.0).
+Shah O. S. (2026). *cnmfgpu: GPU-accelerated consensus NMF for single-cell and spatial transcriptomics* (version 0.2.0).
 Zenodo. https://doi.org/10.5281/zenodo.24639129
 
 This DOI always points to the latest version; version 0.1.0 itself is https://doi.org/10.5281/zenodo.24639130.
@@ -324,9 +389,25 @@ Changes between versions are in [CHANGELOG.md](https://github.com/osamashiraz/cn
 
 ## References
 
-Kotliar D. et al. Identifying gene expression programs of cell-type identity and cellular activity with single-cell RNA-Seq. *eLife*
-8, e43803 (2019) — cNMF. Cichocki A. & Phan A.-H. Fast local algorithms for large scale nonnegative matrix and tensor
-factorizations. *IEICE Trans. Fundamentals* E92-A, 708–721 (2009) — HALS.
+- Kotliar D. et al. Identifying gene expression programs of cell-type identity and cellular activity with single-cell RNA-Seq.
+  *eLife* 8, e43803 (2019) — cNMF.
+- Cichocki A. & Phan A.-H. Fast local algorithms for large scale nonnegative matrix and tensor factorizations. *IEICE Trans.
+  Fundamentals* E92-A, 708–721 (2009) — HALS.
+- Tirosh I. et al. Dissecting the multicellular ecosystem of metastatic melanoma by single-cell RNA-seq. *Science* 352, 189–196
+  (2016) — per-tumour programs; copy number inferred from expression.
+- Puram S. V. et al. Single-cell transcriptomic analysis of primary and metastatic tumor ecosystems in head and neck cancer.
+  *Cell* 171, 1611–1624 (2017).
+- Neftel C. et al. An integrative model of cellular states, plasticity, and genetics for glioblastoma. *Cell* 178, 835–849 (2019).
+- Kinker G. S. et al. Pan-cancer single-cell RNA-seq identifies recurring programs of cellular heterogeneity. *Nat. Genet.* 52,
+  1208–1218 (2020).
+- Barkley D. et al. Cancer cell states recur across tumor types and form specific interactions with the tumor microenvironment.
+  *Nat. Genet.* 54, 1192–1201 (2022).
+- Gavish A. et al. Hallmarks of transcriptional intratumour heterogeneity across a thousand tumours. *Nature* 618, 598–606 (2023)
+  — robust per-tumour programs and metaprograms.
+- Dilly J. et al. Mechanisms of resistance to oncogenic KRAS inhibition in pancreatic cancer. *Cancer Discov.* 14, 2135–2161
+  (2024) — benchmark data, GSE269313.
+- Araujo H. A. et al. Mechanisms of response and tolerance to active RAS inhibition in KRAS-mutant non-small cell lung cancer.
+  *Cancer Discov.* (2024), PMID 38975897 — benchmark data, GSE270541.
 
 ## Acknowledgement
 

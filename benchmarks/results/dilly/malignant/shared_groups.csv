@@ -1,0 +1,12 @@
+group,programs,samples,individuals,sample_list,top_genes
+62,9,9,8,"KPC_3421L, KPC_3421S, KPC_3518, KPC_3587, KPC_3600, KPC_3716, KPC_3917, KPC_3920, KPC_3975","Rad51b, Cenpp, Diaph3, Cit, Top2a, Efcab11, Tpx2, Casc5, Cdca2, Racgap1, Anln, Kif20b, Lockd, Kif11, Kif15"
+44,7,7,6,"KPC_3421L, KPC_3421S, KPC_3441, KPC_3777, KPC_3920, KPC_3947, KPC_3975","Slc8a1, Dock10, Ptprc, Dock2, Ctss, Zeb2, Tgfbi, Myo1f, Inpp5d, Lcp1, Cd84, Gm26740, Dab2, 1700112E06Rik, Mitf"
+20,5,5,5,"KPC_3441, KPC_3600, KPC_3767, KPC_3917, KPC_3920","S100a6, mt-Co3, mt-Atp6, Krt8, mt-Co1, Clu, Hsp90ab1, Rps8, mt-Co2, mt-Cytb, Prdx1, Tmsb4x, Eef1a1, S100a11, Hspa8"
+47,5,5,5,"KPC_3421S, KPC_3441, KPC_3600, KPC_3777, KPC_3947","Dlc1, Kcnma1, Col5a2, Lhfp, Slit3, Col8a1, Fndc1, Bnc2, Tnc, Pdzrn3, Pcsk5, Ebf1, Col12a1, Cacna1c, Cald1"
+59,5,5,5,"KPC_3422, KPC_3518, KPC_3587, KPC_3716, KPC_3947","Cp, Pdgfd, Rora, Bicc1, Kalrn, Pkhd1, Sctr, Zbtb20, Sox6, Dcdc2a, Slco3a1, Lama4, Pik3ap1, Kcnh8, Plxdc2"
+75,4,4,4,"KPC_3422, KPC_3518, KPC_3947, KPC_3975","Hmga2, Antxr2, Apbb2, Unc13c, Msn, Tiam2, Rbms1, Il34, Ndst3, Erc2, Myo10, Ppfibp1, Mast4, Frmd4a, Myof"
+18,3,3,3,"KPC_3421S, KPC_3422, KPC_3518","Rpl18, Gm9843, Rps27a, Rps14, Rps3, Rps24, Rps5, Rpl9-ps6, Rps8, Rps10, Rps19, Rpsa, Rpl23, Tpt1, Rps9"
+37,3,3,3,"KPC_3422, KPC_3441, KPC_3518","Mecom, Cftr, Pik3c2g, Tenm1, Kcne3, Acnat1, Naaladl2, Fmn1, Prom1, Shroom3, Galnt7, Iqgap2, Gmds, Plcb1, Tshz2"
+67,3,3,3,"KPC_3422, KPC_3518, KPC_3975","Ero1l, Egln1, Egln3, Slc2a1, Npepps, Ndrg1, Vegfa, Bnip3, Tiparp, Itpk1, 9530026P05Rik, Mbnl2, Serpine1, Pfkp, Cmip"
+68,3,3,3,"KPC_3379, KPC_3421S, KPC_3600","Ankib1, Krit1, Slc25a40, Fam133b, Abcb1b, Abcb1a, Ndst3, 1700109H08Rik, Cdk6, Tmem243, Akap9, Pex1, Gatad1, Dmtf1, Klhl1"
+70,3,3,3,"KPC_3587, KPC_3600, KPC_3917","Itga2, Itgav, Rtn4, Itgb6, Actn1, Cd44, Abtb2, Myh9, Map4k4, Myo10, Msn, Flnb, Clic4, Trio, Anxa3"

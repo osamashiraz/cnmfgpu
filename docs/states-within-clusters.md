@@ -140,23 +140,31 @@ was run on all nuclei, and the nuclei flagged above were compared with the rest 
 Reference cells are at 0.01 (sd 0.04). inferCNV sees the gain in the flagged nuclei of all four samples. In KPC_3323 it is
 weaker than in the others and the flagged nuclei are clearly that tumour's own. In KPC_3421S the gain is strong, but only 14 of
 the 31 nuclei look like the rest of that sample elsewhere in the genome, so their origin is not settled. inferCNV uses the same
-expression data, so this is a second method, not independent evidence; DNA from these tumours would be.
+expression data, and the authors' malignant label was itself made partly from inferCNV, so this is a second method, not
+independent evidence; DNA from these tumours would be.
 
 The same idea as a function: `cg.gene_blocks` flags programs whose top genes are neighbours on a chromosome, and
-`cg.region_scores` does the per-cell check. On the 132 per-tumour programs `gene_blocks` flags nine: the three chr5 programs, the
-*Yap1* program of KPC_3323, and five more (chr3, chr7 and chr1 in KPC_3441, chr8 in KPC_3600, chr14 in KPC_3323) that the per-cell
-check does not support. A flag is a prompt to look, not a call.
+`cg.region_scores` does the per-cell check. On the 132 per-tumour programs `gene_blocks` flags eleven. With the checks of
+`private_checks` (depth-aware, on held-out genes), two pass: the chr5 programs of KPC_3379 and KPC_3600. The chr5 program of
+KPC_3421S, the *Yap1* program of KPC_3323 and the others fail. A flag is a prompt to look, not a call.
+
+The grouping, its null and the checks on private programs are now functions of the package; the same data run through them,
+with pass and fail for every private program, is on [shared and private programs](shared-and-private.md).
 
 What this does and does not show:
 
 - NMF inside the tumour subset recovers known states and the expression footprint of a reported amplification, without being
   given gene lists or treatment labels. The genes are known ones, not new biomarkers.
-- The direct check gives 14 % for KPC_3600, where the paper's inferCNV gives 13 %. Small subclones with the same gain in
-  KPC_3323 and KPC_3421S, which the paper does not report, remain a hypothesis: two expression-based methods agree, no DNA was
-  analysed here, and 31 nuclei is few.
+- The direct check gives 14 % for KPC_3600, where the paper's inferCNV gives 13 %. Raised chr5 expression in a few nuclei of
+  KPC_3323 and KPC_3421S, which the paper does not report, is not confirmed: KPC_3323 has no NMF program for it, the KPC_3421S
+  program fails the checks, both methods read the same expression data, and no DNA was analysed.
 - Counts are samples, not animals: KPC_3421L and KPC_3421S are two lesions of one mouse (the paper's Table S7), so the resistant
   group is 5 mice. The pattern was noticed after looking at the results, the 3x threshold was chosen then too, and resistant
   tumours were collected much later than vehicle tumours. It is a description, not a test of resistance.
+- Recurrence is not chance overlap of gene lists. When gene names are shuffled inside each tumour among genes of similar
+  expression (500 shuffles, `cg.recurrence`, `benchmarks/dilly_shared_private.py`), no group recurs in any shuffle, and the largest overlap between
+  programs of different tumours is a Jaccard of 0.10, against the cut-off of 0.2 and 142 pairs above it in the data. This does
+  not show that a recurring program is biology: quality and other-cell programs recur too.
 - The grouping sits near its threshold: the three block programs share a quarter of their genes (Jaccard 0.25 to 0.27). At a
   cut-off of 0.25 nine groups recur and the block is still one of them; at 0.3 seven recur and the block is no longer grouped.
 - Other single-tumour programs are sex genes, heat shock, acinar RNA or immune cells.

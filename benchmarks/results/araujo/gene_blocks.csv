@@ -1,0 +1,11 @@
+program,n_mapped,n_block,chromosome,from_Mb,to_Mb,block_genes,null_p99,p,block
+P1,50,2,10,66.93,69.23,"Jmjd1c, Ank3",5.0,1.0,False
+P2,49,6,7,25.1,30.77,"Cxcl17, Cyp2f2, Gm15883, Egln2, Ech1, Fxyd3",5.0,0.000999000999000999,True
+P3,50,5,17,23.89,27.85,"Tnfrsf12a, Cldn6, Rps2, Hmga1, Rps10",5.0,0.01998001998001998,False
+P4,50,10,17,34.13,36.34,"Tapbp, H2-K1, H2-DMb1, Psmb9, Tap1, Psmb8, Tap2, H2-D1, H2-Q4, H2-T23",5.0,0.000999000999000999,True
+P5,49,4,17,31.36,35.95,"Tff2, Tff1, Cfb, Mucl3",5.0,0.13186813186813187,False
+P6,46,3,2,118.88,127.64,"Knl1, Nusap1, Bub1",4.009999999999991,0.6323676323676324,False
+P7,50,3,15,78.36,80.46,"Il2rb, Rac2, Grap2",5.0,0.7422577422577422,False
+P8,50,3,6,82.38,91.96,"Tacr1, Dysf, Fgd5",5.0,0.7422577422577422,False
+P9,50,2,1,45.35,45.41,"Col3a1, Col5a2",5.0,1.0,False
+P10,50,3,14,20.7,30.6,"Myoz1, Synpo2l, Mustn1",5.0,0.7422577422577422,False
