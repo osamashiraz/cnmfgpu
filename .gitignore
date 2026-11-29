@@ -33,3 +33,6 @@ benchmarks/runs/
 benchmarks/logs/
 benchmarks/presentations/
 *.log
+
+# Local notes for Claude Code (internal status)
+CLAUDE.md
