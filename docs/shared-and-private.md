@@ -45,7 +45,7 @@ checks[checks.robust]
 |---|---|---|
 | `fit_per_sample` | What are the programs of each sample? | k per sample by the stability rule; samples with too few cells are skipped |
 | `recurrence` | Which programs are shared? | Top-50 gene lists must overlap (average Jaccard >= 0.2) across at least 3 samples, or 3 individuals when several samples come from one patient or animal (`individual=`). The rule is re-run after shuffling gene names inside each sample, among the genes its fit used and within bins of similar expression, to show the overlap is not chance |
-| `private_checks` | Is a private program reproducible? | It must return in refits with other random starts (2 of 3) and in both halves of every random split of the sample's cells, be used by at least 50 cells, not follow sequencing depth, and not be sex, mitochondrial, ribosomal, heat-shock or haemoglobin genes. Marker genes of the tissue's other cell types can be added (`gene_classes`) so that their RNA is flagged |
+| `private_checks` | Is a private program reproducible? | It must return in refits with other random starts (2 of 3, one-to-one match) and be matched (r >= 0.7) in both halves of at least half of the random splits of the sample's cells, be used by at least 50 cells, not follow sequencing depth, and not be sex, mitochondrial, ribosomal, heat-shock or haemoglobin genes. Marker genes of the tissue's other cell types can be added (`gene_classes`) so that their RNA is flagged |
 | `gene_blocks`, `region_scores` (run inside `private_checks`) | Is it a genomic change? | The top genes must be neighbours on a chromosome, more than in any random gene set. Then, without NMF, every cell is scored for the whole region (a cell counts when the region's share of its counts is above 3x the median and it has at least 10 counts there, so shallow cells are not picked by chance). The region must be raised in at least 50 cells of this sample and in no unrelated sample; at least 80 % of its genes must be raised against their expected counts at the same depth, tested on held-out genes (cells are picked with half of the region's genes and the other half is measured in them); and the cells must look like this sample elsewhere in the genome |
 
 Each program gets a verdict: **pass**, **borderline** (one cut-off missed narrowly, or a region with fewer than 20 expressed genes,
@@ -54,7 +54,7 @@ too short for a reliable per-cell call) or **fail**. All cut-offs are arguments 
 A program that passes is a **candidate**. Everything here reads expression; a genomic change needs a copy-number method or DNA
 to confirm it.
 
-## What is new here
+## What cnmfgpu adds
 
 Fitting NMF per tumour and grouping the programs into shared "metaprograms" is established in cancer single-cell studies
 (Tirosh et al. 2016; Puram et al. 2017; Neftel et al. 2019; Kinker et al. 2020; Barkley et al. 2022; Gavish et al. 2023, which
@@ -77,12 +77,18 @@ neural-like progenitor, partial EMT; 23 to 31 of 50 genes in common with its lis
 mitochondrial genes, *S100a6*, *Krt8* and *Clu*. About half of the 11 groups are not tumour-cell states: immune RNA, collagen RNA,
 ribosomal genes, and the chr5 gene block below. See [states inside a cluster](states-within-clusters.md#worked-example-malignant-nuclei-of-kpc-tumours).
 
-**Private.** Of the 82 partial and private programs, 24 pass, 10 are borderline and 48 fail. The most common reasons to fail:
-not found in both halves of the cells (46), used by fewer than 50 cells (29), region not raised as a whole (6), ribosomal genes
-(4), depth (3), immune or acinar RNA (3, flagged with marker genes of those cells), sex genes (2). The ones that pass are mostly a
-tumour's own version of a shared state (a classical-like program with *Prom1* and *Mecom*, a mesenchymal one with *Fn1* and
-*Hmga2*) that fell below the overlap cut-off. Passing means reproducible inside the tumour, not malignant: one immune program
-still passes because few of its top genes are on the marker list.
+**Private.** Of the 82 partial and private programs, 32 pass, 4 are borderline and 46 fail. The most common reasons to fail:
+not found in halves of the cells (33), used by fewer than 50 cells (29), region not raised as a whole (6), ribosomal genes (4),
+depth (3), immune or acinar RNA (3, flagged with marker genes of those cells), sex genes (2). The ones that pass are mostly a
+tumour's own version of a shared state that fell below the overlap cut-off: a classical-like program with *Prom1* and *Mecom*,
+a mesenchymal one with *Fn1*, *Vegfa* and *Hmga2*, a gastric-like one with *Anxa10* and *Pparg*. Passing means reproducible
+inside the tumour, not malignant: one immune program still passes because few of its top genes are on the marker list.
+
+How strict the halves test should be was tested here. Requiring a one-to-one match in both halves of every split failed 46
+programs, 45 of which came back in all three refits with other random starts; with half the cells a program often merges with a
+neighbour or splits at the same k, which is a change of resolution, not evidence against it. The test now asks for some program
+of each half to match (r >= 0.7) in at least half of the splits. Programs that fail even this, such as an *Egfr / Cd44* program,
+are not found in either half and stay failed.
 
 **Private and genomic.** Eleven programs are made of neighbouring genes. The per-cell check sorts them:
 
@@ -90,7 +96,7 @@ still passes because few of its top genes are on the marker list.
 |---|---|---|---|---|---|---|---|
 | KPC_3379 | chr5 3.4–9.2 Mb, *Cdk6*, *Abcb1a*, *Abcb1b* (40) | 94 % | 6 % | 82 % | 96 % | pass | amplification, clonal |
 | KPC_3600 | same | 14 % | 6 % | 90 % | 90 % | pass, narrowly | amplification in a subclone of 13 % |
-| KPC_3421S | same | 1.5 % (31 nuclei) | 6 % | 95 % | 86 % | fail: too few nuclei; not in both halves; the nuclei do not look like this sample | not reported |
+| KPC_3421S | same | 1.5 % (31 nuclei) | 6 % | 95 % | 86 % | fail: too few nuclei; the nuclei do not look like this sample | not reported |
 | KPC_3323 | chr9 6.9–8.1 Mb, *Yap1*, *Birc2*, *Birc3* (14) | 28 % | 7 % | 57 % | 73 % | fail: region not raised as a whole | *Yap1* amplification in a clone of 48 % |
 | KPC_3323, 3441, 3767 | four other regions (15–56) | 0.5–3 % | 1–17 % | 18–61 % | 17–100 % | fail: few nuclei, not in halves, not raised as a whole, or as high elsewhere | none |
 
@@ -116,8 +122,9 @@ What this shows about the method:
   the paper reports in KPC_3421L is two genes, which no block test can see.
 - The cut-offs were chosen before this dataset was run, but four rules were changed after seeing its results, so this is not
   a clean test: samples of the same shared group are left out of the negative control; a half of a region whose median is 0
-  uses its mean; a cell needs at least 10 counts in the region (a reviewer showed shallow cells were picked by chance); and both
-  halves of a split are now required. The last two made the checks stricter and turned *Yap1* from borderline to fail.
+  uses its mean; a cell needs at least 10 counts in the region (a reviewer showed shallow cells were picked by chance), which made
+  the checks stricter and turned *Yap1* from borderline to fail; and the halves test was first made one-to-one in both halves and
+  then relaxed to a match in each half, because the one-to-one version rejected programs that were stable across random starts.
 
 ## Limits
 

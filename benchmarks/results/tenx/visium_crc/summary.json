@@ -1,6 +1,8 @@
 {
  "cells": 3138,
  "cells_fitted": 3138,
+ "cells_low_counts": 0,
+ "k_rule": "stability >= 0.8",
  "genes": 17252,
  "min_counts": 50,
  "clusters_10x": 8,

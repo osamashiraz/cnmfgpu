@@ -275,8 +275,10 @@ def private_checks(programs, adata, sample_key: str, sample, out_dir: str, gene_
       r_log_counts               Pearson r of usage with log total counts (depth / quality)
       seeds_found                in how many of n_seeds refits with other random starts the program returns (mutual best match,
                                  r >= min_r of gene scores)
-      halves_found               in how many of n_splits random splits of the cells it returns in both halves (mutual best
-                                 match in each half); every split must succeed
+      halves_found               in how many of n_splits random splits of the cells it is found in both halves (some program
+                                 of each half matches it at r >= min_r; a one-to-one match is not required, because with half
+                                 the cells a program can merge with a neighbour or split at the same k); at least half the
+                                 splits must succeed. The random-start test (seeds_found) stays one-to-one
       gene_class                 'sex genes', 'mitochondrial', 'ribosomal', 'heat shock / immediate early' or 'haemoglobin' when
                                  that class makes up >= 20 % of the top genes (sex genes: >= 2 genes)
       block, chromosome, from_Mb, to_Mb, n_block      (gene_pos) top genes that are neighbours on a chromosome (gene_blocks)
@@ -321,13 +323,9 @@ def private_checks(programs, adata, sample_key: str, sample, out_dir: str, gene_
         m = rng.random(sub.n_obs) < 0.5
         Zh = [_refit(sub[mm].copy(), k, f"{_safe(sample)}_split{s}_{h}", out_dir, seed + 2000 + s, n_restarts, device, genes, n_hvg, layer)
               for h, mm in (("a", m), ("b", ~m))]
-        for p in Z.index:
-            ok = True
-            for Zx in Zh:                                       # mutual best match with the program in each half
-                C = corr_rows(Z, Zx)
-                b = C.loc[p].idxmax()
-                ok &= bool(C.loc[p, b] >= min_r and C[b].idxmax() == p)
-            halves[p] += int(ok)
+        Ca, Cb = corr_rows(Z, Zh[0]), corr_rows(Z, Zh[1])
+        for p in Z.index:                                       # some program of each half matches it (r >= min_r); a half
+            halves[p] += int(Ca.loc[p].max() >= min_r and Cb.loc[p].max() >= min_r)   # may merge or split it at this k
     gb = gene_blocks(programs, gene_pos, n_top=n_top) if gene_pos is not None else None
     rows = []
     for p in (Z.index if only is None else [q for q in Z.index if str(q) in {str(o) for o in only}]):
@@ -356,8 +354,9 @@ def private_checks(programs, adata, sample_key: str, sample, out_dir: str, gene_
         need = int(np.ceil(2 * n_seeds / 3))
         if n_seeds and seeds[p] < need:
             flag("not stable across random starts", seeds[p] == need - 1 and need > 1)
-        if n_splits and halves[p] < n_splits:
-            flag("not found in halves", halves[p] == n_splits - 1 and n_splits > 1)
+        need_h = int(np.ceil(n_splits / 2))
+        if n_splits and halves[p] < need_h:
+            flag("not found in halves", halves[p] == need_h - 1 and need_h > 1)
         if abs(r["r_log_counts"]) >= max_depth_r:
             flag("follows depth", abs(r["r_log_counts"]) < max_depth_r + 0.05)
         if cls:

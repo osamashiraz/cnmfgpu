@@ -154,7 +154,7 @@ with pass and fail for every private program, is on [shared and private programs
 What this does and does not show:
 
 - NMF inside the tumour subset recovers known states and the expression footprint of a reported amplification, without being
-  given gene lists or treatment labels. The genes are known ones, not new biomarkers.
+  given gene lists or treatment labels.
 - The direct check gives 14 % for KPC_3600, where the paper's inferCNV gives 13 %. Raised chr5 expression in a few nuclei of
   KPC_3323 and KPC_3421S, which the paper does not report, is not confirmed: KPC_3323 has no NMF program for it, the KPC_3421S
   program fails the checks, both methods read the same expression data, and no DNA was analysed.

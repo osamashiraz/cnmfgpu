@@ -10,7 +10,7 @@ All numbers on this page come from tables in `benchmarks/results/`; scripts and 
 | Healthy tissue | What are the baseline programs: cell types, and activities shared in homeostasis and development? | PBMC 3k; Baron human pancreas; 10x Xenium human pancreas; paul15 bone marrow; Byrnes developing pancreas; Visium lymph node; Xenium 5K mouse brain |
 | Disease | What are the baseline programs of the tumour and its surroundings, and which programs change after treatment? | Dilly KPC pancreatic tumours with MRTX1133; Araujo KRAS G12C lung tumours with RAS inhibitors; 10x sections of human pancreatic, colon and lung cancer (Xenium, Visium, Visium HD) |
 
-Each study, with what matched, what is new and what clustering misses: [case studies](case-studies.md). Simulated data with known
+Each study, with how much of its biology NMF confirms and what clustering misses: [case studies](case-studies.md). Simulated data with known
 programs is used for the tests and the first example.
 
 ## 1. Speed
@@ -154,7 +154,12 @@ section, which is not independent replication.
 
 **Dilly KPC tumours treated with MRTX1133** (snRNA-seq; 17 samples from 16 mice)
 
-![Malignant programs per tumour sample](img/dilly_per_tumour.png)
+![Recurring per-tumour programs against the paper's metaprograms, and pooled programs per tumour by treatment arm](img/dilly.png)
+
+Left: programs found again in at least 3 tumours when NMF is run inside each tumour, against the paper's six metaprograms
+(top-50 genes shared). Right: four programs of the pooled fit, mean usage per tumour sample by treatment arm. The cycling
+program of the pooled fit also carries *Myc* and *Pvt1* and is 55 % of one resistant tumour (KPC_3421L, *Myc*-amplified in the
+paper); the chr5 and chr9 blocks are each carried by one resistant tumour.
 
 - *All nuclei*: CAF, endothelial, TAM and pericyte programs (AUROC 1.0); malignant nuclei split by tumour in both methods.
 - *Malignant nuclei, agreement with the paper*: a hypoxia program and a cycling metaprogram (per-sample NMF, 9 samples). Two
@@ -174,8 +179,8 @@ section, which is not independent replication.
 - *Exploratory*: two programs are lower in resistant than in vehicle tumours (*Egfr / Itga2 / Hmgcs1* and *Sox6 / Rora / Nr5a2*;
   q < 0.1), but vehicle tumours were collected after days to weeks and resistant tumours after 42–224 days, so treatment is
   confounded with tumour age.
-- *What the figure shows*: 15 of the 20 pooled programs take at least 30 % of their usage from one tumour sample. Pooled NMF on
-  malignant cells mostly finds tumour identity; shared states need per-tumour NMF and metaprograms, as the paper did.
+- *Pooled against per-tumour fits*: 15 of the 20 pooled programs take at least 30 % of their usage from one tumour sample, so
+  pooled NMF on malignant cells mostly finds tumour identity; shared states come from per-tumour fits grouped across tumours.
 - *Contamination*: immune, CAF-like and endothelial-like programs inside the authors' "malignant" class.
 
 **Araujo KRAS G12C lung tumours treated with RAS inhibitors** (scRNA-seq; one cell line grown as tumours in 34 mice)
@@ -200,8 +205,8 @@ the programs were compared with those clusters (`benchmarks/run_araujo.py`).
   TC7. This was not checked against the authors' quality metrics.
 - *Other cell types*: four small programs (immune, endothelial, fibroblast, muscle; under 1.2 % of usage each) inside the
   tumour-cell label.
-- *Limits*: all tumours come from one cell line, so replicates measure variation between tumours, not between models. Nothing
-  here is new biology; it is the paper's result reached without clustering. `gene_blocks` flags the interferon program because
+- *Limits*: all tumours come from one cell line, so replicates measure variation between tumours, not between models. All four of
+  the paper's described states are confirmed by programs, found without clustering. `gene_blocks` flags the interferon program because
   of the MHC locus on chr17, a co-regulated gene family and not copy number.
 
 ### 10x Genomics public sections: programs against 10x's clusters

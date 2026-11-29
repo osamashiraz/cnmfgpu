@@ -22,6 +22,8 @@ largest k with stability >= 0.8, else the most stable k; programs read by their 
 | `dilly_shared_private.py` | `cg.recurrence` and `cg.private_checks` on the per-tumour fits: shared, partial and private programs, the permutation null, and the checks on every program that is not shared | `results/dilly/malignant/shared_private_programs.csv`, `shared_groups.csv`, `recurrence_null.json`, `private_checks.csv` |
 | `run_araujo.py <h5ad>` | tumour cells of the Araujo KRAS G12C lung tumours (GSE270541): programs, per-tumour usage, treatment tests, comparison with the paper's clusters | `results/araujo/` |
 | `run_tenx.py <folder> <name>` | a 10x Genomics public dataset (Xenium or Visium): programs against 10x's graph-based clusters | `results/tenx/<name>/` |
+| `run_speed_tissue.py [workers] [mouse_brain] [k]` | speed and agreement of the GPU engine against cNMF on the public Xenium 5K mouse brain section | `results/speed_mouse_brain.csv`, `results/agreement_mouse_brain_*.csv` |
+| `shines_tables.py <colon cancer folder>` | tables behind the "where NMF shines" figure (`docs/img/shines.png`) | `results/shines/` |
 | `build_compare_notebooks.py` | builds and executes `notebooks/00_overview.ipynb` – `06_dilly.ipynb` (text in `notebook_text.py`, `dilly_cells.py`, `overview_cells.py`) | `notebooks/` |
 
 In `results/summary.csv`, `engines_speedup` is for the whole run (prepare, factorise, combine, k selection); the speed tables in the

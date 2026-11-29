@@ -1,0 +1,21 @@
+program,top_genes,top_tumour,top_tumour_share
+P1,"RP24-127M20.8, Gm4876, Lrrc4, Bri3, Gm37240, Malat1, Gm44276, Lysmd4, Far1os, 6530409C15Rik, Gm43989, Krt19",KPC_3441,0.332
+P2,"Syt16, Xist, Capn13, Ano7, Gm36975, Anxa10, Tnfrsf11b, Cntnap2, AA986860, Slc9a4, Cldn18, Adam28",KPC_3767,0.684
+P3,"Bicc1, Kalrn, Slco3a1, Etl4, Sorbs2, Shroom3, Dclk1, Pkhd1, Ntn1, Lurap1l, Wwc1, Aspa",KPC_3917,0.472
+P4,"Fn1, Adam12, Mast4, Fam214a, Ngf, Hmga2, Tnc, 2010300F17Rik, Ccbe1, Antxr2, Tpm1, Apbb2",KPC_3716,0.196
+P5,"Ptprn2, Plcb1, Naaladl2, Prom1, Sgms2, Tox, Gfpt1, Ppargc1a, Nbea, Fut8, Tc2n, Kcne3",KPC_3947,0.433
+P6,"Slit3, Col5a2, Col3a1, Lhfp, Dlc1, Adamts12, Col12a1, Col1a2, Prkg1, Kcnma1, Cdh11, Magi2",KPC_3777,0.52
+P7,"Arhgap15, Ptprc, Dock2, Dock10, Zeb2, Gm26740, Plxdc2, Mitf, Mertk, Ctss, Myo1f, Fam196b",KPC_3777,0.364
+P8,"Samd5, Shisa6, Samd12, Hmgcs1, Itga2, Mecom, Sema5a, Cadm1, Idi1, Rgs6, Asz1, Egfr",KPC_3587,0.402
+P9,"Galntl6, Dmbt1, Fhit, Pigr, Erdr1, Thrb, Lsamp, Zfp804b, Ccdc129, Ccser1, 3632451O06Rik, Foxp2",KPC_3777,0.38
+P10,"Taco1, Gm42418, Cmss1, Camk1d, Gm26917, Hexb, Gm15564, Peak1, Il31ra, St18, Pvt1, Lars2",KPC_3421L,0.517
+P11,"Uty, Robo2, Spock3, Gna14, Gpc6, Pcdh9, Hnf1aos1, A830082K12Rik, Eif2s3y, Dscam, Ddx3y, Ncam2",KPC_3920,0.474
+P12,"Sox6, Rora, Heg1, Nr5a2, Npas3, Rgs5, Dcdc2a, Sema5a, Ctnna2, Pkhd1, Sim1, Kcnh8",KPC_3587,0.316
+P13,"Lingo2, Inpp4b, Nrxn1, Stac, Cdh2, Ndst3, Tmem163, Arap3, Pacrg, Pde4dip, Synpr, Pcdh7",KPC_3975,0.518
+P14,"Tpt1, Ly6a, Rps3a1, Prap1, Rpl9-ps6, Rps4x, Rps14, Rps16, Rps3, Rpl18, Rpl19, Rps8",KPC_3600,0.205
+P15,"Ndrg1, Egln1, Bnip3, Ero1l, Slc2a1, Vegfa, Egln3, Serpine1, Pgf, Igf2bp2, Acan, Cmip",KPC_3422,0.223
+P16,"Cyyr1, Ldb2, Emcn, Shank3, Prex2, Pecam1, Adgrl4, Erg, Dysf, Pcdh17, Fbxl7, Zfp366",KPC_3777,0.249
+P17,"Ankib1, Fam133b, Akap9, Slc25a40, Cdk6, Krit1, Abcb1b, Tmem243, 1700109H08Rik, Rundc3b, Sri, Pex1",KPC_3379,0.741
+P18,"mt-Co1, mt-Nd4, mt-Co2, mt-Co3, mt-Cytb, mt-Atp6, mt-Nd1, mt-Nd2, mt-Nd5, Rps21, Gkn2, mt-Nd4l",KPC_3777,0.305
+P19,"Cep126, Yap1, Dcun1d5, Dync2h1, Birc2, Tmem123, Sox5, Hs6st2, Nrg1, Col5a1, Sox5os4, Birc3",KPC_3323,0.467
+P20,"Hspa1b, Ubc, Hspb1, Hspa1a, Hsp90aa1, Jun, Jund, Hspe1, Hsph1, Ubb, Dnajb1, Sfn",KPC_3518,0.165

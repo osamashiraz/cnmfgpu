@@ -224,6 +224,38 @@ program, with either engine, so refit with another `seed` before relying on a pr
 Memory: the cells x genes matrix is held densely in float32 (about 4 GB per million cells x 1,000 genes), and the engine also
 holds restarts x cells x k values for the usage (30 restarts, 1 million cells, k = 20: 2.4 GB).
 
+## Where NMF shines
+
+Across the 20 public datasets, programs showed things a single cluster label per cell does not:
+
+![What clustering shows, and what NMF programs add: three examples from the benchmark data](https://raw.githubusercontent.com/osamashiraz/cnmfgpu/main/docs/img/shines.png)
+
+1. **Gradients, not bins.** In paul15, erythroid cells use three overlapping programs (*Gata2 / Apoe*, then *Car1*, then
+   *Hba-a2*) that Leiden cuts into six clusters (figure, column 1). Baron ductal cells run along a continuum between a *CFTR* and a *KRT19*
+   program, as the paper describes.
+2. **One program across many clusters.** In colon cancer, a stem-like program (*LGR5*, *ASCL2*) is used by 73,622 cells and
+   reaches a mean usage of 0.10 in 9 of 23 10x clusters, so no cluster represents it (column 2). Cycling and interferon programs behave
+   the same way across cell types.
+3. **Small populations without a cluster.** In the same section, enteroendocrine cells (1,648), enteric neurons (1,109),
+   neutrophils (3,985) and glia (3,768) each have a program, while their cells are spread over 5 to 10 clusters (column 2, orange: enteroendocrine). In the
+   healthy pancreas, mast cells (174) and nerve (160) do too.
+4. **Technical and donor effects as their own axis.** In Baron, donor differences come out as separate programs instead of
+   being mixed into the cell types. In the Araujo lung tumours, three of the paper's eight tumour-cell clusters have few counts
+   per cell and are mostly a depth program or mixtures of other programs.
+5. **Tumour states that pooled clustering hides.** On pooled malignant nuclei, 15 of 20 programs take at least 30 % of their
+   usage from one tumour (column 3). Fitted inside each tumour and grouped with `recurrence`, the programs give 11 shared groups,
+   including all six of the paper's metaprograms.
+6. **Private genomic programs.** A program of neighbouring genes, checked cell by cell, recovers the chr5 *Cdk6 / Abcb1*
+   amplification the paper found by exome sequencing: in 94 % of one tumour's malignant nuclei and in a 14 % subclone of another
+   (the paper: 13 %).
+7. **Treatment response per tumour.** In the Araujo tumours a mucinous program (*Tff1*, *Tff2*, *Agr2*) rises from 0.6–1.7 % of
+   usage in vehicle tumours to 33–70 % at rechallenge, and an interferon / MHC class I program from 3–4 % to 14–55 % under
+   active-state RAS inhibitors: one number per tumour, testable across replicates.
+8. **Speed that makes it practical.** 560,594 cells over eight values of k in 16 minutes on a laptop GPU, and seven refits per
+   sample for `private_checks`.
+
+How much of the published biology NMF also confirms, study by study: [case studies](https://github.com/osamashiraz/cnmfgpu/blob/main/docs/case-studies.md).
+
 ## Proposed use: states inside a cluster
 
 After clustering and annotation, fit cNMF **inside one cell type** to look for states (stress, cycling, maturation, activation).
@@ -275,7 +307,7 @@ cg.private_checks(fits["T1"], tumour, "sample", "T1", "runs/checks", gene_pos=po
 | Step                                                        | Question                               | What makes it robust                                                                                                                                                                                                                                                          |
 | ----------------------------------------------------------- | -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `recurrence` | Is this program shared across samples? | It must return in at least 3 samples (or individuals, when several samples come from one), and the rule is re-run on shuffled gene names (matched for expression, within each sample's fitted genes) to show the overlap is not chance |
-| `private_checks` | Is this private program reproducible? | It must return with other random starts and in both halves of random splits of the sample's cells, be used by enough cells, and not be depth, sex, mitochondrial, ribosomal or heat-shock genes, or marker genes of other cell types that you name |
+| `private_checks` | Is this private program reproducible? | It must return with other random starts and be found again in halves of the sample's cells, be used by enough cells, and not be depth, sex, mitochondrial, ribosomal or heat-shock genes, or marker genes of other cell types that you name |
 | `gene_blocks` and `region_scores` (inside `private_checks`) | Is it a genomic change? | The top genes must be neighbours on a chromosome; then, without NMF, the whole region must be raised cell by cell (with enough counts per cell that shallow cells are not picked by chance), tested on held-out genes, in a subset of this sample's own cells and in no other sample. Verdict: pass, borderline or fail |
 
 **In cancer.** A private program whose genes sit side by side on a chromosome can be the footprint of a copy-number gain in
@@ -327,7 +359,7 @@ cnmfgpu was tested on healthy tissue and on disease, before and after treatment:
 | Healthy tissue | What are the baseline programs: cell types, and activities shared in homeostasis and development?             | PBMC 3k; Baron human pancreas; 10x Xenium human pancreas; paul15 bone marrow; Byrnes developing pancreas; Visium lymph node; Xenium 5K mouse brain                                 |
 | Disease        | What are the baseline programs of the tumour and its surroundings, and which programs change after treatment? | Dilly KPC pancreatic tumours with MRTX1133; Araujo KRAS G12C lung tumours with RAS inhibitors; 10x sections of human pancreatic, colon and lung cancer (Xenium, Visium, Visium HD) |
 
-Each study, with what matched, what is new and what clustering misses: [case studies](https://github.com/osamashiraz/cnmfgpu/blob/main/docs/case-studies.md). Simulated data with
+Each study, with how much of its biology NMF confirms and what clustering misses: [case studies](https://github.com/osamashiraz/cnmfgpu/blob/main/docs/case-studies.md). Simulated data with
 known programs is used for the tests and the first example.
 
 Six of these public datasets were run through one fixed protocol, standard clustering vs cnmfgpu vs what the studies report:

@@ -70,10 +70,14 @@ def labels():
         s["dataset"] = d
         rows.append(s)
     S = pd.DataFrame(rows).set_index("dataset")
+    a_ = json.load(open(os.path.join(RES, "araujo", "summary.json")))       # compared with the paper's own clusters; no Leiden run
+    S.loc["araujo", ["recovered", "partial", "missed", "ARI_dominant_program", "NMI_dominant_program", "ARI_leiden", "NMI_leiden"]] = [
+        a_["clusters_auroc>=0.9"], a_["clusters_auroc_0.75-0.9"], a_["clusters_auroc<0.75"], a_["ARI_dominant_program_vs_paper_clusters"],
+        a_["NMI_dominant_program_vs_paper_clusters"], np.nan, np.nan]
     star = {"visium_lymph_node", "byrnes"}
     y = np.arange(len(S))[::-1]
-    names = [NAMES[d] + (" *" if d in star else "") for d in S.index]
-    fig, axs = plt.subplots(1, 3, figsize=(11.5, 3.0), gridspec_kw={"width_ratios": [1.25, 1, 1]})
+    names = [{**NAMES, "araujo": "Araujo lung tumours †"}[d] + (" *" if d in star else "") for d in S.index]
+    fig, axs = plt.subplots(1, 3, figsize=(11.5, 3.4), gridspec_kw={"width_ratios": [1.25, 1, 1]})
     left = np.zeros(len(S))
     for key, c, l in (("recovered", GOOD, "AUROC >= 0.9"), ("partial", WARN, "0.75–0.9"), ("missed", CRIT, "< 0.75")):
         v = S[key].to_numpy()
@@ -88,11 +92,12 @@ def labels():
         ax.barh(y + 0.19, S[a], 0.34, color=GREY, label="Leiden clusters")
         ax.barh(y - 0.19, S[b], 0.34, color=BLUE, label="Dominant program (cnmfgpu)")
         for yi, va, vb in zip(y, S[a], S[b]):
-            ax.text(va + 0.015, yi + 0.19, f"{va:.2f}", va="center", fontsize=7.5, color=INK2)
+            ax.text((0 if va != va else va) + 0.015, yi + 0.19, "not run" if va != va else f"{va:.2f}", va="center", fontsize=7.5, color=INK2)
             ax.text(vb + 0.015, yi - 0.19, f"{vb:.2f}", va="center", fontsize=7.5, color=INK)
         ax.set_yticks(y, [""] * len(y)); ax.set_xlim(0, 1.12); ax.set_title(t); ax.tick_params(axis="y", length=0)
     axs[1].legend(frameon=False, fontsize=8, loc="upper center", bbox_to_anchor=(1.05, -0.2), ncol=2)
-    fig.text(0.01, -0.2, "* no deposited labels: reference = Leiden clusters of the same data named by marker genes, so Leiden matches them by construction.",
+    fig.text(0.01, -0.2, "* no deposited labels: reference = Leiden clusters of the same data named by marker genes, so Leiden matches them by construction.\n"
+             "† tumour cells only; reference = the paper's eight tumour-cell clusters; the standard pipeline was not run.",
              fontsize=8, color=INK2)
     save(fig, "labels.png")
 
@@ -118,49 +123,85 @@ def halves():
 
 
 def engines():
+    """GPU engine vs original cNMF: one point per program (r of gene scores), with the NVIDIA check as a summary row."""
     E = pd.read_csv(os.path.join(RES, "engine_agreement.csv"))
     for f, d in (("agreement_mouse_brain_kscan.csv", "mb_a"), ("agreement_mouse_brain_k30.csv", "mb_b")):      # two GPU fits (different restart seeds)
         E = pd.concat([E, pd.read_csv(os.path.join(RES, f))[["r", "mutual"]].assign(dataset=d)])
-    ds = ["paul15", "visium_lymph_node", "pbmc3k", "mb_a", "mb_b"]
-    fig, ax = plt.subplots(figsize=(7.0, 4.4))
+    G = pd.read_csv(os.path.join(RES, "colab_cuda_results.csv")).iloc[0]
+    ds = ["paul15", "visium_lymph_node", "pbmc3k", "mb_a", "mb_b", "cuda"]
+    lab = {**NAMES, **EXTRA, "pbmc3k": "PBMC 3k (Apple GPU)", "cuda": f"PBMC 3k ({G.gpu}, CUDA)"}
+    fig, ax = plt.subplots(figsize=(8.2, 4.6))
+    ax.axvspan(0.99, 1.02, color="#e8f0fb", zorder=0)
+    ax.text(0.985, -0.55, "r >= 0.99", ha="right", fontsize=8, color=INK2)
     rng = np.random.default_rng(0)
     for i, d in enumerate(ds):
+        if d == "cuda":
+            ax.text(0.5, i, "summary only:", ha="right", va="center", fontsize=8.5, color=INK2)
+            ax.text(1.03, i, f"{int(G.gpu_vs_cnmf_mutual)} of {int(G.k)} mutual; {int(G.gpu_vs_cnmf_r099)} at r >= 0.99", va="center", fontsize=8.5, color=INK)
+            continue
         e = E[E.dataset == d]
         yj = i + rng.uniform(-0.16, 0.16, len(e))
-        ax.scatter(e.r[e.mutual], yj[e.mutual.values], s=34, color=BLUE, edgecolor=SURF, linewidth=1, zorder=3, label="mutual best match" if i == 0 else None)
-        ax.scatter(e.r[~e.mutual], yj[~e.mutual.values], s=34, color=ORANGE, marker="D", edgecolor=SURF, linewidth=1, zorder=3, label="no mutual match" if d == "pbmc3k" else None)
+        ax.scatter(e.r[e.mutual], yj[e.mutual.values], s=34, color=BLUE, edgecolor=SURF, linewidth=1, zorder=3, label="matched program" if i == 0 else None)
+        ax.scatter(e.r[~e.mutual], yj[~e.mutual.values], s=40, color=ORANGE, marker="D", edgecolor=SURF, linewidth=1, zorder=3,
+                   label="no one-to-one match" if d == "pbmc3k" else None)
         ax.text(1.03, i, f"{int(e.mutual.sum())} of {len(e)} mutual; {int((e.r >= 0.99).sum())} at r >= 0.99", va="center", fontsize=8.5, color=INK)
-    ax.set_yticks(range(len(ds)), [{**NAMES, **EXTRA}[d] for d in ds]); ax.set_xlim(0, 1.02); ax.set_ylim(-0.6, len(ds) - 0.4); ax.invert_yaxis()
+    ax.set_yticks(range(len(ds)), [lab[d] for d in ds]); ax.set_xlim(0, 1.02); ax.set_ylim(-0.7, len(ds) - 0.4); ax.invert_yaxis()
     ax.set_xlabel("r of gene scores, GPU engine vs original cNMF (one point per program)")
-    ax.set_title("Same programs from both engines?")
-    ax.legend(frameon=False, fontsize=8, loc="upper left"); ax.grid(axis="x", color="#e6e5e0", lw=0.6); ax.set_axisbelow(True)
+    ax.set_title("The GPU engine gives the same programs as original cNMF")
+    ax.legend(frameon=False, fontsize=8, loc="upper left", bbox_to_anchor=(0.0, 0.93)); ax.grid(axis="x", color="#e6e5e0", lw=0.6); ax.set_axisbelow(True)
+    fig.text(0.01, -0.04, "Mismatches are at k near the stability cut-off; two GPU fits with different random starts differ from each other in the same way.",
+             fontsize=8, color=INK2)
     save(fig, "engine_agreement.png")
 
 
 def dilly():
-    PT = pd.read_csv(os.path.join(RES, "dilly", "malignant", "per_tumour_usage.csv"), index_col=0)
-    P = pd.read_csv(os.path.join(RES, "dilly", "malignant", "programs.csv")).set_index("program")
-    order = ["Early Vehicle", "Early MRTX1133", "Vehicle", "MRTX1133 resistant"]
-    PT = PT.sort_values("group", key=lambda s: s.map(order.index), kind="stable")
-    progs = [c for c in PT.columns if c.startswith("P")]
-    M = PT[progs]
-    fig, ax = plt.subplots(figsize=(11.5, 5.2))
-    im = ax.imshow(M, cmap="Blues", vmin=0, vmax=0.6, aspect="auto")
-    for i in range(M.shape[0]):
-        for j in range(M.shape[1]):
-            v = M.iloc[i, j]
-            if v >= 0.1:
-                ax.text(j, i, f"{v:.2f}".lstrip("0"), ha="center", va="center", fontsize=7, color="white" if v > 0.35 else INK)
-    ax.set_xticks(range(len(progs)), [f"{p}  " + " ".join(P.top_genes[p].split(", ")[:2]) for p in progs], rotation=55, ha="right", fontsize=8)
-    ax.set_yticks(range(len(M)), [f"{s.replace('KPC_', '')}  {g}" for s, g in zip(M.index, PT.group)], fontsize=8)
-    for b in np.cumsum(PT.group.value_counts().reindex(order).values)[:-1]:
-        ax.axhline(b - 0.5, color=INK, lw=1)
-    for s in ax.spines.values():
-        s.set_visible(False)
+    """Dilly KPC tumours, laid out like araujo(): recurring per-tumour programs against the paper's metaprograms (left), and mean
+    usage per tumour of four pooled programs by treatment arm (right)."""
+    D = os.path.join(RES, "dilly", "malignant")
+    M = pd.read_csv(os.path.join(D, "metaprograms_vs_paper.csv"))
+    T = pd.read_csv(os.path.join(D, "per_tumour_usage.csv"), index_col=0)
+    paper = ["Cell cycle", "Hypoxia", "Classical", "Mesenchymal", "Neural-like progenitor", "pEMT"]
+    name = {"Top2a": "Cycling", "Egln1": "Hypoxia", "Cftr": "Classical-like", "Hmga2": "Mesenchymal", "Rora": "Sox6 / Rora",
+            "mt-Co3": "Mitochondrial / stress", "Itgb6": "Adhesion (Itga2, Cd44)", "Abcb1a": "Chr5 block (Cdk6, Abcb1)",
+            "Col5a2": "Collagen RNA", "Ptprc": "Immune RNA", "Rps14": "Ribosomal"}
+    M["name"] = [next((v for k, v in name.items() if k in g), g[:20]) for g in M.top_genes]
+    order = ["Cycling", "Hypoxia", "Classical-like", "Mesenchymal", "Sox6 / Rora", "Mitochondrial / stress", "Adhesion (Itga2, Cd44)",
+             "Chr5 block (Cdk6, Abcb1)", "Collagen RNA", "Immune RNA", "Ribosomal"]
+    H = M.set_index("name").loc[order, paper]
+    fig = plt.figure(figsize=(12.5, 5.6))
+    gs = fig.add_gridspec(2, 4, width_ratios=[1.45, 0.16, 1, 1], wspace=0.32, hspace=0.62)
+    ax = fig.add_subplot(gs[:, 0])
+    ax.imshow(H, cmap="Blues", vmin=0, vmax=35, aspect="auto")
+    for r_ in range(H.shape[0]):
+        for c_ in range(H.shape[1]):
+            v = H.iloc[r_, c_]
+            if v >= 3:
+                ax.text(c_, r_, str(int(v)), ha="center", va="center", fontsize=8.5, color="white" if v > 20 else INK)
+    ax.set_yticks(range(len(H)), H.index, fontsize=8.5)
+    ax.set_xticks(range(len(paper)), [p.replace("pEMT", "Partial EMT") for p in paper], rotation=35, ha="right", fontsize=8.5)
+    ax.set_title("Programs recurring in >= 3 tumours (NMF per tumour)\nvs the paper's metaprograms (top-50 genes shared; >= 3 printed)")
+    for s_ in ax.spines.values():
+        s_.set_visible(False)
     ax.tick_params(length=0)
-    plt.colorbar(im, ax=ax, shrink=0.6, pad=0.015, label="Mean usage in the sample's malignant nuclei")
-    ax.set_title("Dilly KPC tumours: the 20 pooled malignant programs, per tumour sample (values >= 0.10 printed)")
-    save(fig, "dilly_per_tumour.png")
+    arms = [("Early Vehicle", "Early\nvehicle"), ("Early MRTX1133", "Early\nMRTX1133"), ("Vehicle", "Vehicle"), ("MRTX1133 resistant", "Resistant")]
+    PN = [("P10", "Cycling (Top2a, Mki67; Myc in 3421L)"), ("P15", "Hypoxia (Vegfa, Bnip3)"), ("P17", "Chr5 block (Cdk6, Abcb1)"), ("P19", "Chr9 block (Yap1, Birc2)")]
+    for k, (p, title) in enumerate(PN):
+        a = fig.add_subplot(gs[k // 2, 2 + k % 2])
+        for x_, (g, _) in enumerate(arms):
+            d = T[T.group == g]
+            jit = np.linspace(-0.22, 0.22, len(d)) if len(d) > 1 else np.array([0.0])
+            a.scatter(x_ + jit, d[p] * 100, s=28, color=INK2 if "Vehicle" in g else BLUE, linewidth=0, zorder=3)
+        a.set_xticks(range(len(arms)), [l for _, l in arms] if k >= 2 else [""] * len(arms), fontsize=7.5)
+        a.set_title(title, fontsize=9.5)
+        a.set_ylim(bottom=0)
+        a.grid(axis="y", color="#e7e6e2", lw=0.8)
+        a.set_axisbelow(True)
+        if k % 2 == 0:
+            a.set_ylabel("Usage, % (tumour mean)")
+        for s_ in ("top", "right"):
+            a.spines[s_].set_visible(False)
+    fig.text(0.9, 0.99, "pooled fit of all malignant nuclei; one point per tumour sample (17 samples, 16 mice)", ha="right", va="bottom", fontsize=8, color=INK2)
+    save(fig, "dilly.png")
 
 
 def metaprogram_members():
@@ -311,6 +352,96 @@ def tenx():
     save(fig, "tenx.png")
 
 
+def shines():
+    """What clusters show, and what programs add: three paired panels from the benchmark data."""
+    from matplotlib.colors import to_rgb
+    D = os.path.join(RES, "shines")
+    CAT = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#8f5bd6", "#d6457a", "#4fb3c9", "#7a6a55"]
+    fig, AX = plt.subplots(2, 3, figsize=(17.0, 10.0), gridspec_kw={"hspace": 0.42, "wspace": 0.3})
+    ax = AX.T                                                   # ax[example, 0] = clustering, ax[example, 1] = programs
+    fig.text(0.075, 0.70, "What clustering shows", rotation=90, ha="center", va="center", fontsize=14, fontweight="bold", color=INK)
+    fig.text(0.075, 0.28, "What NMF programs add", rotation=90, ha="center", va="center", fontsize=14, fontweight="bold", color=INK)
+    for k_, h_ in enumerate(["1  A differentiation gradient", "2  A tissue section", "3  Tumours from many animals"]):
+        fig.text(0.24 + k_ * 0.272, 0.955, h_, ha="center", fontsize=13, fontweight="bold", color=INK)
+
+    def clean(a):
+        a.set_xticks([]); a.set_yticks([])
+        for s_ in a.spines.values():
+            s_.set_visible(False)
+
+    def cats(a, x, y, lab, s, title):
+        top = pd.Series(lab).value_counts().index[:len(CAT)]
+        a.scatter(x, y, s=s, color="#d9dcdf", linewidth=0, rasterized=True)
+        for c_, k in zip(CAT, top):
+            m = lab == k
+            a.scatter(x[m], y[m], s=s, color=c_, linewidth=0, rasterized=True)
+        a.set_title(title, fontsize=10.5)
+        clean(a)
+
+    # 1 paul15: Leiden clusters vs three overlapping erythroid programs
+    P = pd.read_csv(os.path.join(D, "paul15_umap.csv"))
+    x, y = P.umap1.to_numpy(), P.umap2.to_numpy()
+    cats(ax[0, 0], x, y, P.leiden.astype(str).to_numpy(), 6, "paul15 bone marrow: Leiden clusters\ncut the erythroid branch into steps")
+    a = ax[0, 1]
+    cols = np.array([to_rgb(BLUE), to_rgb(YELLOW), to_rgb(ORANGE)])
+    W_ = P[["P5", "P1", "P4"]].to_numpy()
+    tot = W_.sum(1, keepdims=True)
+    rgb = (W_ @ cols) / np.maximum(tot, 1e-9)
+    alpha = np.clip(tot.ravel() * 1.3, 0, 1)
+    rgb = rgb * alpha[:, None] + np.array(to_rgb("#d9dcdf")) * (1 - alpha[:, None])
+    o = np.argsort(alpha)
+    a.scatter(x[o], y[o], s=6, c=rgb[o], linewidth=0, rasterized=True)
+    for c_, nm in zip(cols, ["Gata2 / Apoe (early)", "Car1 (middle)", "Hba-a2 (late)"]):
+        a.scatter([], [], s=30, color=c_, label=nm)
+    a.legend(frameon=False, fontsize=8, loc="lower left")
+    a.set_title("Three erythroid programs that overlap\nand hand over smoothly (other cells grey)", fontsize=10.5)
+    clean(a)
+
+    # 2 colon cancer section: 10x clusters vs a program spread over clusters, and rare cells
+    Z = pd.read_csv(os.path.join(D, "colon_zoom.csv"))
+    x, y = Z.x.to_numpy(), -Z.y.to_numpy()
+    cats(ax[1, 0], x, y, Z.cluster.astype(str).to_numpy(), 1.6, f"Colon cancer, 1.2 mm of tissue: {Z.cluster.nunique()} 10x clusters\n(8 largest in colour, the rest grey)")
+    a = ax[1, 1]
+    v = Z.stem_like_P3.to_numpy()
+    o = np.argsort(v)
+    a.scatter(x[o], y[o], s=1.6, c=v[o], cmap="Blues", vmin=0, vmax=0.6, linewidth=0, rasterized=True)
+    r = Z.enteroendocrine_P20.to_numpy() >= 0.25
+    a.scatter(x[r], y[r], s=16, color=ORANGE, edgecolor="white", linewidth=0.4, label=f"enteroendocrine program ({int(r.sum())} cells)")
+    a.legend(frameon=False, fontsize=8, loc="lower left")
+    SP = pd.read_csv(os.path.join(D, "colon_small_programs.csv")).set_index("program")
+    a.set_title(f"A stem-like program (LGR5, ASCL2) follows the glands;\nin the whole section 80 % of its cells sit in {int(SP.loc['P3', 'clusters_holding_80pct'])} clusters.\n"
+                f"Enteroendocrine cells (orange) have no cluster: {int(SP.loc['P20', 'clusters_holding_80pct'])} clusters",
+                fontsize=10.5)
+    clean(a)
+    a.text(0.99, 0.01, "blue: stem-like program usage", transform=a.transAxes, ha="right", va="bottom", fontsize=8, color=INK2)
+
+    # 3 Dilly tumours: pooled clustering of malignant cells vs per-tumour programs
+    S = pd.read_csv(os.path.join(D, "dilly_pooled_share.csv")).sort_values("top_tumour_share", ascending=False)
+    a = ax[2, 0]
+    a.bar(range(len(S)), S.top_tumour_share * 100, color=[ORANGE if s >= 0.3 else GREY for s in S.top_tumour_share], width=0.75)
+    a.axhline(100 / 17, color=INK2, lw=0.8, ls="--")
+    a.text(-0.4, 100 / 17 + 1.5, "even share across 17 tumours", fontsize=8, color=INK2)
+    a.set_xticks([]); a.set_ylabel("% of the program from its top tumour")
+    a.set_title(f"KPC tumours, malignant cells pooled:\n{int((S.top_tumour_share >= 0.3).sum())} of {len(S)} programs are mostly one tumour",
+                fontsize=10.5)
+    for s_ in ("top", "right"):
+        a.spines[s_].set_visible(False)
+    a = ax[2, 1]
+    M = pd.read_csv(os.path.join(RES, "dilly", "malignant", "metaprograms_vs_paper.csv"))
+    paper = ["Cell cycle", "Hypoxia", "Classical", "Mesenchymal", "Neural-like progenitor", "pEMT"]
+    best = M[paper].max().reindex(paper)
+    yy = np.arange(len(paper))[::-1]
+    a.barh(yy, best.values, color=BLUE, height=0.6)
+    for yi, v_ in zip(yy, best.values):
+        a.text(v_ + 0.6, yi, f"{int(v_)} of 50 genes", va="center", fontsize=8.5, color=INK)
+    a.set_yticks(yy, [p.replace("pEMT", "Partial EMT").replace("Neural-like progenitor", "Neural-like") for p in paper], fontsize=9)
+    a.set_xlim(0, 50); a.set_xlabel("Top genes shared with the paper's metaprogram")
+    a.set_title("NMF inside each tumour, then shared across tumours:\nall six of the paper's metaprograms come back", fontsize=10.5)
+    for s_ in ("top", "right"):
+        a.spines[s_].set_visible(False)
+    save(fig, "shines.png")
+
+
 def states():
     f = os.path.join(EX, "states_baron_checks.csv")
     if not os.path.exists(f):
@@ -350,7 +481,7 @@ def states():
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
-    for f in (speed, labels, halves, engines, dilly, tumour, araujo, tenx, states):
+    for f in (speed, labels, halves, engines, dilly, tumour, araujo, tenx, shines, states):
         try:
             f()
         except FileNotFoundError as e:
