@@ -1,6 +1,7 @@
 # cnmfgpu — cNMF on the GPU, benchmarked against original cNMF
 
 [![tests](https://github.com/osamashiraz/cnmfgpu/actions/workflows/tests.yml/badge.svg)](https://github.com/osamashiraz/cnmfgpu/actions/workflows/tests.yml)
+[![DOI](https://zenodo.org/badge/github/1475350249.svg)](https://doi.org/10.5281/zenodo.24639129)
 
 ![cnmfgpu in one picture: counts, batched NMF restarts on the GPU, cNMF consensus, programs and usage; 15 min with cNMF against 2.6 min](https://raw.githubusercontent.com/osamashiraz/cnmfgpu/main/docs/img/overview.png)
 
@@ -314,7 +315,9 @@ If you already use omicverse on an NVIDIA GPU, its cNMF may serve you as well; I
 ## How to cite
 
 Shah O. S. (2026). *cnmfgpu: GPU-accelerated consensus NMF for single-cell and spatial transcriptomics* (version 0.1.0).
-https://github.com/osamashiraz/cnmfgpu
+Zenodo. https://doi.org/10.5281/zenodo.24639129
+
+This DOI always points to the latest version; version 0.1.0 itself is https://doi.org/10.5281/zenodo.24639130.
 
 Please also cite cNMF (Kotliar et al. 2019, below): the method, and all code except the factorisation engine, are theirs.
 Changes between versions are in [CHANGELOG.md](https://github.com/osamashiraz/cnmfgpu/blob/main/CHANGELOG.md). GitHub shows a "Cite this repository" button from [`CITATION.cff`](https://github.com/osamashiraz/cnmfgpu/blob/main/CITATION.cff).
