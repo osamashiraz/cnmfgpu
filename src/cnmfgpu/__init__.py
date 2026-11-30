@@ -12,7 +12,7 @@ from .recurrence import Recurrence, fit_per_sample, private_checks, recurrence
 from .engine import fit_restarts, pick_device
 from .tools import corr_rows, match, project, replicate, simulate, state_checks
 
-__version__ = "0.2.1"
+__version__ = "0.2.2"
 __all__ = ["ConsensusNMF", "Programs", "fit_restarts", "pick_device", "project", "match", "corr_rows", "replicate", "simulate", "state_checks",
            "gene_blocks", "region_genes", "region_scores", "read_gene_positions",
            "fit_per_sample", "recurrence", "private_checks", "Recurrence"]

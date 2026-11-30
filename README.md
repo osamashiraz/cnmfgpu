@@ -414,7 +414,7 @@ If you already use omicverse on an NVIDIA GPU, its cNMF may serve you as well; I
 
 ## How to cite
 
-Shah O. S. (2026). *cnmfgpu: GPU-accelerated consensus NMF for single-cell and spatial transcriptomics* (version 0.2.1).
+Shah O. S. (2026). *cnmfgpu: GPU-accelerated consensus NMF for single-cell and spatial transcriptomics* (version 0.2.2).
 Zenodo. https://doi.org/10.5281/zenodo.24639129
 
 This DOI always points to the latest version; version 0.1.0 itself is https://doi.org/10.5281/zenodo.24639130.

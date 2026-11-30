@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.2.2 — 2026-11-29
+
+Data provenance, test reliability and wording; the method and results are unchanged.
+
+- `DATA.md`: every dataset with its source, licence, download and citation (linked from the README and `benchmarks/README.md`).
+- Download scripts for the eleven public 10x sections (`benchmarks/data/download_tenx.sh`) and the Araujo data
+  (`download_araujo.sh`).
+- `tests/conftest.py` sets `OMP_NUM_THREADS=1` so a plain pip install does not hang the CPU engine on macOS; CI now runs on
+  macOS as well as Linux.
+- `run_tenx.py` reads the filtered matrix when a 10x folder also holds a raw one.
+- Wording: the "to our knowledge no existing tool" claim removed; the "robust" column renamed to "What it checks"; first
+  person or neutral throughout.
+
 ## 0.2.1 — 2026-11-29
 
 - New and redrawn figures: where NMF shines (`shines.png`), Dilly (`dilly.png`), labelled datasets (with Araujo) and engine
