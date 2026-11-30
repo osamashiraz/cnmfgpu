@@ -78,7 +78,7 @@ are part of the method: taken at face value, "8 stable programs in beta cells" w
 when three are other cell types' RNA, two are single donors and none replicates across donors. With four donors of unequal size
 this dataset cannot confirm a within-type state; it can only nominate candidates.
 
-Two things were adjusted after the first run and are stated here for transparency: programs in cell types with a single usable
+Two things changed after the first run: programs in cell types with a single usable
 donor were at first left unflagged and are now marked `replication untested`; and the per-donor refit, at first done only at the
 chosen k, now accepts a match at any k from 2 up to it (one donor supports fewer programs than four). The second change moved one
 program in one donor; the stricter count is kept in `samples_found_same_k`.

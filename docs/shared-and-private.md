@@ -41,7 +41,7 @@ checks = cg.private_checks(fits["T2"], tumour, "sample", "T2", "runs/checks", ge
 checks[checks.robust]
 ```
 
-| Step | Question | What makes it robust |
+| Step | Question | What it checks |
 |---|---|---|
 | `fit_per_sample` | What are the programs of each sample? | k per sample by the stability rule; samples with too few cells are skipped |
 | `recurrence` | Which programs are shared? | Top-50 gene lists must overlap (average Jaccard >= 0.2) across at least 3 samples, or 3 individuals when several samples come from one patient or animal (`individual=`). The rule is re-run after shuffling gene names inside each sample, among the genes its fit used and within bins of similar expression, to show the overlap is not chance |
@@ -60,8 +60,8 @@ Fitting NMF per tumour and grouping the programs into shared "metaprograms" is e
 (Tirosh et al. 2016; Puram et al. 2017; Neftel et al. 2019; Kinker et al. 2020; Barkley et al. 2022; Gavish et al. 2023, which
 also requires programs to be robust inside each tumour), and tumour-specific programs that follow copy number are long known.
 cNMF does not include this workflow. cnmfgpu packages it, adds a permutation null for the grouping, an audit of the programs
-that are left over, and a link from a private program to a genomic region with a cell-by-cell test. To our knowledge no
-existing tool does all of these; the individual ideas are not new. The speed of the GPU engine is what makes this practical: `private_checks` refits each
+that are left over, and a link from a private program to a genomic region with a cell-by-cell test. The individual
+ideas are not new. The speed of the GPU engine is what makes this practical: `private_checks` refits each
 sample seven times.
 
 ## Worked example: KPC pancreatic tumours

@@ -74,7 +74,8 @@ python -c "import cnmfgpu as cg; print(cg.pick_device())"     # cuda, mps or cpu
   (see https://pytorch.org/get-started/locally/), then install `cnmfgpu`.
 - **Apple silicon**: the default PyTorch wheel uses the GPU through MPS; nothing else to do.
 - **macOS**: take torch and scikit-learn from pip in one environment. Mixing conda's OpenMP with torch's wheel can crash on import
-  ("OMP: Error #15").
+  ("OMP: Error #15"). If a CPU run hangs (PyTorch and scikit-learn each bring an OpenMP runtime), set `OMP_NUM_THREADS=1`
+  before starting Python; the tests do this themselves (`tests/conftest.py`).
 
 To work on the code or rerun the examples and benchmarks:
 
@@ -146,7 +147,7 @@ Input must be raw counts after your own cell QC. Cells and genes without counts 
 
 Every gene gets a score on every program (`spectra_z`, `spectra_tpm`); the genes passed to the factorisation only steer which
 programs are found. `prepare(adata, ks, n_hvg=N)` uses cNMF's top-N over-dispersed genes (default 2,000); `genes=[...]` gives an
-exact list. The guidance below comes from our own sensitivity tests (public Baron pancreas and Dilly KPC nuclei, and Xenium 5K
+exact list. The guidance below comes from my sensitivity tests (public Baron pancreas and Dilly KPC nuclei, and Xenium 5K
 tissue sections). The tables of those tests are not in this repository, so treat it as a starting point and check it on your data
 by fitting at two or three gene numbers and comparing with `cg.match`.
 
@@ -304,7 +305,7 @@ pos = cg.read_gene_positions("genes.gtf.gz")      # your reference GTF, or a gen
 cg.private_checks(fits["T1"], tumour, "sample", "T1", "runs/checks", gene_pos=pos)       # the programs of one sample
 ```
 
-| Step                                                        | Question                               | What makes it robust                                                                                                                                                                                                                                                          |
+| Step                                                        | Question                               | What it checks                                                                                                                                                                                                                                                                |
 | ----------------------------------------------------------- | -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `recurrence` | Is this program shared across samples? | It must return in at least 3 samples (or individuals, when several samples come from one), and the rule is re-run on shuffled gene names (matched for expression, within each sample's fitted genes) to show the overlap is not chance |
 | `private_checks` | Is this private program reproducible? | It must return with other random starts and be found again in halves of the sample's cells, be used by enough cells, and not be depth, sex, mitochondrial, ribosomal or heat-shock genes, or marker genes of other cell types that you name |
@@ -322,7 +323,7 @@ test. Details: [shared and private programs](https://github.com/osamashiraz/cnmf
 copy-number method or DNA. Fitting NMF per tumour and grouping the programs into shared "metaprograms" is established (Tirosh et
 al. 2016, Puram et al. 2017, Neftel et al. 2019, Kinker et al. 2020, Barkley et al. 2022, Gavish et al. 2023), and tumour-specific
 programs that follow copy number are long known. What cnmfgpu adds is to package that workflow with a permutation null for the
-grouping and a per-program audit of what is left over; to our knowledge no existing tool does both.
+grouping and a per-program audit of what is left over.
 
 ## Spatial data
 
@@ -358,6 +359,8 @@ cnmfgpu was tested on healthy tissue and on disease, before and after treatment:
 | -------------- | ------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Healthy tissue | What are the baseline programs: cell types, and activities shared in homeostasis and development?             | PBMC 3k; Baron human pancreas; 10x Xenium human pancreas; paul15 bone marrow; Byrnes developing pancreas; Visium lymph node; Xenium 5K mouse brain                                 |
 | Disease        | What are the baseline programs of the tumour and its surroundings, and which programs change after treatment? | Dilly KPC pancreatic tumours with MRTX1133; Araujo KRAS G12C lung tumours with RAS inhibitors; 10x sections of human pancreatic, colon and lung cancer (Xenium, Visium, Visium HD) |
+
+Where each dataset comes from, how to download it and what to cite: [DATA.md](https://github.com/osamashiraz/cnmfgpu/blob/main/DATA.md).
 
 Each study, with how much of its biology NMF confirms and what clustering misses: [case studies](https://github.com/osamashiraz/cnmfgpu/blob/main/docs/case-studies.md). Simulated data with
 known programs is used for the tests and the first example.
@@ -411,7 +414,7 @@ If you already use omicverse on an NVIDIA GPU, its cNMF may serve you as well; I
 
 ## How to cite
 
-Shah O. S. (2026). *cnmfgpu: GPU-accelerated consensus NMF for single-cell and spatial transcriptomics* (version 0.2.0).
+Shah O. S. (2026). *cnmfgpu: GPU-accelerated consensus NMF for single-cell and spatial transcriptomics* (version 0.2.1).
 Zenodo. https://doi.org/10.5281/zenodo.24639129
 
 This DOI always points to the latest version; version 0.1.0 itself is https://doi.org/10.5281/zenodo.24639130.

@@ -42,7 +42,8 @@ def from_tar(tar, suffix):
 def main(folder, name, min_counts=None, klist=None):
     out = os.path.join(C.HERE, "results", "tenx", name)
     os.makedirs(out, exist_ok=True)
-    a = sc.read_10x_h5(glob.glob(os.path.join(folder, "*matrix.h5"))[0])
+    h5 = glob.glob(os.path.join(folder, "*filtered_feature_bc_matrix.h5")) or glob.glob(os.path.join(folder, "*matrix.h5"))
+    a = sc.read_10x_h5(h5[0])                                   # Visium (HD) folders also hold a raw matrix: use the filtered one
     a.var_names_make_unique()
     small = a.n_vars < 1000
     min_counts = int(min_counts) if min_counts else (20 if small else 50)

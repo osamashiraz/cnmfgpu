@@ -27,6 +27,8 @@ benchmarks/data/*
 !benchmarks/data/convert_dilly.R
 !benchmarks/data/build_dilly.py
 !benchmarks/data/genesets.json
+!benchmarks/data/download_tenx.sh
+!benchmarks/data/download_araujo.sh
 benchmarks/runs/
 
 # Logs (contain local paths) and the internal slide deck

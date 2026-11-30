@@ -48,7 +48,10 @@ docs are for the factorisation alone and come from `results/speed.csv`.
 - PBMC 3k, paul15, Visium lymph node: downloaded by scanpy on first use.
 - Baron (GSE84133), Byrnes (GSE101099), Dilly (GSE269313): `data/download_pancreas.sh` (GEO), then for Dilly
   `data/convert_dilly.R` (Seurat RDS to mtx; needs R with Seurat) and `data/build_dilly.py`.
+- Araujo (GSE270541): `data/download_araujo.sh`, then export to h5ad (see `DATA.md`).
+- The eleven 10x Genomics sections for `run_tenx.py`: `data/download_tenx.sh`.
 - `data/genesets.json`: PanglaoDB and MSigDB Hallmark gene sets.
+- Sources, licences and what to cite for every dataset: [`DATA.md`](../DATA.md).
 
 Downloaded data and cNMF run folders (`data/`, `runs/`) are not in the repository. What studies report is summarised in
 `LITERATURE.md`; statements that were not re-checked against the papers are marked there.
